@@ -142,10 +142,6 @@ function clientLogo(file: string, width: number, height: number, alt: string): I
 
 /** Every client logo, for dark and light backgrounds (case study titles, testimonials). */
 const clientLogos = {
-  gcSolar: {
-    onDark: clientLogo('gc-solar', 570, 113, 'GC Solar logo'),
-    onLight: clientLogo('gc-solar-on-light', 570, 113, 'GC Solar logo'),
-  },
   mpgFoundation: {
     onDark: clientLogo('mpg-foundation-on-dark', 400, 400, 'MPG Foundation logo'),
     onLight: clientLogo('mpg-foundation', 400, 400, 'MPG Foundation logo'),

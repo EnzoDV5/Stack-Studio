@@ -20,9 +20,6 @@ const dir = join(import.meta.dirname, '../../public/logos/clients')
 const logos = [
   ['mpg-foundation', 'on-dark', 0],
   ['salon-friend', 'on-dark', 0],
-  // GC Solar is drawn for dark: white "SOLAR" beside a green block with white "GC", which
-  // stays. The block's muted green would read as neutral, so only "SOLAR" is inverted.
-  ['gc-solar', 'on-light', 0.38],
 ]
 
 const browser = await launch()

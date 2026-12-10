@@ -8,14 +8,14 @@ import { media } from './media'
 
 export const testimonials: Testimonial[] = [
   {
-    id: 'gc-solar',
+    id: 'forge-your-future',
     quote:
-      'Stack took everything that was scattered across emails and WhatsApps and turned it into one site we’re proud to send people to.', // COPY: PLACEHOLDER QUOTE
+      'Stack turned our open day into somewhere learners actually wanted to explore, and every world, game and form worked on the day we launched.', // COPY: PLACEHOLDER QUOTE
     // COPY: add the name of the person quoted (shown above the role once set)
-    role: 'Director', // COPY:
-    company: 'GC Solar',
-    logo: media.clients.gcSolar,
-    // No case study link: GC Solar's case study was retired from Work.
+    role: 'Marketing lead', // COPY:
+    company: 'Open Window',
+    logo: media.clients.openWindow,
+    projectSlug: 'forge-your-future',
   },
   {
     id: 'mpg-foundation',
