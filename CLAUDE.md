@@ -226,7 +226,8 @@ cleared: use only `ink`, `ink-*`, `paper`, `paper-*`, `white`, `orange`, `orange
    cards, the only place plan prices appear (`/services#plans`, which the old
    `/pricing` URL redirects to). Process (`/process`) has the next steps, the
    week-by-week timeline, payment terms and how care runs, with no project prices. The brief
-   (`/start`) shows no prices either (no estimate panel, no option prices) and sends none: it
+   (`/start`) shows no prices either (no option prices; `BriefSummary` beside the form lists the
+   answers so far, each with Edit) and sends none: it
    only collects what the client wants, and the studio replies with a quote.
 
 - **Tone flow:** `ToneController` (app shell) makes `[data-tone]` sections transparent

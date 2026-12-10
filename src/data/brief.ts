@@ -422,6 +422,13 @@ export const briefCopy = {
     none: 'None', // COPY:
   },
 
+  /** The brief so far, beside the form (and in the bar at the bottom on phones). */
+  summary: {
+    title: 'Your brief', // COPY:
+    empty: 'Your answers will appear here as you go.', // COPY:
+    count: (n: number) => (n ? `${n} answer${n === 1 ? '' : 's'}` : 'No answers yet'), // COPY:
+  },
+
   aside: {
     title: 'Prefer to talk?', // COPY:
     body: 'Skip the form and contact us directly.', // COPY:

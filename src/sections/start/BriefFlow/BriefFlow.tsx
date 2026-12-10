@@ -25,6 +25,7 @@ import {
   visibleSteps,
   type OptionData,
 } from '@/lib/brief-steps'
+import { cn } from '@/lib/cn'
 import { estimate, type EstimateData } from '@/lib/estimate'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { scrollToElement, scrollToTop } from '@/lib/lenis'
@@ -35,6 +36,7 @@ import type { SubmissionWriteResult } from '@/lib/firebase-submissions'
 import { BriefAside } from '@/sections/start/BriefAside'
 import { BriefProgress } from '@/sections/start/BriefProgress'
 import { BriefSuccess } from '@/sections/start/BriefSuccess'
+import { BriefSummary } from '@/sections/start/BriefSummary'
 import { ContactStep } from '@/sections/start/ContactStep'
 import { CountStep } from '@/sections/start/CountStep'
 import { MultiChoiceStep } from '@/sections/start/MultiChoiceStep'
@@ -81,6 +83,9 @@ export function BriefFlow({
     initBriefState(initialAnswers, initialStepId),
   )
   const { answers, errors, status } = state
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  // Editing an earlier answer (from the summary or the review): the step to come back to.
+  const [returnTo, setReturnTo] = useState<string | null>(null)
   // What was sent, for the success screen's reference and PDF copy.
   const [sent, setSent] = useState<{ record: BriefRecord; emailed: boolean } | null>(null)
   const reducedMotion = useReducedMotion()
@@ -90,7 +95,6 @@ export function BriefFlow({
   const honeypotRef = useRef<HTMLInputElement>(null)
   const shownStep = useRef(state.stepId)
   const lastResultKind = useRef<string>('none')
-  const returnToReview = useRef(false)
   const pendingSubmission = useRef<{
     fingerprint: string
     payload: BriefPayload
@@ -162,6 +166,13 @@ export function BriefFlow({
     el?.focus()
   }
 
+  /** The step to return to after an edit, if it's still on the path and still ahead. */
+  const returnTarget = (): string | null => {
+    if (!returnTo) return null
+    const at = visible.findIndex((s) => s.id === returnTo)
+    return at > stepIndex ? returnTo : null
+  }
+
   const goNext = () => {
     const stepErrors = validateStep(step, answers)
     const keys = Object.keys(stepErrors)
@@ -179,25 +190,35 @@ export function BriefFlow({
     })
     const next = nextStepId(steps, step.id, answers, ctx)
     const nextStep = steps.find((s) => s.id === next)
-    // Editing from the review: go straight back, unless the change opened an unanswered
-    // question (e.g. a new build kind needs a new project type).
+    // Editing an earlier answer: go straight back to where the visitor was, unless the change
+    // opened an unanswered question (e.g. a new build kind needs a new project type).
     const nextOpen = nextStep?.kind === 'single' && !answers[nextStep.field]
-    if (returnToReview.current && step.kind !== 'review' && !nextOpen) {
-      returnToReview.current = false
-      dispatch({ type: 'goTo', stepId: 'review', direction: 1 })
+    const target = returnTarget()
+    if (target && !nextOpen) {
+      setReturnTo(null)
+      dispatch({ type: 'goTo', stepId: target, direction: 1 })
       return
     }
+    if (next === returnTo) setReturnTo(null)
     if (next) dispatch({ type: 'goTo', stepId: next, direction: 1 })
   }
 
   const goBack = () => {
-    if (returnToReview.current) {
-      returnToReview.current = false
-      dispatch({ type: 'goTo', stepId: 'review', direction: 1 })
+    const target = returnTarget()
+    if (target) {
+      setReturnTo(null)
+      dispatch({ type: 'goTo', stepId: target, direction: 1 })
       return
     }
     const prev = prevStepId(steps, step.id, answers, ctx)
     if (prev) dispatch({ type: 'goTo', stepId: prev, direction: -1 })
+  }
+
+  /** Jump back to an earlier answer; Continue then returns here (or to the review). */
+  const editStep = (stepId: string) => {
+    if (!returnTarget()) setReturnTo(step.id)
+    setDrawerOpen(false)
+    dispatch({ type: 'goTo', stepId, direction: -1 })
   }
 
   const reviewRows = visible
@@ -208,6 +229,30 @@ export function BriefFlow({
       stepId: s.id,
       kind: s.kind,
     }))
+
+  // The brief so far: every step answered up to where the visitor is (or, while they edit an
+  // earlier answer, up to the step they'll return to), minus the one on screen.
+  const reachedIndex = returnTo ? visible.findIndex((s) => s.id === returnTo) : -1
+  const reached = Math.max(stepIndex, reachedIndex)
+  const summaryRows = visible
+    .slice(0, reached)
+    .filter((s) => s.kind !== 'review' && s.id !== step.id)
+    .map((s) => ({
+      stepId: s.id,
+      label: s.label,
+      value: displayValue(s, answers, optionData, copy.review.none),
+    }))
+  const summary = (compact: boolean, className?: string) => (
+    <BriefSummary
+      title={copy.summary.title}
+      empty={copy.summary.empty}
+      rows={summaryRows}
+      editLabel={copy.nav.edit}
+      onEdit={editStep}
+      compact={compact}
+      className={className}
+    />
+  )
 
   const submit = async () => {
     // Bots fill hidden fields; humans don't. Pretend success, send nothing.
@@ -429,16 +474,7 @@ export function BriefFlow({
           />
         )
       case 'review':
-        return (
-          <ReviewStep
-            rows={reviewRows}
-            editLabel={copy.nav.edit}
-            onEdit={(stepId) => {
-              returnToReview.current = true
-              dispatch({ type: 'goTo', stepId, direction: -1 })
-            }}
-          />
-        )
+        return <ReviewStep rows={reviewRows} editLabel={copy.nav.edit} onEdit={editStep} />
     }
   })()
 
@@ -539,7 +575,10 @@ export function BriefFlow({
       </div>
 
       <aside className="hidden lg:col-span-4 lg:col-start-9 lg:block">
-        <div className="sticky top-[calc(var(--spacing-header)+1.5rem)]">
+        <div className="sticky top-[calc(var(--spacing-header)+1.5rem)] space-y-5">
+          {/* The review lists every answer itself, so the summary steps aside there. */}
+          {step.kind !== 'review' &&
+            summary(false, 'max-h-[calc(100svh-var(--spacing-header)-17rem)] overflow-y-auto')}
           <BriefAside
             title={copy.aside.title}
             body={copy.aside.body}
@@ -549,7 +588,7 @@ export function BriefFlow({
         </div>
       </aside>
 
-      {/* Mobile: WhatsApp and email below the form. */}
+      {/* Mobile: WhatsApp and email below the form, and a sticky bar that opens the brief so far. */}
       <div className="lg:hidden">
         <BriefAside
           title={copy.aside.title}
@@ -558,6 +597,58 @@ export function BriefFlow({
           email={email}
         />
       </div>
+      {step.kind !== 'review' && (
+        <div className="sticky bottom-0 z-40 -mx-(--spacing-gutter) border-t border-tone bg-ink/95 backdrop-blur lg:hidden">
+          {/* Always rendered so it can open and close smoothly: grid rows 0fr → 1fr for the
+              height (like the Accordion), the content fading and settling in as it opens. */}
+          <div
+            id={`${formId}-drawer`}
+            inert={!drawerOpen}
+            className={cn(
+              'grid transition-[grid-template-rows] duration-(--duration-fast) ease-(--ease-in-out-expo) motion-reduce:transition-none',
+              drawerOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <div
+                className={cn(
+                  'px-4 pt-4 transition-[opacity,translate] duration-(--duration-fast) ease-(--ease-out-expo) motion-reduce:transition-none',
+                  drawerOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0',
+                )}
+              >
+                {summary(true, 'max-h-[60svh] overflow-y-auto')}
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen((open) => !open)}
+            aria-expanded={drawerOpen}
+            aria-controls={`${formId}-drawer`}
+            className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+          >
+            <span className="shrink-0 eyebrow text-muted">{copy.summary.title}</span>
+            <span className="flex min-w-0 items-center gap-3 text-small font-semibold">
+              <span className="truncate">{copy.summary.count(summaryRows.length)}</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                className={cn(
+                  'size-4 shrink-0 text-accent transition-transform duration-(--duration-fast) ease-(--ease-out-expo)',
+                  drawerOpen && 'rotate-180',
+                )}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m4 10 4-4 4 4" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      )}
     </div>
   )
 }
