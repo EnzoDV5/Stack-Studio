@@ -22,6 +22,8 @@ export const rates: Rate[] = [
       'Integrations', // COPY:
       'UX/UI improvements', // COPY:
       'Partial or full redesigns', // COPY:
+      'Speed and performance fixes', // COPY:
+      'SEO improvements', // COPY:
       'App and software improvements', // COPY:
     ],
   },

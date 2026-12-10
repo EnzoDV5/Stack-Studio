@@ -30,6 +30,20 @@ export const faqs: Faq[] = [
       'No. Every website is designed from scratch around your brand and built with modern, fast code. You still get an easy way to edit the content that changes.', // COPY:
   },
   {
+    id: 'design-only',
+    category: 'services',
+    question: 'We have our own developers. Can you just do the design?', // COPY:
+    answer:
+      'Yes. We can design your website or app, from user flows and wireframes to a finished UI and design system in Figma, and hand it over ready to build. If you want, we also build the front-end and your developers connect it to their back-end.', // COPY:
+  },
+  {
+    id: 'seo-speed',
+    category: 'services',
+    question: 'Will my site be fast and show up on Google?', // COPY:
+    answer:
+      'Every site we build is made to load fast and is set up for search from launch: clean, semantic code, page titles and descriptions, a sitemap, Google Search Console and Analytics. Already have a site that’s slow or hard to find? We can audit it and fix the speed and SEO problems.', // COPY:
+  },
+  {
     id: 'ai',
     category: 'services',
     question: 'Can you build a complete AI system?', // COPY:

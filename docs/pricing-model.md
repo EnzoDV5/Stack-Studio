@@ -47,6 +47,7 @@ Every offering and plan has a `visibility`:
 | Business Website              | R18,000  | pricing    | 5 pages included                                                    |
 | Custom / Immersive Website    | R35,000  | pricing    | 8 pages included                                                    |
 | E-commerce Website            | R45,000  | pricing    | 5 content pages plus the store; complex stores quoted separately    |
+| UX/UI Design & Front-end      | R12,000  | pricing    | 30 estimated hours; design only, or design and front-end            |
 | Web Apps & MVPs               | R75,000  | pricing    | 187.5 estimated hours; requires discovery                           |
 | Custom Software & Mobile Apps | R120,000 | pricing    | 300 estimated hours; requires discovery                             |
 | AI & Automation               | R15,000  | pricing    | Automation from R15k, AI features from R20k, AI platforms from R75k |
@@ -56,7 +57,8 @@ Every offering and plan has a `visibility`:
 | Large-Scale Software Platform | R250,000 | hidden     | 625 estimated hours; scoped individually                            |
 
 - **Business Website** includes custom UX/UI, responsive desktop + mobile, front-end
-  development, contact forms, basic animations, basic SEO, Google Analytics, deployment,
+  development, contact forms, basic animations, fast loading (Core Web Vitals), SEO setup,
+  Google Search Console and Analytics, deployment,
   basic CMS if required, and 30-day launch support. "Not a template. A properly designed and
   developed business website."
 - **Custom / Immersive** includes custom UX/UI, advanced responsive layouts, GSAP
@@ -65,6 +67,9 @@ Every offering and plan has a `visibility`:
 - **E-commerce** includes a custom storefront, products, categories, cart, checkout,
   payment gateway, customer accounts, order management, CMS, email notifications,
   analytics, and hosting/deployment.
+- **UX/UI Design & Front-end** is for clients with their own developers: user flows,
+  wireframes, UI design and a design system in Figma, clickable prototypes, responsive
+  layouts, motion and interaction design, an optional front-end build, and a clean handover.
 - **Web Apps & MVPs**
   - Examples: client portals, booking systems, dashboards, SaaS products, membership and
     management platforms, customer portals.

@@ -149,8 +149,8 @@ export const homeContent = {
     /** Home's examples for "Fix or improve it" (fixing is quoted by the hour like any change). */
     fixExamples: [
       { name: 'Fixes and repairs' }, // COPY:
-      { name: 'New features and integrations' }, // COPY:
       { name: 'Redesigns and UX improvements' }, // COPY:
+      { name: 'Speed and SEO improvements' }, // COPY:
     ],
     /** "Hosting and care" opens the monthly plans instead of the brief (Home and Services). */
     plans: { label: 'See the plans', to: '/services#plans' }, // COPY:
@@ -536,7 +536,7 @@ export const studioContent = {
     eyebrow: 'Who we are', // COPY:
     title: 'Design, motion and development in one team.', // COPY:
     paragraphs: [
-      'A strong digital product needs good design and solid development working together. At Stack, strategy, UX, visual design, motion, front-end and back-end sit in one team. We each have our focus, but we work across both ends of every build.', // COPY:
+      'A strong digital product needs good design and solid development working together. At Stack, strategy, UX, visual design, motion, front-end and back-end sit in one team. We each have our focus, but we work across both ends of every build. If you already have developers, we can design the product for them, or design it and build the front-end they connect to.', // COPY:
       'We build websites that show why a business is different, apps shaped around what its customers and team need, and the large systems and AI that do the heavy lifting behind them. After launch, we can host and maintain your site or app, and keep improving it as your business grows.', // COPY:
     ],
   },

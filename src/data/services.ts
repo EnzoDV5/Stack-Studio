@@ -83,7 +83,8 @@ export const offerings: Offering[] = [
       'Front-end development', // COPY:
       'Contact forms', // COPY:
       'Basic animations', // COPY:
-      'Basic SEO and Google Analytics', // COPY:
+      'Fast loading, tuned for Core Web Vitals', // COPY:
+      'SEO setup, Google Search Console and Analytics', // COPY:
       'Deployment', // COPY:
       'Basic CMS if required', // COPY:
       '30-day launch support', // COPY:
@@ -103,7 +104,9 @@ export const offerings: Offering[] = [
       'Custom UX/UI', // COPY:
       'Advanced responsive layouts', // COPY:
       'GSAP interactions and scroll animation', // COPY:
+      'Performance tuned so the motion stays smooth', // COPY:
       'Interactive sections', // COPY:
+      'SEO setup and Search Console', // COPY:
       'Custom CMS', // COPY:
       'API integrations', // COPY:
       'Advanced forms', // COPY:
@@ -127,10 +130,31 @@ export const offerings: Offering[] = [
       'Customer accounts', // COPY:
       'Order management', // COPY:
       'CMS and email notifications', // COPY:
+      'Product SEO and fast-loading pages', // COPY:
       'Analytics', // COPY:
       'Hosting and deployment', // COPY:
     ],
     notes: ['5 content pages plus the store.', 'Complex stores quoted separately.'], // COPY:
+    briefKind: 'website',
+    visibility: 'pricing',
+  },
+  {
+    id: 'design-frontend',
+    stage: 'build',
+    name: 'UX/UI Design & Front-end', // COPY:
+    summary:
+      'Already have developers? We design the website or app, and can build the front-end for your team to connect.', // COPY:
+    ...buildEstimate(30),
+    includes: [
+      'User flows and wireframes', // COPY:
+      'UI design and a design system in Figma', // COPY:
+      'Clickable prototypes to test before anything is built', // COPY:
+      'Responsive layouts for every screen size', // COPY:
+      'Motion and interaction design', // COPY:
+      'Front-end build if you want it, fast and accessible', // COPY:
+      'A clean handover your developers can build on', // COPY:
+    ],
+    notes: ['Design only, or design and front-end: you choose.'], // COPY:
     briefKind: 'website',
     visibility: 'pricing',
   },
@@ -326,7 +350,7 @@ export const offerings: Offering[] = [
     includes: [
       'Source code and framework', // COPY:
       'Hosting, domain/DNS and SSL', // COPY:
-      'Performance and security', // COPY:
+      'Speed, SEO and security', // COPY:
       'Dependencies and database', // COPY:
       'Backups and analytics', // COPY:
       'Repository access and deployment', // COPY:
