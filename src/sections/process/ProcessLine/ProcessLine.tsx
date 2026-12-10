@@ -41,7 +41,7 @@ export interface ProcessLineProps {
    * doesn't flick the readout through every week. `hint` invites them to explore.
    */
   overview: ProcessOverview
-  /** The timeline's columns (weeks, then after launch). Step spans index into these. */
+  /** The timeline's columns (project stages, then after launch). Step spans index into these. */
   columns: TimelineColumn[]
   /** "Go deeper" link to the full process. */
   more: CtaLink

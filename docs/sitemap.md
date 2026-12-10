@@ -88,7 +88,7 @@ the projects and monthly hours.
 ## Process `/process`
 
 How working with us runs, in the order it happens: what happens once you get in touch (brief →
-reply → meeting → fixed quote, **Start the brief**), how a project runs week by week (the
+reply → meeting → fixed quote, **Start the brief**), how a project runs stage by stage (the
 timeline), payment terms (the milestone schedules, launch warranty and ownership), then after
 launch: an editorial video and three numbered steps on how care runs (we take it over, keep it
 healthy each month, and handle your requests), with **Compare the plans** → /services#plans.

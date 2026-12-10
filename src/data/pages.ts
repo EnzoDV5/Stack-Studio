@@ -26,7 +26,7 @@ export const pageMeta = {
   process: {
     title: 'Process', // COPY:
     description:
-      'How a Stack Studio project runs: what happens once you get in touch, the build week by week, how payments work and how we look after your site once it’s live.', // COPY:
+      'How a Stack Studio project runs: what happens once you get in touch, the build step by step, how payments work and how we look after your site once it’s live.', // COPY:
     path: '/process',
   },
   studio: {
@@ -335,7 +335,7 @@ export const servicesContent = {
 
 /* ---------- Process ---------- */
 /**
- * How working with us runs, in order: getting in touch, the build week by week, how you pay,
+ * How working with us runs, in order: getting in touch, the build step by step, how you pay,
  * then how care runs once it's live. What we offer (and the plan prices) is on /services.
  */
 export const processContent = {
@@ -349,36 +349,39 @@ export const processContent = {
     label: 'Process sections', // COPY:
     items: [
       { id: 'next-steps', label: 'Getting started' }, // COPY:
-      { id: 'timeline', label: 'Week by week' }, // COPY:
+      { id: 'timeline', label: 'Step by step' }, // COPY:
       { id: 'terms', label: 'Payment terms' }, // COPY:
       { id: 'care', label: 'After launch' }, // COPY:
       { id: 'process-faq', label: 'Questions' }, // COPY:
     ],
   },
-  /** How a project runs, week by week (ProcessLine), after the next steps. */
+  /** How a project runs, stage by stage (ProcessLine), after the next steps. */
   process: {
-    eyebrow: 'Week by week', // COPY:
+    eyebrow: 'Step by step', // COPY:
     title: 'How a project runs.', // COPY:
     stepLabel: 'Step', // COPY:
     nowLabel: 'Where we are', // COPY:
-    /** Shown beside the plan until the visitor points at a week. */
+    /** Shown beside the plan until the visitor points at a stage. */
     overview: {
       label: 'Example timeline', // COPY:
       title: 'Every project sets its own pace', // COPY:
       text: 'This is one example of how a website project can run, not a set deadline. Smaller sites can launch sooner and bigger builds take longer, so we agree your timeline in your quote.', // COPY:
       hint: {
-        pointer: 'Hover a week to see what happens in it.', // COPY:
-        touch: 'Tap a week to see what happens in it.', // COPY:
+        pointer: 'Hover a stage to see what happens in it.', // COPY:
+        touch: 'Tap a stage to see what happens in it.', // COPY:
       },
     },
-    /** Timeline columns. Step spans in data/process.ts index into this list. */
+    /**
+     * Timeline columns: stages of a project, not weeks, so the plan shows the order and
+     * overlap without promising a duration. Step spans in data/process.ts index into this list.
+     */
     columns: [
-      { label: 'Week 1', short: 'W1' }, // COPY:
-      { label: 'Week 2', short: 'W2' }, // COPY:
-      { label: 'Week 3', short: 'W3' }, // COPY:
-      { label: 'Week 4', short: 'W4' }, // COPY:
-      { label: 'Week 5', short: 'W5' }, // COPY:
-      { label: 'Week 6', short: 'W6' }, // COPY:
+      { label: 'Kick-off', short: '1' }, // COPY:
+      { label: 'Early on', short: '2' }, // COPY:
+      { label: 'Under way', short: '3' }, // COPY:
+      { label: 'Halfway', short: '4' }, // COPY:
+      { label: 'Nearly there', short: '5' }, // COPY:
+      { label: 'Go-live', short: '6' }, // COPY:
       { label: 'After launch', short: '+' }, // COPY:
     ],
     more: { label: 'See what we build', to: '/services' }, // COPY:

@@ -1,6 +1,6 @@
 import type { ClientLogoSet, IllustrationSceneAsset, ImageAsset } from './media'
 
-/** A column on the Home process timeline: a week, or the time after launch. */
+/** A column on the process timeline: a stage of the project, or the time after launch. */
 export interface TimelineColumn {
   label: string
   /** Shown on phones, where the columns are narrow. */
@@ -10,10 +10,11 @@ export interface TimelineColumn {
 export interface ProcessStep {
   id: string
   title: string
+  /** When the step happens, relative to the others (no weeks): its bar label on the timeline. */
   duration: string
   /**
-   * Where the step sits on the process timeline (Services): 1-based, inclusive column indexes into
-   * `servicesContent.process.columns` in data/pages.ts (weeks, then "after launch").
+   * Where the step sits on the process timeline (Process): 1-based, inclusive column indexes into
+   * `processContent.process.columns` in data/pages.ts (project stages, then "after launch").
    */
   span: { from: number; to: number }
   summary: string

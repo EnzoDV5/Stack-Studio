@@ -259,7 +259,7 @@ and Partner). Framed images and video reveal on
 scroll; loops only play while on screen.
 
 **Process:** PageTitle (load: compile; ProcessJourney beside it plays the six steps in turn on entry: the path draws to each stage, the stage does its own move, the rail lights its label) · NextSteps (enter: the four steps play out as a story) ·
-ProcessLine (enter + hover: how a project runs, week by week) · PoliciesList (none) ·
+ProcessLine (enter + hover: how a project runs, stage by stage) · PoliciesList (none) ·
 CareSteps (enter: one care video) · FaqSection (click) · ClosingCta (enter). Openers: split ·
 minimal · split · own · own. NextSteps shows what happens once someone gets in touch, shown
 rather than told, in the studio's real order: the brief (with a real

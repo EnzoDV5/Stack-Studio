@@ -21,7 +21,7 @@ const terms = termIds.flatMap((id) => policies.items.filter((item) => item.id ==
 
 /**
  * How working with us runs, in the order it happens: what happens once you get in touch, the
- * build week by week, how you pay, then how care runs after launch. What we offer, and what
+ * build step by step, how you pay, then how care runs after launch. What we offer, and what
  * the care plans cost, is on /services. No project prices: the brief leads to a quote.
  */
 export function ProcessPage() {
