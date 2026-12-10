@@ -5,10 +5,7 @@ import { media, serviceMedia } from '@/data/media'
 import { pageMeta, processContent } from '@/data/pages'
 import { policies } from '@/data/policies'
 import { processSteps } from '@/data/process'
-import { getQuotePreset } from '@/data/quotes'
 import { site } from '@/data/site'
-import { estimate } from '@/lib/estimate'
-import { formatPrice, formatPriceRange } from '@/lib/format'
 import { CareSteps } from '@/sections/process/CareSteps'
 import { NextSteps } from '@/sections/process/NextSteps'
 import { PoliciesList } from '@/sections/process/PoliciesList'
@@ -19,25 +16,13 @@ import { SectionNavigator } from '@/sections/shared/SectionNavigator'
 
 const c = processContent
 
-// The next-steps cards show real numbers: the "Launch website" starting quote's estimate range
-// (as the brief shows it) and a fixed total inside it.
-const starter = (() => {
-  const preset = getQuotePreset('launch')
-  const result = preset ? estimate(preset.answers) : undefined
-  if (!result || result.kind !== 'range') return { estimate: '', total: '' }
-  return {
-    estimate: formatPriceRange(result.low, result.high, 1_000),
-    total: formatPrice(Math.round((result.low + result.high) / 2 / 1_000) * 1_000),
-  }
-})()
-
 const termIds: readonly string[] = c.terms.policies
 const terms = termIds.flatMap((id) => policies.items.filter((item) => item.id === id))
 
 /**
  * How working with us runs, in the order it happens: what happens once you get in touch, the
  * build week by week, how you pay, then how care runs after launch. What we offer, and what
- * the plans cost, is on /services.
+ * the care plans cost, is on /services. No project prices: the brief leads to a quote.
  */
 export function ProcessPage() {
   return (
@@ -65,10 +50,10 @@ export function ProcessPage() {
         eyebrow={c.nextSteps.eyebrow}
         title={c.nextSteps.title}
         intro={c.nextSteps.intro}
-        brief={{ ...c.nextSteps.brief, estimate: starter.estimate }}
+        brief={c.nextSteps.brief}
         reply={{ ...c.nextSteps.reply, email: site.email }}
         meeting={c.nextSteps.meeting}
-        quote={{ ...c.nextSteps.quote, total: starter.total }}
+        quote={c.nextSteps.quote}
         cta={c.nextSteps.cta}
       />
       <ProcessLine

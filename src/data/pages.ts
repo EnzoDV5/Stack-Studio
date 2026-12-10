@@ -38,7 +38,7 @@ export const pageMeta = {
   start: {
     title: 'Start a project', // COPY:
     description:
-      'Tell us about your project in two minutes with a guided brief and get a rough estimate before you send it.', // COPY:
+      'Tell us about your project in two minutes with a guided brief, and we’ll reply with a quote.', // COPY:
     path: '/start',
   },
   contact: {
@@ -71,7 +71,7 @@ export const contactContent = {
     eyebrow: 'Contact',
     title: 'Send us a message.',
     intro:
-      'A quick question or something you would like to discuss? Write to us here. For a project estimate, use Start a project.',
+      'A quick question or something you would like to discuss? Write to us here. For a new project, use Start a project.',
   },
   projectLink: 'Start a project instead',
   formTitle: 'What would you like to tell us?',
@@ -90,7 +90,7 @@ export const contactContent = {
 export const closingCta: CtaContent = {
   eyebrow: 'Start a project', // COPY:
   title: 'Let’s build what moves your business forward.', // COPY:
-  body: 'Two minutes, a few questions and a rough estimate before you hit send.', // COPY:
+  body: 'Two minutes and a few questions. We’ll reply within one business day.', // COPY:
   label: 'Start a project', // COPY:
   to: '/start',
 }
@@ -188,7 +188,7 @@ export const homeContent = {
       },
       {
         title: 'Tell us what you need', // COPY:
-        body: 'Start with a short brief and rough estimate. We meet, then agree the scope and fixed quote.', // COPY:
+        body: 'Start with a short brief. We meet, then agree the scope and a fixed quote.', // COPY:
         detail: 'Brief · conversation · quote', // COPY:
       },
       {
@@ -394,17 +394,18 @@ export const processContent = {
     /**
      * The real flow, each step shown as a small interface of what the visitor sees: the brief
      * (it arrives in our inbox), our email reply, the meeting (in person or online) and the fixed
-     * quote that follows it. Illustrative: no real names. Prices come from the pricing data (the
-     * "Launch website" starting quote) and the address from data/site, on the Process page.
+     * quote that follows it. Illustrative: no real names and no prices. The address comes from
+     * data/site, on the Process page.
      */
     brief: {
       title: 'Send us your brief', // COPY:
       when: 'About two minutes', // COPY:
-      body: 'Answer a few questions and see a rough estimate. It lands in our inbox straight away.', // COPY:
+      body: 'Answer a few questions about what you need. It lands in our inbox straight away.', // COPY:
       heading: 'Start a project', // COPY:
       question: 'What are we building?', // COPY:
       options: ['A website', 'An app', 'Help with what I have'], // COPY:
-      estimateLabel: 'Rough estimate', // COPY:
+      summaryLabel: 'Your brief', // COPY:
+      summary: 'Website · 5 pages', // COPY:
       send: 'Send brief', // COPY:
     },
     reply: {
@@ -440,7 +441,6 @@ export const processContent = {
         { label: 'Timeline', value: '6 weeks' }, // COPY:
         { label: 'Payments', value: '3 milestones' }, // COPY:
       ],
-      totalLabel: 'Total', // COPY:
       accept: 'Accept quote', // COPY:
       /** What every project comes with (each backed by a policy or FAQ). */
       includes: ['30-day launch warranty', 'Staging link from week one', 'Yours on final payment'], // COPY:

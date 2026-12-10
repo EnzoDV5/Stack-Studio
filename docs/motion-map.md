@@ -268,7 +268,7 @@ small interface; the interfaces line up across the row (subgrid). Once a row of 
 screen it plays out as a story (`stepsStory`, seconds not scroll): each card pops up and lights
 up in turn, the visitor's cursor picks an option and sends the brief, picks a time, picks how to
 meet and accepts the quote, while our side happens on its own (the reply types itself, the date
-flips in, the quote fills and its total counts up), and a token (the brief, the invite, the
+flips in, the quote fills in), and a token (the brief, the invite, the
 quote) flies from each card to the next. Cards in the same row play one after another (the row of
 four from xl, pairs on tablets, one at a time on phones). The markup is the finished story, so with
 reduced motion the cards simply show it. NextSteps and ProcessLine are both `enter`: a deliberate

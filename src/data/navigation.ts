@@ -113,7 +113,7 @@ export const chromeCopy = {
   backToTop: 'Back to top', // COPY:
   footerEyebrow: 'Next step', // COPY:
   footerTitle: 'Got a project? Let’s build it properly.', // COPY:
-  footerBody: 'Tell us what you need in two minutes, with a rough estimate before you hit send.', // COPY:
+  footerBody: 'Tell us what you need in two minutes, and we’ll reply with a quote.', // COPY:
   contactHeading: 'Talk to us', // COPY:
   socialHeading: 'Follow', // COPY:
   navHeading: 'Sitemap', // COPY:

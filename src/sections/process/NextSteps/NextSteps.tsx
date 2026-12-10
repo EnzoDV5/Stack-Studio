@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/Button'
 import { Tag } from '@/components/ui/Tag'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { cn } from '@/lib/cn'
-import { formatCountable, parseCountable } from '@/lib/count-up'
 import { pad2 } from '@/lib/format'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { duration, ease, stepsStory as motion } from '@/lib/motion-tokens'
@@ -22,14 +21,14 @@ export interface NextStepsProps {
   eyebrow: string
   title: string
   intro: string
-  /** 01: the brief, with a real rough estimate. */
+  /** 01: the brief, with a short summary of what was picked (no prices). */
   brief: StepText & {
     heading: string
     question: string
     options: string[]
-    estimateLabel: string
-    /** e.g. "R 18 000 – R 24 500". */
-    estimate: string
+    summaryLabel: string
+    /** e.g. "Website · 5 pages". */
+    summary: string
     send: string
   }
   /** 02: our reply, as an email. */
@@ -58,9 +57,6 @@ export interface NextStepsProps {
   quote: StepText & {
     document: string
     lines: { label: string; value: string }[]
-    totalLabel: string
-    /** e.g. "R 21 000". */
-    total: string
     accept: string
     includes: string[]
   }
@@ -150,13 +146,13 @@ function layoutPoint(el: HTMLElement | null | undefined, root: HTMLElement, ax =
 
 /**
  * What happens once someone gets in touch, shown rather than told: four cards side by side, each
- * with the step above a small version of what the visitor sees (the brief with a real estimate,
+ * with the step above a small version of what the visitor sees (the brief,
  * our email reply, the meeting invite, the fixed quote). The interfaces are illustrative and
  * decorative; each card's title, timing and line carry the meaning for screen readers.
  * Signature motion: once a row of cards is well on screen it plays out as a story (stepsStory).
  * Each card pops up and lights up in turn; the visitor's cursor picks an option and sends the
  * brief, picks a time, picks how to meet and accepts the quote, while our side happens on its own
- * (the reply types, the invite arrives, the quote fills and counts up); a token flies from each
+ * (the reply types, the invite arrives, the quote fills in); a token flies from each
  * card to the next. The markup is the finished story, so with reduced motion (or no JS) the
  * cards simply show it.
  */
@@ -179,8 +175,6 @@ export function NextSteps({
     () => {
       const list = storyRef.current
       if (!list || reducedMotion) return
-      const total = list.querySelector<HTMLElement>('[data-total]')
-      const totalParts = parseCountable(quote.total)
 
       // Rebuilt whenever the grid changes shape: one row of four (xl), two by two, or a column.
       const mm = gsap.matchMedia()
@@ -331,7 +325,7 @@ export function NextSteps({
             tl.to(token, { scale: 0.4, opacity: 0, duration: duration.micro })
           }
 
-          // 01: the visitor picks what they're building, sees the estimate and sends the brief.
+          // 01: the visitor picks what they're building, sees the summary and sends the brief.
           const briefStory = (
             tl: gsap.core.Timeline,
             card: HTMLElement | undefined,
@@ -353,7 +347,7 @@ export function NextSteps({
             )
             fill(dots[1], '<')
             tl.fromTo(
-              find(card, '[data-estimate]'),
+              find(card, '[data-summary]'),
               { clipPath: 'inset(0% 100% 0% 0%)' },
               { clipPath: 'inset(0% 0% 0% 0%)', duration: motion.ui, ease: ease.out },
               `>${motion.beat}`,
@@ -456,7 +450,7 @@ export function NextSteps({
             )
           }
 
-          // 04: the quote fills in, the total counts up, and the visitor accepts it.
+          // 04: the quote fills in and the visitor accepts it.
           const quoteStory = (
             tl: gsap.core.Timeline,
             card: HTMLElement | undefined,
@@ -469,28 +463,6 @@ export function NextSteps({
               { opacity: 1, x: 0, duration: motion.ui, ease: ease.out, stagger: 0.1 },
               '<0.3',
             )
-            if (total && totalParts) {
-              const count = { n: 0 }
-              tl.fromTo(
-                count,
-                { n: 0 },
-                {
-                  n: totalParts.value,
-                  duration: motion.countUp,
-                  ease: ease.outQuart,
-                  onStart: () => {
-                    total.textContent = formatCountable(totalParts, 0)
-                  },
-                  onUpdate: () => {
-                    total.textContent = formatCountable(totalParts, Math.round(count.n / 100) * 100)
-                  },
-                  onComplete: () => {
-                    total.textContent = quote.total
-                  },
-                },
-                '-=0.2',
-              )
-            }
             tl.fromTo(
               findAll(card, '[data-include]'),
               { opacity: 0, x: -8 },
@@ -548,12 +520,9 @@ export function NextSteps({
         },
       )
 
-      return () => {
-        mm.revert()
-        if (total) total.textContent = quote.total
-      }
+      return () => mm.revert()
     },
-    { scope: storyRef, dependencies: [reducedMotion, quote.total], revertOnUpdate: true },
+    { scope: storyRef, dependencies: [reducedMotion], revertOnUpdate: true },
   )
 
   // Each card spans two rows of the list's subgrid (the step, then its interface), so the
@@ -661,9 +630,9 @@ export function NextSteps({
                   ))}
                 </div>
                 <div className="mt-auto pt-4">
-                  <p className="eyebrow text-muted">{brief.estimateLabel}</p>
-                  <p data-estimate="" className="mt-1 numeric text-heading-md">
-                    {brief.estimate}
+                  <p className="eyebrow text-muted">{brief.summaryLabel}</p>
+                  <p data-summary="" className="mt-1 text-heading-md">
+                    {brief.summary}
                   </p>
                   <span
                     data-send=""
@@ -810,12 +779,6 @@ export function NextSteps({
                       <dd>{line.value}</dd>
                     </div>
                   ))}
-                  <div className="flex items-baseline justify-between gap-3 pt-2">
-                    <dt className="text-muted">{quote.totalLabel}</dt>
-                    <dd data-total="" className="numeric text-heading-md">
-                      {quote.total}
-                    </dd>
-                  </div>
                 </dl>
                 <ul className="mt-3 grid gap-1 text-small text-muted">
                   {quote.includes.map((item) => (

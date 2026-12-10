@@ -25,13 +25,10 @@ import {
   visibleSteps,
   type OptionData,
 } from '@/lib/brief-steps'
-import { cn } from '@/lib/cn'
 import { estimate, type EstimateData } from '@/lib/estimate'
-import { summarizeResult } from '@/lib/estimate-summary'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { scrollToElement, scrollToTop } from '@/lib/lenis'
 import { distance, duration, ease } from '@/lib/motion-tokens'
-import type { PriceLabels } from '@/lib/offer'
 import { submitBrief } from '@/lib/submit-brief'
 import type { BriefPayload } from '@/lib/submit-brief'
 import type { SubmissionWriteResult } from '@/lib/firebase-submissions'
@@ -40,7 +37,6 @@ import { BriefProgress } from '@/sections/start/BriefProgress'
 import { BriefSuccess } from '@/sections/start/BriefSuccess'
 import { ContactStep } from '@/sections/start/ContactStep'
 import { CountStep } from '@/sections/start/CountStep'
-import { EstimatePanel } from '@/sections/start/EstimatePanel'
 import { MultiChoiceStep } from '@/sections/start/MultiChoiceStep'
 import { ReviewStep } from '@/sections/start/ReviewStep'
 import { SingleChoiceStep } from '@/sections/start/SingleChoiceStep'
@@ -51,8 +47,6 @@ export interface BriefFlowProps {
   copy: typeof BriefCopy
   steps: BriefStepConfig[]
   data: EstimateData
-  priceLabels: PriceLabels
-  partnerNote?: string
   initialAnswers: BriefAnswers
   initialStepId: string
   /** Name of what a deep link pre-selected, shown as a notice. */
@@ -66,16 +60,16 @@ const TEXT_INPUT =
   'input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea'
 
 /**
- * The quote builder. Steps come from config (data/brief.ts) and branch on the answers;
+ * The project brief. Steps come from config (data/brief.ts) and branch on the answers;
  * this component owns state, navigation, validation, keyboard shortcuts (Enter continues,
  * 1–9 picks an option), focus, analytics and submission. Each screen is its own component.
+ * It shows no prices: the studio replies with a quote. The estimate is only computed to
+ * record which kind of result each path lands on (analytics and the submission's `kind`).
  */
 export function BriefFlow({
   copy,
   steps,
   data,
-  priceLabels,
-  partnerNote,
   initialAnswers,
   initialStepId,
   prefillName,
@@ -87,7 +81,6 @@ export function BriefFlow({
     initBriefState(initialAnswers, initialStepId),
   )
   const { answers, errors, status } = state
-  const [drawerOpen, setDrawerOpen] = useState(false)
   // What was sent, for the success screen's reference and PDF copy.
   const [sent, setSent] = useState<{ record: BriefRecord; emailed: boolean } | null>(null)
   const reducedMotion = useReducedMotion()
@@ -105,10 +98,7 @@ export function BriefFlow({
   } | null>(null)
 
   const ctx = useMemo(() => ({ offerings: data.offerings }), [data.offerings])
-  const optionData: OptionData = useMemo(
-    () => ({ ...data, labels: { perMonth: copy.estimate.perMonth } }),
-    [data, copy.estimate.perMonth],
-  )
+  const optionData: OptionData = data
   const visible = useMemo(() => visibleSteps(steps, answers, ctx), [steps, answers, ctx])
   const stepIndex = Math.max(
     0,
@@ -219,12 +209,6 @@ export function BriefFlow({
       kind: s.kind,
     }))
 
-  const recommendation = summarizeResult(result, priceLabels, {
-    discovery: copy.estimate.discovery.required,
-    consult: copy.estimate.consult.body,
-    partnerConsult: copy.estimate.consult.partnerBody,
-  })
-
   const submit = async () => {
     // Bots fill hidden fields; humans don't. Pretend success, send nothing.
     if (honeypotRef.current?.value) {
@@ -255,7 +239,8 @@ export function BriefFlow({
         summary: Object.fromEntries(
           reviewRows.filter((r) => r.kind !== 'contact').map((r) => [r.label, r.value]),
         ),
-        result: { kind: result.kind, recommendation },
+        // No price goes out with the brief (the record, PDF and emails skip an empty one).
+        result: { kind: result.kind, recommendation: '' },
       }
       const fingerprint = JSON.stringify(answersForDelivery)
       if (pendingSubmission.current?.fingerprint !== fingerprint) {
@@ -340,16 +325,6 @@ export function BriefFlow({
     }
   }
 
-  const panel = (compact: boolean) => (
-    <EstimatePanel
-      result={result}
-      copy={copy.estimate}
-      priceLabels={priceLabels}
-      partnerNote={partnerNote}
-      compact={compact}
-    />
-  )
-
   /* ---------- Success ---------- */
   if (status === 'success') {
     return (
@@ -373,9 +348,6 @@ export function BriefFlow({
             }
           />
         </div>
-        {result.kind !== 'none' && (
-          <div className="lg:col-span-4 lg:col-start-9">{panel(false)}</div>
-        )}
       </div>
     )
   }
@@ -567,8 +539,7 @@ export function BriefFlow({
       </div>
 
       <aside className="hidden lg:col-span-4 lg:col-start-9 lg:block">
-        <div className="sticky top-[calc(var(--spacing-header)+1.5rem)] space-y-5">
-          {panel(false)}
+        <div className="sticky top-[calc(var(--spacing-header)+1.5rem)]">
           <BriefAside
             title={copy.aside.title}
             body={copy.aside.body}
@@ -578,7 +549,7 @@ export function BriefFlow({
         </div>
       </aside>
 
-      {/* Mobile: WhatsApp below the form, and a sticky estimate bar with an expandable panel. */}
+      {/* Mobile: WhatsApp and email below the form. */}
       <div className="lg:hidden">
         <BriefAside
           title={copy.aside.title}
@@ -586,56 +557,6 @@ export function BriefFlow({
           whatsapp={whatsapp}
           email={email}
         />
-      </div>
-      <div className="sticky bottom-0 z-40 -mx-(--spacing-gutter) border-t border-tone bg-ink/95 backdrop-blur lg:hidden">
-        {/* Always rendered so it can open and close smoothly: grid rows 0fr → 1fr for the
-            height (like the Accordion), the content fading and settling in as it opens. */}
-        <div
-          id={`${formId}-drawer`}
-          inert={!drawerOpen}
-          className={cn(
-            'grid transition-[grid-template-rows] duration-(--duration-fast) ease-(--ease-in-out-expo) motion-reduce:transition-none',
-            drawerOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
-          )}
-        >
-          <div className="min-h-0 overflow-hidden">
-            <div
-              className={cn(
-                'max-h-[60svh] overflow-y-auto px-4 pt-4 transition-[opacity,translate] duration-(--duration-fast) ease-(--ease-out-expo) motion-reduce:transition-none',
-                drawerOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0',
-              )}
-            >
-              {panel(true)}
-            </div>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => setDrawerOpen((open) => !open)}
-          aria-expanded={drawerOpen}
-          aria-controls={`${formId}-drawer`}
-          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-        >
-          <span className="shrink-0 eyebrow text-muted">{copy.estimate.mobileToggle}</span>
-          <span className="flex min-w-0 items-center gap-3 numeric text-small font-semibold">
-            <span className="truncate">{recommendation || '—'}</span>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              className={cn(
-                'size-4 shrink-0 text-accent transition-transform duration-(--duration-fast) ease-(--ease-out-expo)',
-                drawerOpen && 'rotate-180',
-              )}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m4 10 4-4 4 4" />
-            </svg>
-          </span>
-        </button>
       </div>
     </div>
   )

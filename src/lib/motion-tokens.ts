@@ -298,8 +298,6 @@ export const stepsStory = {
   /** How many times the reply's typing dots bob (seconds each way) before the message appears. */
   typingBobs: 2,
   typingBob: 0.12,
-  /** Seconds for the quote's total to count up. */
-  countUp: 0.8,
   /** How long the last card stays lit once the story ends. */
   hold: 1.2,
 } as const

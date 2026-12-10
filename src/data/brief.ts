@@ -1,8 +1,8 @@
 /**
- * The Start a project quote builder (/start), as configuration. Steps render in this order
+ * The Start a project brief (/start), as configuration. Steps render in this order
  * when all their `showIf` conditions pass; progress counts only visible steps. Options with
- * a `source` are resolved from services/addons/plans (lib/brief-steps.ts). The copy for
- * every estimate result lives here too. Rules: docs/pricing-model.md.
+ * a `source` are resolved from services/addons/plans (lib/brief-steps.ts). No prices are
+ * shown: we reply to every brief with a quote. Rules: docs/pricing-model.md.
  */
 import type { BriefStepConfig, ShowIf, TimelineOption } from '@/types'
 
@@ -54,7 +54,7 @@ export const briefSteps: BriefStepConfig[] = [
     field: 'buildKind',
     label: 'Build', // COPY:
     title: 'What are we building?', // COPY:
-    hint: 'Start broad. Next you’ll pick the kind, with its starting price.', // COPY:
+    hint: 'Start broad. Next you’ll pick the kind.', // COPY:
     options: [
       {
         value: 'website',
@@ -365,7 +365,7 @@ export const briefCopy = {
     eyebrow: 'Start a project', // COPY:
     title: 'Tell us what you need.', // COPY:
     intro:
-      'A few quick questions, about two minutes. You’ll see an estimate or a recommended plan as you go, and nothing is sent until the last step.', // COPY:
+      'A few quick questions, about two minutes. Nothing is sent until the last step, and we reply with a quote.', // COPY:
   },
 
   nav: {
@@ -379,7 +379,7 @@ export const briefCopy = {
     progressLabel: 'Brief progress', // COPY:
     decrease: 'Fewer', // COPY:
     increase: 'More', // COPY:
-    includedPages: (n: number) => `${n} included in the price.`, // COPY:
+    includedPages: (n: number) => `${n} included as standard.`, // COPY:
   },
 
   fields: {
@@ -416,56 +416,6 @@ export const briefCopy = {
     message: 'Please keep this under 2 000 characters.', // COPY:
     consent: 'Please agree to the privacy notice so we can reply.', // COPY:
     summary: 'Please fix the highlighted field.', // COPY:
-  },
-
-  estimate: {
-    title: 'Live estimate', // COPY:
-    empty: 'Answer a few questions to see an estimate.', // COPY:
-    perMonth: '/month', // COPY:
-    perHour: '/hour', // COPY:
-    disclaimer: 'Indicative estimate. Final quote after a short call.', // COPY:
-    breakdownLabel: 'Breakdown', // COPY:
-    timelineAdjust: 'Timeline adjustment', // COPY:
-    range: {
-      label: 'Estimated build', // COPY:
-      monthlyLabel: 'After launch', // COPY:
-      careNudge: (price: string) =>
-        `Most clients add Website Care from ${price}/month after launch.`, // COPY:
-      extraPages: (n: number) => `${n} extra page${n === 1 ? '' : 's'}`, // COPY:
-      extraLanguages: (n: number) => `${n} extra language${n === 1 ? '' : 's'}`, // COPY:
-    },
-    discovery: {
-      label: 'Where it starts', // COPY:
-      required: (price: string) => `Starts with Discovery & Scoping from ${price}`, // COPY:
-      optional: (price: string) =>
-        `We confirm scope on a short call. Complex builds start with Discovery & Scoping from ${price}.`, // COPY:
-      context: (name: string, price: string) => `${name}: ${price}`, // COPY:
-      why: 'Discovery turns requirements into a buildable plan and a full development estimate.', // COPY:
-    },
-    audit: {
-      label: 'Where it starts', // COPY:
-      title: (name: string, price: string, isFrom: boolean) =>
-        `${name} ${isFrom ? 'from ' : ''}${price}`, // COPY:
-      credit: 'The audit fee is credited against a takeover signed within 30 days.', // COPY:
-      next: (name: string, price: string) => `Then: ${name} from ${price}`, // COPY:
-      emergency: (price: string) => `Down right now? Same-day emergency work is ${price}/hour.`, // COPY:
-    },
-    plan: {
-      label: 'Recommended plan', // COPY:
-      alternative: 'Or', // COPY:
-      hourly: (name: string, price: string) => `${name}: ${price}/hour`, // COPY:
-      needsAudit: 'Starts with an audit and takeover.', // COPY:
-      minTerm: (n: number) => `${n}-month minimum, billed monthly in advance.`, // COPY:
-      hours: (label: string) => `${label} included each month`, // COPY:
-      reservedHours: (label: string) => `${label} reserved each month`, // COPY:
-    },
-    consult: {
-      label: 'Next step', // COPY:
-      body: 'We’ll suggest the right starting point after a short call.', // COPY:
-      partnerBody:
-        'We’ll read what you have in mind, then agree the projects, monthly hours and a tailored quote with you.', // COPY:
-    },
-    mobileToggle: 'Estimate', // COPY:
   },
 
   review: {

@@ -24,7 +24,6 @@ const optionData: OptionData = {
   plans,
   addOns,
   timelines: timelineOptions,
-  labels: { perMonth: '/month' },
 }
 const contact = {
   name: 'Test Client',

@@ -3,8 +3,7 @@ import { useSearchParams } from 'react-router'
 import { Section } from '@/components/layout/Section'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { briefCopy, briefSteps } from '@/data/brief'
-import { pageMeta, pricingContent } from '@/data/pages'
-import { planFamilies } from '@/data/plans'
+import { pageMeta } from '@/data/pages'
 import { quotePresets } from '@/data/quotes'
 import { site, whatsappHref } from '@/data/site'
 import { loadDraft } from '@/lib/brief-draft'
@@ -16,10 +15,8 @@ import { BriefFlow } from '@/sections/start/BriefFlow'
 import { PageTitle } from '@/sections/shared/PageTitle'
 import type { BriefAnswers } from '@/types'
 
-const partnerNote = planFamilies.find((f) => f.id === 'partner')?.note
-
 /**
- * /start: the quote builder. Deep links pre-fill it (?path=, ?kind=<website|app|software>,
+ * /start: the project brief (no prices; we reply with a quote). Deep links pre-fill it (?path=, ?kind=<website|app|software>,
  * ?type=<offering>, ?plan=<plan>, ?quote=<starting quote>, ?partner=)
  * on top of any draft saved in this tab, then it resumes at the first open step.
  */
@@ -47,8 +44,6 @@ export function StartPage() {
           copy={briefCopy}
           steps={briefSteps}
           data={defaultEstimateData}
-          priceLabels={pricingContent.priceLabels}
-          partnerNote={partnerNote}
           initialAnswers={initial.answers}
           initialStepId={initial.stepId}
           prefillName={initial.prefillName}

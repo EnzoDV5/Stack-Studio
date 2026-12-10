@@ -225,7 +225,9 @@ cleared: use only `ink`, `ink-*`, `paper`, `paper-*`, `white`, `orange`, `orange
    `stageRows(..., { prices: false })`); its 05 Hosting and care group is the monthly plan
    cards, the only place plan prices appear (`/services#plans`, which the old
    `/pricing` URL redirects to). Process (`/process`) has the next steps, the
-   week-by-week timeline, payment terms and how care runs. The brief gives the real estimate.
+   week-by-week timeline, payment terms and how care runs, with no project prices. The brief
+   (`/start`) shows no prices either (no estimate panel, no option prices) and sends none: it
+   only collects what the client wants, and the studio replies with a quote.
 
 - **Tone flow:** `ToneController` (app shell) makes `[data-tone]` sections transparent
   (`html.tone-flow`) and switches `--page-*` colours in one short fade (`tone.switch`)

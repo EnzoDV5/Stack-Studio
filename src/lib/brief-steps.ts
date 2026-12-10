@@ -14,7 +14,6 @@ import type {
   ShowIf,
   TimelineOption,
 } from '@/types'
-import { formatPrice } from './format'
 
 export interface StepContext {
   offerings: Offering[]
@@ -24,8 +23,6 @@ export interface OptionData extends StepContext {
   addOns: AddOn[]
   plans: Plan[]
   timelines: TimelineOption[]
-  /** Short copy used in option metas, e.g. "/month". */
-  labels: { perMonth: string }
 }
 
 /** Websites get the website questions; apps and team software share the software ones. */
@@ -133,7 +130,6 @@ function fromSource(
         value: o.id,
         label: o.name,
         description: o.summary,
-        meta: `${formatPrice(o.fromPrice)}+`,
       }))
     case 'websiteAddOns':
       return data.addOns
@@ -142,7 +138,6 @@ function fromSource(
           value: a.id,
           label: a.name,
           description: a.description,
-          meta: `+ ${formatPrice(a.price)}`,
         }))
     case 'carePlans':
       return data.plans
@@ -151,7 +146,6 @@ function fromSource(
           value: p.id,
           label: p.name,
           description: p.tagline,
-          meta: `${formatPrice(p.pricePerMonth)}${data.labels.perMonth}`,
         }))
     case 'timelines':
       return data.timelines.map((t) => ({

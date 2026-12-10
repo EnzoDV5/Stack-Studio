@@ -8,8 +8,8 @@ export const policies: Policies = {
   paymentSchedules: [
     {
       id: 'standard',
-      label: 'Projects under R50,000', // COPY:
-      appliesTo: 'Projects under R50,000', // COPY:
+      label: 'Smaller projects', // COPY:
+      appliesTo: 'Smaller projects', // COPY:
       maxProjectValue: 50_000,
       milestones: [
         { label: 'To start', percent: 50 }, // COPY:
@@ -20,7 +20,7 @@ export const policies: Policies = {
     {
       id: 'large',
       label: 'Larger projects', // COPY:
-      appliesTo: 'Projects of R50,000 and more', // COPY:
+      appliesTo: 'Larger projects', // COPY:
       maxProjectValue: null,
       milestones: [
         { label: 'To start', percent: 30 }, // COPY:
@@ -57,7 +57,7 @@ export const policies: Policies = {
       id: 'domains',
       title: 'Domains', // COPY:
       body: [
-        'Website Care and Managed Software each include one standard domain registration or renewal up to R600 a year. Partner, extra and premium domains are billed at cost.', // COPY:
+        'Website Care and Managed Software each include one standard domain registration or renewal. Partner, extra and premium domains are billed at cost.', // COPY:
       ],
     },
     {
@@ -93,7 +93,7 @@ export const policies: Policies = {
       'Large content changes', // COPY:
     ],
     outro:
-      'Extra requests are quoted first at R400/hour. Partner reserves hours for regular project work; hosting is separate.', // COPY:
+      'Extra requests are quoted before we start. Partner reserves hours for regular project work; hosting is separate.', // COPY:
   },
   vatNote: 'Prices exclude VAT where applicable.', // COPY: confirm VAT status
   hostingOnRequest: 'Hosting-only available on request.', // COPY:

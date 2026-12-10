@@ -30,7 +30,7 @@ export const values: ValueItem[] = [
   {
     id: 'proof',
     title: 'Proof over promises', // COPY:
-    body: 'We show real work, real process and real prices. You shouldn’t have to take our word for it.', // COPY:
+    body: 'We show real work and a real process. You shouldn’t have to take our word for it.', // COPY:
     icon: media.studio.values.proof,
   },
   {

@@ -48,7 +48,7 @@ export const plans: Plan[] = [
       STANDARD_DOMAIN_ALLOWANCE_YEARLY / 12,
     includes: [
       'Hosting, SSL and DNS for one website', // COPY:
-      'One standard domain, up to R600/year', // COPY:
+      'One standard domain', // COPY:
       'Backups, uptime checks and security updates', // COPY:
       'Up to 1 hour of routine care and fixes each month', // COPY:
     ],
@@ -75,7 +75,7 @@ export const plans: Plan[] = [
     includedHours: MANAGED_CHANGE_REQUESTS * HOURS_PER_CHANGE_REQUEST,
     includes: [
       'Hosting, SSL and DNS for one website and one standard app', // COPY:
-      'One standard domain, up to R600/year', // COPY:
+      'One standard domain', // COPY:
       'Monitoring, backups, security updates and deployments', // COPY:
       'Up to 2 hours of routine technical care each month', // COPY:
       `${MANAGED_CHANGE_REQUESTS} small change tickets each month, up to ${HOURS_PER_CHANGE_REQUEST} hour each`, // COPY:
