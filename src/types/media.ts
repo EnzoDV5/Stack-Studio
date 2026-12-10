@@ -53,7 +53,8 @@ export interface IllustrationJourneyAsset extends IllustrationSceneAsset {
 }
 
 /**
- * Pre-rendered frames played back by scroll (ImageSequence), e.g. the Services phone turn.
+ * Pre-rendered frames played back on a canvas (ImageSequence), by scroll or on their own, e.g.
+ * the Services phone turn.
  * Every rendition has the same frames at a different width; the player picks the sharpest one
  * the slot needs. The last frame doubles as the still (no JS, reduced motion).
  */

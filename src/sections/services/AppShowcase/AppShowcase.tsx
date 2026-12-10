@@ -4,6 +4,7 @@ import { ImageSequence } from '@/components/media/ImageSequence'
 import { Button } from '@/components/ui/Button'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Heading } from '@/components/ui/Heading'
+import { phoneTurn } from '@/lib/motion-tokens'
 import type { OfferRow } from '@/lib/offer'
 import { OfferAccordion } from '@/sections/services/OfferAccordion'
 import type { CtaLink, ImageSequenceAsset } from '@/types'
@@ -28,9 +29,9 @@ export interface AppShowcaseProps {
 
 /**
  * Apps and software: the Build offerings beyond websites, as dropdowns beside the phone.
- * Signature motion (scrubbed, not pinned): as the phone
- * scrolls up through the view it turns from its back to face the visitor with an app on
- * screen. Reduced motion: the finished pose, still.
+ * Signature motion (an enter, timed): once the phone is well on screen it turns on its own,
+ * from its back to face the visitor with an app on screen. It plays once and doesn't follow
+ * the scroll. Reduced motion: the finished pose, still.
  */
 export function AppShowcase({
   id,
@@ -67,6 +68,7 @@ export function AppShowcase({
         <div className={styles.stage}>
           <ImageSequence
             sequence={phone}
+            play={phoneTurn}
             sizes="(min-width: 768px) 34rem, 80vw"
             className="relative mx-auto w-full max-w-136"
           />

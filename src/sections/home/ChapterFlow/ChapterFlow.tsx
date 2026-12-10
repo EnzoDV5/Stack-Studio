@@ -40,8 +40,6 @@ interface ChapterState {
   recoding: boolean
 }
 
-const deviceScroll = { start: 'top 90%', end: 'center 45%', scrub: 0.7, ease: 'sine.inOut' }
-
 function WebsiteMockup({
   screen,
   solutions,
@@ -218,7 +216,6 @@ function SoftwareMockup({
         <div ref={laptopRef} className={styles.softwareLaptop}>
           <ImageSequence
             sequence={laptop}
-            scroll={deviceScroll}
             sizes="(min-width: 1920px) 640px, (min-width: 1024px) 33vw, (min-width: 640px) 53vw, 105vw"
             className={styles.softwareSequence}
           />
@@ -226,7 +223,6 @@ function SoftwareMockup({
         <div ref={phoneRef} className={styles.softwarePhone}>
           <ImageSequence
             sequence={phone}
-            scroll={deviceScroll}
             sizes="(min-width: 1920px) 275px, (min-width: 1024px) 14vw, (min-width: 640px) 22vw, 45vw"
             className={styles.softwareSequence}
           />

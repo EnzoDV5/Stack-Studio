@@ -2,8 +2,8 @@ import { useRef, useState } from 'react'
 import { useInView } from '@/hooks/useInView'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { cn } from '@/lib/cn'
-import { gsap, useGSAP } from '@/lib/gsap'
-import { phoneTurn } from '@/lib/motion-tokens'
+import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
+import { deviceScroll } from '@/lib/motion-tokens'
 import type { ImageSequenceAsset } from '@/types'
 
 export interface ImageSequenceProps {
@@ -16,6 +16,12 @@ export interface ImageSequenceProps {
    * token, e.g. `phoneTurn` (the default) or `laptopTurn`.
    */
   scroll?: { start: string; end: string; scrub: number; ease: string }
+  /**
+   * Plays the frames on its own instead, once, when the element scrolls in past `start`:
+   * `duration` seconds with `ease`, after waiting up to `wait` seconds for the frames still
+   * loading. A motion token, e.g. `phoneTurn` or `laptopTurn`. Takes the place of `scroll`.
+   */
+  play?: { start: string; duration: number; ease: string; wait: number }
   className?: string
 }
 
@@ -29,16 +35,18 @@ function pickRendition(renditions: Rendition[], slotWidth: number): Rendition | 
 }
 
 /**
- * Pre-rendered frames played back by scroll, like the product turns on Apple's pages: the
- * frames load as it approaches, then each scroll position draws its frame on a canvas
- * (scrubbed and cross-faded, so it glides rather than steps). Until the first frame is drawn,
+ * Pre-rendered frames played back on a canvas, like the product turns on Apple's pages: the
+ * frames load as it approaches, then either each scroll position draws its frame (`scroll`,
+ * scrubbed) or the frames play out on their own once it's on screen (`play`, timed). Either
+ * way neighbouring frames are cross-faded, so it glides rather than steps. Until the first frame is drawn,
  * and with reduced motion or without JS, the last frame is shown as a plain image with the alt
  * text.
  */
 export function ImageSequence({
   sequence,
   sizes = '100vw',
-  scroll = phoneTurn,
+  scroll = deviceScroll,
+  play,
   className,
 }: ImageSequenceProps) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -73,27 +81,33 @@ export function ImageSequence({
       let revealed = false
       let alive = true
 
-      /** The nearest loaded frame at or before `index`, else after it. */
-      const nearest = (index: number) => {
-        for (let i = index; i >= 0; i--) if (loaded[i]) return i
-        for (let i = index + 1; i < count; i++) if (loaded[i]) return i
+      let loadedCount = 0
+
+      /** The nearest loaded frame at or before `index` (direction -1), or at or after it (1). */
+      const nearest = (index: number, direction: 1 | -1) => {
+        for (let i = index; i >= 0 && i < count; i += direction) if (loaded[i]) return i
         return -1
       }
 
-      // Draws the scroll position between two frames: a cross-fade of the frame before and the
-      // frame after, so the turn glides instead of stepping. Additive ('lighter') drawing of
-      // the two weighted frames is an exact blend, transparent edges included. While frames
-      // are still loading it falls back to the nearest one that has.
+      // Draws the position between two frames: a cross-fade of the loaded frame before and the
+      // loaded frame after, so the turn glides instead of stepping (while frames are still
+      // loading the gap is just wider). Additive ('lighter') drawing of the two weighted frames
+      // is an exact blend, transparent edges included.
       const draw = () => {
         const position = Math.min(Math.max(state.frame, 0), count - 1)
-        if (Math.abs(position - shown) < 0.02) return
-        const before = Math.floor(position)
-        const after = Math.min(before + 1, count - 1)
-        const mix = position - before
+        // Skips sub-frame changes, but always lands exactly on the first and last frames.
+        const end = position === 0 || position === count - 1
+        if (position === shown || (!end && Math.abs(position - shown) < 0.02)) return
+        let before = nearest(Math.floor(position), -1)
+        let after = nearest(Math.ceil(position), 1)
+        if (before < 0) before = after
+        if (after < 0) after = before
+        if (before < 0) return
+        const mix = after > before ? (position - before) / (after - before) : 0
         const a = images[before]
         const b = images[after]
         context.clearRect(0, 0, canvas.width, canvas.height)
-        if (a && b && loaded[before] && loaded[after] && mix > 0.01) {
+        if (a && b && mix > 0.01 && mix < 0.99) {
           context.globalCompositeOperation = 'lighter'
           context.globalAlpha = 1 - mix
           context.drawImage(a, 0, 0, canvas.width, canvas.height)
@@ -102,8 +116,7 @@ export function ImageSequence({
           context.globalAlpha = 1
           context.globalCompositeOperation = 'source-over'
         } else {
-          const index = nearest(Math.round(position))
-          const image = images[index]
+          const image = mix < 0.5 ? a : b
           if (!image) return
           context.drawImage(image, 0, 0, canvas.width, canvas.height)
         }
@@ -122,6 +135,7 @@ export function ImageSequence({
         for (let i = 0; i < count; i += step) if (!order.includes(i)) order.push(i)
       }
       if (!order.includes(count - 1)) order.splice(1, 0, count - 1)
+      let onAllLoaded: (() => void) | undefined
       for (const index of order) {
         const image = new window.Image()
         image.decoding = 'async'
@@ -132,27 +146,70 @@ export function ImageSequence({
           .then(() => {
             if (!alive) return
             loaded[index] = true
+            loadedCount += 1
             shown = -1
             draw()
+            if (loadedCount === count) onAllLoaded?.()
           })
           .catch(() => undefined)
       }
 
-      gsap.to(state, {
-        frame: count - 1,
-        // The frames are evenly spaced; the easing gives the motion its slow start and settle.
-        ease: scroll.ease,
-        onUpdate: draw,
-        scrollTrigger: { trigger: root, start: scroll.start, end: scroll.end, scrub: scroll.scrub },
-      })
+      if (play) {
+        // Timed: once it's in, play the frames through on their own. The frames are evenly
+        // spaced; the easing gives the turn its gentle start and settle. It waits (briefly) for
+        // the frames still loading, so the turn doesn't run ahead of them.
+        const tween = gsap.to(state, {
+          frame: count - 1,
+          duration: play.duration,
+          ease: play.ease,
+          paused: true,
+          onUpdate: draw,
+        })
+        let fallback: gsap.core.Tween | undefined
+        const start = () => {
+          fallback?.kill()
+          onAllLoaded = undefined
+          if (!tween.isActive() && tween.progress() === 0) tween.play()
+        }
+        const arm = () => {
+          if (loadedCount === count) return start()
+          onAllLoaded = start
+          fallback = gsap.delayedCall(play.wait, start)
+        }
+        const trigger = ScrollTrigger.create({
+          trigger: root,
+          start: play.start,
+          once: true,
+          onEnter: arm,
+        })
+        // Mounted (or restored) already past the start line: play now.
+        if (trigger.scroll() >= trigger.start) {
+          trigger.kill()
+          arm()
+        }
+      } else {
+        gsap.to(state, {
+          frame: count - 1,
+          // The frames are evenly spaced; the easing gives the motion its slow start and settle.
+          ease: scroll.ease,
+          onUpdate: draw,
+          scrollTrigger: {
+            trigger: root,
+            start: scroll.start,
+            end: scroll.end,
+            scrub: scroll.scrub,
+          },
+        })
+      }
 
       return () => {
         alive = false
+        onAllLoaded = undefined
         // Stops frames still downloading (an empty src would request the page itself).
         for (const image of images) image.removeAttribute('src')
       }
     },
-    { scope: rootRef, dependencies: [playing, sequence, scroll], revertOnUpdate: true },
+    { scope: rootRef, dependencies: [playing, sequence, scroll, play], revertOnUpdate: true },
   )
 
   return (

@@ -235,36 +235,52 @@ export const macbook = {
 } as const
 
 /**
- * AppShowcase (Services): the phone turns from its back to face the viewer as it scrolls
- * through the viewport (scrubbed, not pinned). The frames
- * come from scripts/devices.
+ * ChapterFlow (Home): the laptop and phone open and turn with the scroll (ImageSequence's
+ * default scrubbed playback).
  */
-export const phoneTurn = {
-  /** The turn starts as the phone's top comes up past this line… */
-  start: 'top 92%',
-  /** …and it faces the viewer once its centre reaches the middle of the view. */
-  end: 'center 50%',
+export const deviceScroll = {
+  /** The turn starts as the device's top comes up past this line… */
+  start: 'top 90%',
+  /** …and it's done once its centre is a little above the middle of the view. */
+  end: 'center 45%',
   /** Seconds the frame takes to catch up with the scroll, so the turn glides. */
-  scrub: 1,
-  /** Eases in and out, so the spin starts gently and settles as it faces the viewer. */
+  scrub: 0.7,
+  /** Eases in and out, so the turn starts gently and settles. */
   ease: 'sine.inOut',
 } as const
 
 /**
- * DesktopShowcase (Services): the laptop opens its lid and turns to face the content beside it
- * as it scrolls through the viewport (scrubbed, like the phone turn above it: a deliberate
- * exception to "neighbours never share a trigger", asked for by the studio). Longer than the
- * phone's, since the lid and the turn happen together. The frames come from scripts/devices.
+ * AppShowcase (Services): once the phone is well on screen it turns from its back to face the
+ * viewer on its own (timed, not tied to the scroll; it plays once). The frames come from
+ * scripts/devices.
+ */
+export const phoneTurn = {
+  /** Plays once the phone's centre comes up past this line, so most of it is on screen as it turns. */
+  start: 'center 75%',
+  /** Seconds the turn takes. */
+  duration: 2.2,
+  /** Eases in and out, so the spin starts gently and settles as it faces the viewer. */
+  ease: 'power2.inOut',
+  /** Longest it waits for frames still loading before it plays anyway (seconds). */
+  wait: 1.2,
+} as const
+
+/**
+ * DesktopShowcase (Services): once the laptop is well on screen its lid lifts and it turns to
+ * face the content beside it, on its own (timed, plays once), like the phone turn above it: a
+ * deliberate exception to "neighbours never share a trigger", asked for by the studio. Longer
+ * than the phone's, since the lid and the turn happen together. The frames come from
+ * scripts/devices.
  */
 export const laptopTurn = {
-  /** Starts as the laptop's top comes up past this line… */
-  start: 'top 85%',
-  /** …and it's open, facing the content, once its centre is a little above the middle. */
-  end: 'center 42%',
-  /** Seconds the frame takes to catch up with the scroll, so it glides. */
-  scrub: 1,
+  /** Plays once the laptop's centre comes up past this line, so most of it is on screen. */
+  start: 'center 75%',
+  /** Seconds the lid and the turn take. */
+  duration: 2.6,
   /** Eases in and out: the lid lifts gently, swings, then settles. */
-  ease: 'sine.inOut',
+  ease: 'power2.inOut',
+  /** Longest it waits for frames still loading before it plays anyway (seconds). */
+  wait: 1.2,
 } as const
 
 /**

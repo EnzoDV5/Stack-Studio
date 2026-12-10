@@ -30,8 +30,8 @@ export interface DesktopShowcaseProps {
 /**
  * Desktop software: a large laptop on the left (it runs off the page edge), the copy and
  * offerings on the right: the mirror of the phone section above it. Signature motion
- * (scrubbed): as it scrolls through the view the lid lifts from shut, the display wakes on a
- * desktop app and the laptop turns to face the copy. Reduced motion: the laptop open, still.
+ * (an enter, timed): once it's well on screen the lid lifts from shut on its own, the display
+ * wakes on a desktop app and the laptop turns to face the copy. It plays once. Reduced motion: the laptop open, still.
  */
 export function DesktopShowcase({
   id,
@@ -52,7 +52,7 @@ export function DesktopShowcase({
         <div className={styles.stage}>
           <ImageSequence
             sequence={laptop}
-            scroll={laptopTurn}
+            play={laptopTurn}
             sizes="(min-width: 768px) 62vw, 120vw"
             className="relative w-full"
           />

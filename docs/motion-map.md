@@ -73,7 +73,7 @@ Clashes: 3→4→5→6 are four `enter` reveals in a row. FadeUp is used on whol
 | --- | --------------- | ------ | ------------------------------------------------ | ------- |
 | 1   | PageTitle       | paper  | Static                                           | none    |
 | 2   | StageExplorer   | paper  | "What do you need?" index, Websites dropdowns    | none    |
-| 3   | AppShowcase     | dark   | iPhone turns to face the viewer (frames)         | scrub   |
+| 3   | AppShowcase     | dark   | iPhone turns to face the viewer, once (frames)   | enter   |
 | 4   | DesktopShowcase | dark   | MacBook opens and turns, once (frames)           | enter   |
 | 5   | StageExplorer   | paper  | Fix or improve: illustration assembles, idles    | enter   |
 | 6   | ProcessLine     | dark   | Timeline enters and responds to hover            | enter   |
@@ -191,8 +191,8 @@ carousel. IntersectionObserver sees where they really are, sideways reel include
 assembles under the preloader or page wipe (`useIntro().ready`).
 
 **Deliberate deviations.** On /services the phone turn (AppShowcase) and the laptop
-opening (DesktopShowcase) are neighbours and both scrubbed: the studio asked for both devices
-to follow the scroll. They read as a pair rather than a repeat: mirrored layouts (phone right,
+opening (DesktopShowcase) are neighbours and both enters: the studio asked for both devices to
+play on their own once they're in view, not follow the scroll. They read as a pair rather than a repeat: mirrored layouts (phone right,
 laptop left), different devices and different motions (a spin, a lid opening). StudioSnippet's parallax is pointer-driven, not scroll-driven,
 so Home's last two sections read hover · enter. `Parallax trigger="scroll"` is still the
 default elsewhere. ProcessLine (on /process) plays on entry and is then driven by hover and
@@ -223,8 +223,8 @@ bottom (`macbook.open` + `macbook.perScreen` per screenful, times `macbook.portr
 portrait screens, where the laptop is small). The narrative is static; the gallery
 reveals before its Parallax drift.
 
-**Services:** ServicesHero (load: compile) · StageExplorer (MediaReveal on framed images and video: 01 Websites) · AppShowcase (scrub: phone turn, 02 Apps and software) ·
-DesktopShowcase (scrub: the laptop opens, 03 Desktop software) · StageExplorer (none: 04 Fix or
+**Services:** ServicesHero (load: compile) · StageExplorer (MediaReveal on framed images and video: 01 Websites) · AppShowcase (enter: phone turn, 02 Apps and software) ·
+DesktopShowcase (enter: the laptop opens, 03 Desktop software) · StageExplorer (none: 04 Fix or
 improve) · MonthlyPlans (hover: the Partner card's stack mark spreads its layers, 05 Hosting and
 care) · FaqSection (click) · ClosingCta (enter). The page groups the offer the way
 visitors look for it; the five stages stay the model elsewhere. Build splits into websites (the
@@ -238,13 +238,15 @@ gives the estimate); each build service's dropdown opens the brief with it picke
 (`/start?type=<id>`). The plan cards in Hosting and care are the one place plan prices appear.
 AppShowcase ("Apps and software") is where apps get their own moment, since most
 client work is websites: an orange iPhone 17 Pro spins on its upright axis from its back, through its side, to
-face the visitor with an illustrative bookings app on screen, scrubbed as it scrolls up
-through the view (`phoneTurn`: phone top at 92% to its centre at 50%, 80 evenly spaced frames, cross-faded, eased by `phoneTurn.ease`). It isn't pinned
+face the visitor with an illustrative bookings app on screen. It plays on its own, once, when
+the phone's centre comes up past 75% of the view (`phoneTurn`: 2.2s, 80 evenly spaced frames,
+cross-faded, eased by `phoneTurn.ease`; it waits up to `phoneTurn.wait` for frames still
+loading so the turn never runs ahead of them), and doesn't follow the scroll. It isn't pinned
 (the page has no pin). The frames are pre-rendered from a 3D model
 (scripts/devices) and drawn on a canvas by `ImageSequence`; no 3D library ships. Reduced
 motion: the finished pose as a still image. DesktopShowcase mirrors the phone: a large MacBook on the left (it bleeds off the page edge),
-the copy and offerings on the right. As it scrolls through the view (`laptopTurn`: laptop top
-at 85% to its centre at 42%, 72 evenly spaced frames, cross-faded) the lid lifts from shut,
+the copy and offerings on the right. Once its centre comes up past 75% of the view it plays on its own
+(`laptopTurn`: 2.6s, 72 evenly spaced frames, cross-faded): the lid lifts from shut,
 the display wakes on an illustrative stock and orders app and it turns to face the copy. Each group has
 its own layout, picked for what it sells (`StageBlock layout`): Websites `feature` (the
 intro beside an image, then dropdowns), Fix or improve `figures` (one spread: the intro, the
