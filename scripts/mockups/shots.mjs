@@ -35,6 +35,7 @@ export const shots = [
   { project: 'forge-your-future', name: 'imagine', device: 'desktop', path: '/worlds/imagine' },
   { project: 'forge-your-future', name: 'build', device: 'desktop', path: '/worlds/build' },
   { project: 'forge-your-future', name: 'quiz', device: 'desktop', path: '/stress-buster' },
+  { project: 'forge-your-future', name: 'shape', device: 'tablet', path: '/worlds/shape' },
   { project: 'forge-your-future', name: 'home', device: 'mobile', path: '/' },
   { project: 'forge-your-future', name: 'shape', device: 'mobile', path: '/worlds/shape' },
   { project: 'forge-your-future', name: 'capture', device: 'mobile', path: '/worlds/capture' },

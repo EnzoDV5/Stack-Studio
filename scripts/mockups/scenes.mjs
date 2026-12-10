@@ -51,8 +51,8 @@ export const shapes = {
 }
 
 export const scenes = [
-  // Forge Your Future: the orbit home on a laptop with a world on a phone for the card; three
-  // of the four degree worlds on a tilted plane on Home.
+  // Forge Your Future: the orbit home on a laptop with a world on a phone for the card; the
+  // device family on Home (the Shape world on a tablet, the orbit home, Capture on a phone).
   {
     project: 'forge-your-future',
     name: 'card',
@@ -65,8 +65,10 @@ export const scenes = [
     project: 'forge-your-future',
     name: 'showcase',
     shape: 'showcase',
-    layout: 'perspective',
-    desktop: ['shape', 'home', 'capture'],
+    layout: 'devices-trio',
+    desktop: ['home'],
+    tablet: 'shape',
+    mobile: ['capture'],
   },
   {
     project: 'forge-your-future',

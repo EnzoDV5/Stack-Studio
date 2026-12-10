@@ -53,11 +53,11 @@ Each project has its own composition for its Work card (`card`, 4:3) and its Hom
 (`showcase`, 16:9: the Home hero backdrop, the work reel and the case study hero), so no two
 projects and no two pages repeat a mockup:
 
-| Project           | Work card        | Home showcase                |
-| ----------------- | ---------------- | ---------------------------- |
-| Forge Your Future | Laptop and phone | Three screens in perspective |
-| MPG Foundation    | Tablet and phone | Browser window and phone     |
-| Salon Friend      | Three phones     | Laptop between two phones    |
+| Project           | Work card        | Home showcase                          |
+| ----------------- | ---------------- | -------------------------------------- |
+| Forge Your Future | Laptop and phone | Tablet, laptop and phone (three pages) |
+| MPG Foundation    | Tablet and phone | Browser window and phone               |
+| Salon Friend      | Three phones     | Laptop between two phones              |
 
 Every scene is rendered separately at each output width (never downscaled), so text stays
 sharp at every size: cards 2400/1600/1200/800, showcases and full gallery images

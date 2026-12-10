@@ -451,7 +451,7 @@ export const media = {
         'forge-your-future',
         'showcase',
         'showcase',
-        'Three Forge Your Future pages on a tilted plane: the Shape world, the planet orbit and the Capture world', // COPY: alt
+        'Forge Your Future on a tablet, a laptop and a phone: the Shape world, the planet orbit homepage and the Capture world', // COPY: alt
       ),
       preview: video(
         'forge-your-future-preview.mp4',
