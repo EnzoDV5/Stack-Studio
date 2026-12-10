@@ -18,7 +18,6 @@ scrolled inside the laptop on each case study:
 - forge-your-future: https://virtualwindow.co.za/fyf/forge-your-future (stitched)
 - mpg-foundation: https://mpgf.org.za/ (stitched)
 - salon-friend: https://salon-friends.web.app/
-- enzo-portfolio: https://enzodvportfolio.netlify.app (stitched)
 
 Sites with `stitch` in shots.mjs are captured a viewport at a time and stitched
 (`capture-stitched.mjs`), since a single full-page screenshot breaks their scroll-driven
@@ -54,12 +53,11 @@ Each project has its own composition for its Work card (`card`, 4:3) and its Hom
 (`showcase`, 16:9: the Home hero backdrop, the work reel and the case study hero), so no two
 projects and no two pages repeat a mockup:
 
-| Project           | Work card                | Home showcase                          |
-| ----------------- | ------------------------ | -------------------------------------- |
-| Forge Your Future | Laptop and phone         | Three screens in perspective           |
-| MPG Foundation    | Tablet and phone         | Browser window and phone               |
-| Salon Friend      | Three phones             | Laptop between two phones              |
-| Enzo De Vittorio  | Browser window and phone | Tablet, laptop and phone (three pages) |
+| Project           | Work card        | Home showcase                |
+| ----------------- | ---------------- | ---------------------------- |
+| Forge Your Future | Laptop and phone | Three screens in perspective |
+| MPG Foundation    | Tablet and phone | Browser window and phone     |
+| Salon Friend      | Three phones     | Laptop between two phones    |
 
 Every scene is rendered separately at each output width (never downscaled), so text stays
 sharp at every size: cards 2400/1600/1200/800, showcases and full gallery images
@@ -86,7 +84,7 @@ ships with the site. Paths and alt text live in `src/data/media.ts` (`mockup()`)
 Transparent WebP logos, shown straight on each case study's dark title, beside the name, with
 no plate or background (`ClientLogo`, sized by optical weight so wordmarks and marks balance).
 Every logo used must be drawn for dark backgrounds: Open Window's (`open-window.webp`, from
-the Forge Your Future site's logo path) and Enzo De Vittorio's already are; MPG Foundation's
+the Forge Your Future site's logo path) already is; MPG Foundation's
 and Salon Friend's are drawn for light, so they use generated `-on-dark` versions (black and
 grey inverted, brand colours kept):
 

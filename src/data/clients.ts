@@ -23,11 +23,4 @@ export const clients: Client[] = [
     sector: 'Salons & beauty',
     logo: '/logos/clients/salon-friend.webp',
   }, // COPY: confirm
-  {
-    id: 'enzo-portfolio',
-    name: 'Enzo De Vittorio',
-    sector: 'Developer portfolio',
-    // Letters only: the reel uses the logo as a mask, which would fill the blue disc solid.
-    logo: '/logos/clients/enzo-de-vittorio-mono.webp',
-  },
 ]

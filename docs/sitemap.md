@@ -60,7 +60,7 @@ One template, driven entirely by `src/data/projects.ts`:
 8. **Start a project like this** (pre-fills the brief's project type)
 9. Next project link (loops back to the first)
 
-Seeded with Forge Your Future (Open Window), MPG Foundation, Salon Friend and Enzo De Vittorio's portfolio.
+Seeded with Forge Your Future (Open Window), MPG Foundation and Salon Friend.
 
 ## Services `/services`
 

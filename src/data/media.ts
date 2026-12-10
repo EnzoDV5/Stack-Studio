@@ -159,11 +159,6 @@ const clientLogos = {
     onDark: clientLogo('open-window', 960, 160, 'Open Window logo'),
     onLight: clientLogo('open-window-on-light', 960, 160, 'Open Window logo'),
   },
-  // The EDV mark from the portfolio: white on its own blue disc, so it suits either tone.
-  enzoDeVittorio: {
-    onDark: clientLogo('enzo-de-vittorio', 256, 256, 'Enzo De Vittorio’s EDV mark'),
-    onLight: clientLogo('enzo-de-vittorio', 256, 256, 'Enzo De Vittorio’s EDV mark'),
-  },
 } satisfies Record<string, ClientLogoSet>
 
 /**
@@ -592,53 +587,6 @@ export const media = {
           'brands',
           'wide',
           'The Salon Friend brands page behind a product page, in two browser windows',
-        ), // COPY: alt
-      ],
-    },
-    enzoPortfolio: {
-      // Stitched full-page capture of enzodvportfolio.netlify.app (10 Dec 2026, 1.5×), scrolled
-      // on the case study laptop.
-      screen: siteCapture(
-        'enzo-portfolio',
-        9030,
-        'Enzo De Vittorio’s portfolio, from the homepage down to the footer', // COPY: alt
-      ),
-      card: mockup(
-        'enzo-portfolio',
-        'card',
-        'card',
-        'The portfolio’s work page in a browser, with its homepage on a phone', // COPY: alt
-      ),
-      showcase: mockup(
-        'enzo-portfolio',
-        'showcase',
-        'showcase',
-        'The portfolio on a tablet, a laptop and a phone: the about page, the homepage and the work page', // COPY: alt
-      ),
-      preview: video(
-        'enzo-portfolio-preview.mp4',
-        'Scrolling through Enzo De Vittorio’s portfolio', // COPY:
-        mockup('enzo-portfolio', 'card', 'card', ''),
-        1600,
-        1200,
-      ),
-      heroVideo: video(
-        'enzo-portfolio-hero.mp4',
-        'Enzo De Vittorio’s portfolio walkthrough', // COPY:
-        mockup('enzo-portfolio', 'showcase', 'showcase', ''),
-        2400,
-        1350,
-      ),
-      logo: clientLogos.enzoDeVittorio.onDark,
-      gallery: [
-        mockup('enzo-portfolio', 'work', 'wide', 'The portfolio’s work page in a browser'), // COPY: alt
-        mockup('enzo-portfolio', 'home-mobile', 'tall', 'The portfolio homepage on a phone'), // COPY: alt
-        mockup('enzo-portfolio', 'about-mobile', 'tall', 'The portfolio’s about page on a phone'), // COPY: alt
-        mockup(
-          'enzo-portfolio',
-          'about',
-          'wide',
-          'The portfolio’s about page in front of its homepage, in two browser windows',
         ), // COPY: alt
       ],
     },

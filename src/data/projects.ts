@@ -196,69 +196,6 @@ export const projects: Project[] = [
     testimonialId: 'salon-friend',
     briefType: 'ecommerce',
   },
-  {
-    slug: 'enzo-portfolio',
-    name: 'Enzo De Vittorio', // COPY:
-    client: 'Enzo De Vittorio, co-founder of Stack Studio', // COPY:
-    year: 2026, // COPY: confirm
-    summary:
-      'Our co-founder’s own portfolio: eighteen projects, each with its own story, on a site built to be quick.', // COPY:
-    sector: 'Developer portfolio', // COPY:
-    services: ['Personal brand', 'UX design', 'Motion', 'Development'], // COPY:
-    stages: ['build'],
-    liveUrl: 'https://enzodvportfolio.netlify.app/',
-    thumbnail: media.projects.enzoPortfolio.card,
-    showcase: media.projects.enzoPortfolio.showcase,
-    logo: media.projects.enzoPortfolio.logo,
-    screen: media.projects.enzoPortfolio.screen,
-    preview: media.projects.enzoPortfolio.preview,
-    hero: {
-      image: media.projects.enzoPortfolio.showcase,
-      video: media.projects.enzoPortfolio.heroVideo,
-    },
-    narrative: {
-      problem: {
-        heading: 'Show the work, not just the list.', // COPY:
-        paragraphs: [
-          'Enzo designs and builds across the whole stack, from interfaces to the APIs and pipelines behind them. A grid of thumbnails couldn’t show that range, or how each project came together.', // COPY:
-        ],
-      },
-      approach: {
-        heading: 'Code you can count on.', // COPY:
-        paragraphs: [
-          'We framed the site around one promise and let the work back it up: a bold first impression, the projects front and centre, then the process and the rules behind every build.', // COPY:
-        ],
-      },
-      build: {
-        heading: 'Fast, filterable and easy to add to.', // COPY:
-        paragraphs: [
-          'Every route is prerendered, so pages arrive ready. Projects filter by discipline and each has its own case study, motion stays smooth with GSAP and Lenis, and a new project is one content entry plus its images.', // COPY:
-        ],
-      },
-      result: {
-        heading: 'A portfolio that keeps up.', // COPY:
-        paragraphs: [
-          'Eighteen projects across development, UX, interactive work and campaigns sit in one place, with a CV to download and a quick way to get in touch. As new work ships, it goes straight in.', // COPY:
-        ],
-      },
-    },
-    gallery: [
-      {
-        ...media.projects.enzoPortfolio.gallery[0],
-        span: 'full',
-        caption: 'The work, filtered by discipline',
-      }, // COPY:
-      { ...media.projects.enzoPortfolio.gallery[1], span: 'half', caption: 'Homepage on mobile' }, // COPY:
-      { ...media.projects.enzoPortfolio.gallery[2], span: 'half', caption: 'About on mobile' }, // COPY:
-      {
-        ...media.projects.enzoPortfolio.gallery[3],
-        span: 'full',
-        caption: 'About and the homepage',
-      }, // COPY:
-    ],
-    metrics: [], // COPY: add real results when there are some
-    briefType: 'immersive-website',
-  },
 ]
 
 export function getProject(slug: string | undefined): Project | undefined {

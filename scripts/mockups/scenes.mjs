@@ -37,15 +37,6 @@ export const themes = {
     shadow: 0.28,
     grain: 0.05,
   },
-  // Cool paper with the portfolio's electric blue and lime as soft light.
-  'enzo-portfolio': {
-    bg: '#e8eaf1',
-    glowA: 'rgba(43, 54, 245, 0.26)',
-    glowB: 'rgba(205, 255, 60, 0.32)',
-    spot: 'rgba(255, 255, 255, 0.6)',
-    shadow: 0.26,
-    grain: 0.05,
-  },
 }
 
 /**
@@ -196,47 +187,5 @@ export const scenes = [
     shape: 'wide',
     layout: 'browser-stack',
     desktop: ['product', 'brands'],
-  },
-
-  // Enzo's portfolio: the work page in a browser with the homepage on a phone for the card; the
-  // device family (tablet, laptop, phone) on Home.
-  {
-    project: 'enzo-portfolio',
-    name: 'card',
-    shape: 'card',
-    layout: 'browser-phone',
-    desktop: ['work'],
-    mobile: ['home'],
-  },
-  {
-    project: 'enzo-portfolio',
-    name: 'showcase',
-    shape: 'showcase',
-    layout: 'devices-trio',
-    desktop: ['home'],
-    tablet: 'about',
-    mobile: ['work'],
-  },
-  { project: 'enzo-portfolio', name: 'work', shape: 'wide', layout: 'browser', desktop: ['work'] },
-  {
-    project: 'enzo-portfolio',
-    name: 'home-mobile',
-    shape: 'tall',
-    layout: 'phone',
-    mobile: ['home'],
-  },
-  {
-    project: 'enzo-portfolio',
-    name: 'about-mobile',
-    shape: 'tall',
-    layout: 'phone',
-    mobile: ['about'],
-  },
-  {
-    project: 'enzo-portfolio',
-    name: 'about',
-    shape: 'wide',
-    layout: 'browser-stack',
-    desktop: ['about', 'home'],
   },
 ]

@@ -25,12 +25,6 @@ export const sites = {
     },
   },
   'salon-friend': { url: 'https://salon-friends.web.app' },
-  // The work carousel collapses in a fullPage screenshot, so the case study capture is stitched.
-  // The sticky "Four rules" heading is made static so it shows once in the still.
-  'enzo-portfolio': {
-    url: 'https://enzodvportfolio.netlify.app',
-    stitch: { css: '[class~="sticky"], [class*=":sticky"] { position: static !important; }' },
-  },
 }
 
 export const shots = [
@@ -85,15 +79,6 @@ export const shots = [
     device: 'mobile',
     path: '/products/keratinplex-like-olaplex',
   },
-
-  // Enzo De Vittorio's portfolio
-  { project: 'enzo-portfolio', name: 'home', device: 'desktop', path: '/' },
-  { project: 'enzo-portfolio', name: 'work', device: 'desktop', path: '/work' },
-  { project: 'enzo-portfolio', name: 'about', device: 'desktop', path: '/about' },
-  { project: 'enzo-portfolio', name: 'about', device: 'tablet', path: '/about' },
-  { project: 'enzo-portfolio', name: 'home', device: 'mobile', path: '/' },
-  { project: 'enzo-portfolio', name: 'work', device: 'mobile', path: '/work' },
-  { project: 'enzo-portfolio', name: 'about', device: 'mobile', path: '/about' },
 ]
 
 export const devices = {
