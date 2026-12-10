@@ -1,12 +1,15 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
+import { useFeedback } from '@/app/providers/FeedbackProvider'
 import { Section } from '@/components/layout/Section'
 import { PageMeta } from '@/components/seo/PageMeta'
+import { AnimatedAlert } from '@/components/ui/AnimatedAlert'
 import { briefCopy } from '@/data/brief'
 import { contactContent, pageMeta } from '@/data/pages'
 import { site } from '@/data/site'
 import { config } from '@/lib/config'
 import type { ContactEnquiry } from '@/lib/contact-email'
+import { emailFailureMessage } from '@/lib/email-delivery'
 import { BriefField } from '@/sections/start/BriefField'
 import { ConsentField } from '@/sections/start/ConsentField'
 import { PageTitle } from '@/sections/shared/PageTitle'
@@ -29,17 +32,22 @@ function validate(enquiry: ContactEnquiry, consent: boolean): Partial<Record<Fie
 }
 
 export function ContactPage() {
+  const { showError, clearError } = useFeedback()
   const [enquiry, setEnquiry] = useState<ContactEnquiry>(emptyEnquiry)
   const [consent, setConsent] = useState(false)
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [status, setStatus] = useState<Status>('idle')
+  const [failureMessage, setFailureMessage] = useState<string>(contactContent.failed)
   const savedEnquiryId = useRef<string | null>(null)
 
   const change = (field: keyof ContactEnquiry, value: string) => {
     savedEnquiryId.current = null
     setEnquiry((current) => ({ ...current, [field]: value }))
     setErrors((current) => ({ ...current, [field]: undefined }))
-    if (status === 'error') setStatus('idle')
+    if (status === 'error') {
+      setStatus('idle')
+      clearError()
+    }
   }
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -50,6 +58,7 @@ export function ContactPage() {
     if (Object.keys(nextErrors).length) return
 
     setStatus('sending')
+    clearError()
     try {
       if (config.firebase && !savedEnquiryId.current) {
         const { saveContactToFirebase } = await import('@/lib/firebase-submissions')
@@ -76,7 +85,14 @@ export function ContactPage() {
         )
       }
       console.error('[contact] Submission failed', error)
+      const message = emailFailureMessage(error, contactContent.failed)
+      setFailureMessage(message)
       setStatus('error')
+      showError({
+        title: contactContent.failedTitle,
+        body: message,
+        onDismiss: () => setStatus('idle'),
+      })
     }
   }
 
@@ -170,6 +186,10 @@ export function ContactPage() {
                   onChange={(value) => {
                     setConsent(value)
                     setErrors((current) => ({ ...current, consent: undefined }))
+                    if (status === 'error') {
+                      setStatus('idle')
+                      clearError()
+                    }
                   }}
                   label={briefCopy.consent.label}
                   linkLabel={briefCopy.consent.linkLabel}
@@ -178,9 +198,17 @@ export function ContactPage() {
                   error={errors.consent}
                 />
                 {status === 'error' && (
-                  <p className="text-small text-error" role="alert">
-                    {contactContent.failed}
-                  </p>
+                  <AnimatedAlert
+                    announce={false}
+                    className="text-small text-error"
+                    dismissLabel={contactContent.dismissError}
+                    onDismiss={() => {
+                      setStatus('idle')
+                      clearError()
+                    }}
+                  >
+                    {failureMessage}
+                  </AnimatedAlert>
                 )}
                 <button
                   type="submit"

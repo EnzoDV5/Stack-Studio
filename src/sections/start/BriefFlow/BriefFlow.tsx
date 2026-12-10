@@ -8,11 +8,13 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from 'react'
+import { useFeedback } from '@/app/providers/FeedbackProvider'
+import { AnimatedAlert } from '@/components/ui/AnimatedAlert'
 import { Button } from '@/components/ui/Button'
 import type { briefCopy as BriefCopy } from '@/data/brief'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useBriefDownload } from '@/hooks/useBriefDownload'
 import { trackEvent } from '@/lib/analytics'
-import { downloadBriefPdf } from '@/lib/brief-download'
 import { clearDraft, saveDraft } from '@/lib/brief-draft'
 import { createBriefRef, type BriefRecord } from '@/lib/brief-record'
 import { briefReducer, initBriefState } from '@/lib/brief-reducer'
@@ -26,6 +28,7 @@ import {
   type OptionData,
 } from '@/lib/brief-steps'
 import { cn } from '@/lib/cn'
+import { emailFailureMessage } from '@/lib/email-delivery'
 import { estimate, type EstimateData } from '@/lib/estimate'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { scrollToElement, scrollToTop } from '@/lib/lenis'
@@ -56,6 +59,8 @@ export interface BriefFlowProps {
   privacyHref: string
   whatsapp?: { href: string; label: string }
   email: string
+  /** Let the page replace its form introduction once the brief is sent. */
+  onSuccess?: () => void
 }
 
 const TEXT_INPUT =
@@ -78,7 +83,10 @@ export function BriefFlow({
   privacyHref,
   whatsapp,
   email,
+  onSuccess,
 }: BriefFlowProps) {
+  const { showError, clearError } = useFeedback()
+  const downloadBriefPdf = useBriefDownload()
   const [state, dispatch] = useReducer(briefReducer, undefined, () =>
     initBriefState(initialAnswers, initialStepId),
   )
@@ -86,6 +94,7 @@ export function BriefFlow({
   const [drawerOpen, setDrawerOpen] = useState(false)
   // Editing an earlier answer (from the summary or the review): the step to come back to.
   const [returnTo, setReturnTo] = useState<string | null>(null)
+  const [failureMessage, setFailureMessage] = useState<string>(copy.failure.body)
   // What was sent, for the success screen's reference and PDF copy.
   const [sent, setSent] = useState<{ record: BriefRecord; emailed: boolean } | null>(null)
   const reducedMotion = useReducedMotion()
@@ -166,6 +175,17 @@ export function BriefFlow({
     el?.focus()
   }
 
+  const navigateTo = (stepId: string, direction: 1 | -1) => {
+    if (status === 'submitting') return
+    clearError()
+    dispatch({ type: 'goTo', stepId, direction })
+  }
+
+  const dismissErrors = () => {
+    clearError()
+    dispatch({ type: 'dismissError' })
+  }
+
   /** The step to return to after an edit, if it's still on the path and still ahead. */
   const returnTarget = (): string | null => {
     if (!returnTo) return null
@@ -196,29 +216,30 @@ export function BriefFlow({
     const target = returnTarget()
     if (target && !nextOpen) {
       setReturnTo(null)
-      dispatch({ type: 'goTo', stepId: target, direction: 1 })
+      navigateTo(target, 1)
       return
     }
     if (next === returnTo) setReturnTo(null)
-    if (next) dispatch({ type: 'goTo', stepId: next, direction: 1 })
+    if (next) navigateTo(next, 1)
   }
 
   const goBack = () => {
     const target = returnTarget()
     if (target) {
       setReturnTo(null)
-      dispatch({ type: 'goTo', stepId: target, direction: 1 })
+      navigateTo(target, 1)
       return
     }
     const prev = prevStepId(steps, step.id, answers, ctx)
-    if (prev) dispatch({ type: 'goTo', stepId: prev, direction: -1 })
+    if (prev) navigateTo(prev, -1)
   }
 
   /** Jump back to an earlier answer; Continue then returns here (or to the review). */
   const editStep = (stepId: string) => {
+    if (status === 'submitting') return
     if (!returnTarget()) setReturnTo(step.id)
     setDrawerOpen(false)
-    dispatch({ type: 'goTo', stepId, direction: -1 })
+    navigateTo(stepId, -1)
   }
 
   const reviewRows = visible
@@ -258,13 +279,14 @@ export function BriefFlow({
     // Bots fill hidden fields; humans don't. Pretend success, send nothing.
     if (honeypotRef.current?.value) {
       dispatch({ type: 'success' })
+      onSuccess?.()
       return
     }
     // Re-check every visible step and jump to the first one with a problem.
     for (const s of visible) {
       const stepErrors = validateStep(s, answers)
       if (Object.keys(stepErrors).length) {
-        dispatch({ type: 'goTo', stepId: s.id, direction: -1 })
+        navigateTo(s.id, -1)
         dispatch({ type: 'errors', errors: stepErrors })
         return
       }
@@ -276,6 +298,7 @@ export function BriefFlow({
     }
 
     dispatch({ type: 'submit' })
+    clearError()
     try {
       const answersForDelivery = {
         path: valid.data.path,
@@ -316,10 +339,18 @@ export function BriefFlow({
       clearDraft()
       setSent({ record, emailed })
       dispatch({ type: 'success' })
+      onSuccess?.()
     } catch (error) {
       console.error(error)
       trackEvent('Brief submit error', { path: valid.data.path })
+      const message = emailFailureMessage(error, copy.failure.body)
+      setFailureMessage(message)
       dispatch({ type: 'failure' })
+      showError({
+        title: copy.failure.title,
+        body: message,
+        onDismiss: () => dispatch({ type: 'dismissError' }),
+      })
     }
   }
 
@@ -373,8 +404,8 @@ export function BriefFlow({
   /* ---------- Success ---------- */
   if (status === 'success') {
     return (
-      <div className="container-site grid gap-12 pb-section lg:grid-cols-12">
-        <div className="lg:col-span-7">
+      <div className="container-site grid grid-cols-1 gap-12 pb-section lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-7">
           <BriefSuccess
             eyebrow={copy.success.eyebrow}
             title={copy.success.title(answers.contact.name)}
@@ -491,8 +522,11 @@ export function BriefFlow({
         : copy.nav.submit
 
   return (
-    <div ref={rootRef} className="container-site grid gap-12 pb-section lg:grid-cols-12 lg:gap-10">
-      <div className="lg:col-span-7">
+    <div
+      ref={rootRef}
+      className="container-site grid grid-cols-1 gap-12 pb-section lg:grid-cols-12 lg:gap-10"
+    >
+      <div className="min-w-0 lg:col-span-7">
         <BriefProgress
           current={stepIndex}
           labels={visible.map((s) => s.label)}
@@ -506,7 +540,7 @@ export function BriefFlow({
             {copy.prefill.notice(prefillName)}
             <button
               type="button"
-              onClick={() => dispatch({ type: 'goTo', stepId: 'path', direction: -1 })}
+              onClick={() => navigateTo('path', -1)}
               className="underline underline-offset-4 hover:text-paper"
             >
               {copy.prefill.change}
@@ -524,16 +558,26 @@ export function BriefFlow({
             <p className="mt-4 max-w-[52ch] text-body-lg text-muted">{step.hint}</p>
 
             {hasErrors && (
-              <p id={errorSummaryId} role="alert" className="mt-6 text-error">
+              <AnimatedAlert
+                id={errorSummaryId}
+                className="mt-6 text-error"
+                onDismiss={dismissErrors}
+                dismissLabel={copy.failure.dismiss}
+              >
                 {singleError ?? copy.errors.summary}
-              </p>
+              </AnimatedAlert>
             )}
 
             {status === 'error' && (
-              <div role="alert" className="mt-6 rounded-md border border-error p-5">
+              <AnimatedAlert
+                announce={false}
+                className="mt-6 rounded-md border border-error p-5"
+                onDismiss={dismissErrors}
+                dismissLabel={copy.failure.dismiss}
+              >
                 <p className="font-semibold text-error">{copy.failure.title}</p>
-                <p className="mt-2 text-small text-muted">{copy.failure.body}</p>
-              </div>
+                <p className="mt-2 text-small text-muted">{failureMessage}</p>
+              </AnimatedAlert>
             )}
 
             <div className="mt-10">{body}</div>
@@ -552,7 +596,7 @@ export function BriefFlow({
           </div>
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-tone pt-8">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {stepIndex > 0 && (
                 <Button type="button" variant="secondary" onClick={goBack} disabled={submitting}>
                   {copy.nav.back}
@@ -574,7 +618,7 @@ export function BriefFlow({
         </form>
       </div>
 
-      <aside className="hidden lg:col-span-4 lg:col-start-9 lg:block">
+      <aside className="hidden min-w-0 lg:col-span-4 lg:col-start-9 lg:block">
         <div className="sticky top-[calc(var(--spacing-header)+1.5rem)] space-y-5">
           {/* The review lists every answer itself, so the summary steps aside there. */}
           {step.kind !== 'review' &&
@@ -598,7 +642,7 @@ export function BriefFlow({
         />
       </div>
       {step.kind !== 'review' && (
-        <div className="sticky bottom-0 z-40 -mx-(--spacing-gutter) border-t border-tone bg-ink/95 backdrop-blur lg:hidden">
+        <div className="sticky bottom-0 z-40 -mx-(--spacing-gutter) min-w-0 border-t border-tone bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
           {/* Always rendered so it can open and close smoothly: grid rows 0fr → 1fr for the
               height (like the Accordion), the content fading and settling in as it opens. */}
           <div
