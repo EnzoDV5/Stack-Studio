@@ -82,7 +82,7 @@ export const faqs: Faq[] = [
     category: 'process',
     question: 'How long does a website take?', // COPY:
     answer:
-      'A focused business website usually takes 4–6 weeks; immersive and e-commerce builds take longer. The biggest factor is how quickly content and feedback come together.', // COPY:
+      'It depends on the project. A focused business website often takes a few weeks, smaller sites can be quicker, and immersive, e-commerce and app builds take longer. We agree the timeline in your quote, and the biggest factor is how quickly content and feedback come together.', // COPY:
   },
   {
     id: 'discovery',

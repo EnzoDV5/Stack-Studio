@@ -194,7 +194,7 @@ export const homeContent = {
       {
         title: 'We design and build it', // COPY:
         body: 'You follow along on a staging link from week one, then we launch.', // COPY:
-        detail: 'Around six weeks', // COPY:
+        detail: 'Timeline agreed in your quote', // COPY:
       },
       {
         title: 'We keep it running', // COPY:
@@ -363,9 +363,9 @@ export const processContent = {
     nowLabel: 'Where we are', // COPY:
     /** Shown beside the plan until the visitor points at a week. */
     overview: {
-      label: 'Typical timeline', // COPY:
-      title: 'Around six weeks to launch', // COPY:
-      text: 'This is a typical website project, not a fixed deadline. Scope, content and feedback can make it shorter or longer, and we confirm the schedule in your quote.', // COPY:
+      label: 'Example timeline', // COPY:
+      title: 'Every project sets its own pace', // COPY:
+      text: 'This is one example of how a website project can run, not a set deadline. Smaller sites can launch sooner and bigger builds take longer, so we agree your timeline in your quote.', // COPY:
       hint: {
         pointer: 'Hover a week to see what happens in it.', // COPY:
         touch: 'Tap a week to see what happens in it.', // COPY:
