@@ -34,15 +34,15 @@ The site follows a simple journey: **find → understand → trust → contact**
 
 ### What is inside
 
-| Area                | What visitors can do                                                            |
-| ------------------- | ------------------------------------------------------------------------------- |
-| **Home**            | Get the studio's story, services, featured work and a clear route to the brief. |
-| **Work**            | Explore case studies for GC Solar, MPG Foundation and Salon Friend.             |
-| **Services**        | See websites, software, AI systems, hosting and ongoing care.                   |
-| **Process**         | Understand the project timeline, collaboration and next steps.                  |
-| **Studio**          | Meet the people and principles behind the work.                                 |
-| **Start a project** | Complete a guided, validated brief with a tailored estimate.                    |
-| **Contact**         | Send a general enquiry.                                                         |
+| Area                | What visitors can do                                                                           |
+| ------------------- | ---------------------------------------------------------------------------------------------- |
+| **Home**            | Get the studio's story, services, featured work and a clear route to the brief.                |
+| **Work**            | Explore case studies for Forge Your Future, MPG Foundation, Salon Friend and Enzo De Vittorio. |
+| **Services**        | See websites, software, AI systems, hosting and ongoing care.                                  |
+| **Process**         | Understand the project timeline, collaboration and next steps.                                 |
+| **Studio**          | Meet the people and principles behind the work.                                                |
+| **Start a project** | Complete a guided, validated brief with a tailored estimate.                                   |
+| **Contact**         | Send a general enquiry.                                                                        |
 
 The interface includes route transitions, scroll-led motion, responsive media and reduced-motion support. The project brief can use Firebase, EmailJS and an optional form endpoint; configuration and provider setup are documented below.
 
@@ -76,11 +76,12 @@ These mockups use screenshots captured from the running Stack Studio site. Open 
 
 ## Selected work
 
-| Project            | What we built                                                  | Case study                                                       |
-| ------------------ | -------------------------------------------------------------- | ---------------------------------------------------------------- |
-| **GC Solar**       | An immersive redesign for a Gauteng solar installer.           | [View project](https://stack-studio.web.app/work/gc-solar)       |
-| **MPG Foundation** | The foundation's first website, with ongoing updates and care. | [View project](https://stack-studio.web.app/work/mpg-foundation) |
-| **Salon Friend**   | A digital product for salon businesses.                        | [View project](https://stack-studio.web.app/work/salon-friend)   |
+| Project               | What we built                                                      | Case study                                                          |
+| --------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| **Forge Your Future** | A Digital Open Day for Open Window: four degree worlds and a quiz. | [View project](https://stack-studio.web.app/work/forge-your-future) |
+| **MPG Foundation**    | The foundation's first website, with ongoing updates and care.     | [View project](https://stack-studio.web.app/work/mpg-foundation)    |
+| **Salon Friend**      | A digital product for salon businesses.                            | [View project](https://stack-studio.web.app/work/salon-friend)      |
+| **Enzo De Vittorio**  | Our co-founder's own portfolio of eighteen projects.               | [View project](https://stack-studio.web.app/work/enzo-portfolio)    |
 
 ## Built with
 

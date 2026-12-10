@@ -15,7 +15,7 @@ export const testimonials: Testimonial[] = [
     role: 'Director', // COPY:
     company: 'GC Solar',
     logo: media.clients.gcSolar,
-    projectSlug: 'gc-solar',
+    // No case study link: GC Solar's case study was retired from Work.
   },
   {
     id: 'mpg-foundation',

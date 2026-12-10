@@ -65,7 +65,7 @@ Prices come in this order: the **plan prices** (on /services#plans) and the **br
 - **Process path:** Header link to `/process`: the next steps (**Start the brief**), the
   week-by-week plan, payment terms, then how care runs (**Compare the plans** →
   `/services#plans`).
-- **Referral path:** Arrives on `/work/gc-solar` from a shared link, gets the context
+- **Referral path:** Arrives on `/work/forge-your-future` from a shared link, gets the context
   straight away, sees the next project, then the footer CTA.
 - **Mobile, WhatsApp-first path:** Mobile menu, then the WhatsApp button (footer or `/start`).
 

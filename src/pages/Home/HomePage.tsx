@@ -65,9 +65,9 @@ function chapterClip(stage: StageId): ChapterFlowItem['media'] {
 const chapterMedia: ChapterFlowItem['media'][] = [
   {
     kind: 'website',
-    screen: media.projects.gcSolar.screen,
-    solutions: media.projects.gcSolar.gallery[0],
-    projects: media.projects.gcSolar.gallery[2],
+    screen: media.projects.forgeYourFuture.screen,
+    solutions: media.projects.forgeYourFuture.gallery[0],
+    projects: media.projects.forgeYourFuture.gallery[2],
   },
   { kind: 'software', laptop: media.desktop.laptop, phone: media.apps.phone },
   chapterClip('grow'),

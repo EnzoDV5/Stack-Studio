@@ -154,6 +154,16 @@ const clientLogos = {
     onDark: clientLogo('salon-friend-on-dark', 480, 329, 'Salon Friend logo'),
     onLight: clientLogo('salon-friend', 480, 329, 'Salon Friend logo'),
   },
+  // Rendered from the vector logo in the Forge Your Future build (light and dark ink).
+  openWindow: {
+    onDark: clientLogo('open-window', 960, 160, 'Open Window logo'),
+    onLight: clientLogo('open-window-on-light', 960, 160, 'Open Window logo'),
+  },
+  // The EDV mark from the portfolio: white on its own blue disc, so it suits either tone.
+  enzoDeVittorio: {
+    onDark: clientLogo('enzo-de-vittorio', 256, 256, 'Enzo De Vittorio’s EDV mark'),
+    onLight: clientLogo('enzo-de-vittorio', 256, 256, 'Enzo De Vittorio’s EDV mark'),
+  },
 } satisfies Record<string, ClientLogoSet>
 
 /**
@@ -428,49 +438,60 @@ export const media = {
     // Work card (`card`) and its Home showcase (`showcase`, also the case study hero), so no
     // two projects or pages repeat a mockup. Missing preview/hero videos show the matching
     // mockup as their poster.
-    gcSolar: {
-      // Full-page capture of gcsolar-redesign-demo.netlify.app (29 Sep 2026, 1.5×), scrolled on the case study laptop.
+    forgeYourFuture: {
+      // Stitched full-page capture of virtualwindow.co.za/fyf/forge-your-future (10 Dec 2026, 1.5×),
+      // scrolled on the case study laptop.
       screen: siteCapture(
-        'gc-solar',
-        5991,
-        'The GC Solar website, from the homepage down to the footer', // COPY: alt
+        'forge-your-future',
+        10128,
+        'The Forge Your Future website, from the planet orbit down to the footer', // COPY: alt
       ),
       card: mockup(
-        'gc-solar',
+        'forge-your-future',
         'card',
         'card',
-        'The GC Solar homepage on a laptop and a phone', // COPY: alt
+        'The Forge Your Future planet orbit on a laptop, with the Shape world on a phone', // COPY: alt
       ),
       showcase: mockup(
-        'gc-solar',
+        'forge-your-future',
         'showcase',
         'showcase',
-        'Three GC Solar pages floating side by side: solutions, the homepage and projects', // COPY: alt
+        'Three Forge Your Future pages on a tilted plane: the Shape world, the planet orbit and the Capture world', // COPY: alt
       ),
       preview: video(
-        'gc-solar-preview.mp4',
-        'Scrolling through the GC Solar website', // COPY:
-        mockup('gc-solar', 'card', 'card', ''),
+        'forge-your-future-preview.mp4',
+        'Scrolling through the Forge Your Future website', // COPY:
+        mockup('forge-your-future', 'card', 'card', ''),
         1600,
         1200,
       ),
       heroVideo: video(
-        'gc-solar-hero.mp4',
-        'GC Solar website walkthrough', // COPY:
-        mockup('gc-solar', 'showcase', 'showcase', ''),
+        'forge-your-future-hero.mp4',
+        'Forge Your Future website walkthrough', // COPY:
+        mockup('forge-your-future', 'showcase', 'showcase', ''),
         2400,
         1350,
       ),
-      logo: clientLogos.gcSolar.onDark,
+      logo: clientLogos.openWindow.onDark,
       gallery: [
-        mockup('gc-solar', 'solutions', 'wide', 'The GC Solar solutions page in a browser'), // COPY: alt
-        mockup('gc-solar', 'quote-mobile', 'tall', 'The GC Solar quote request on a phone'), // COPY: alt
-        mockup('gc-solar', 'projects-mobile', 'tall', 'GC Solar’s completed projects on a phone'), // COPY: alt
+        mockup('forge-your-future', 'quiz', 'wide', 'The Forge Your Future quiz page in a browser'), // COPY: alt
         mockup(
-          'gc-solar',
-          'company',
+          'forge-your-future',
+          'shape-mobile',
+          'tall',
+          'The Shape world, for Visual Communication Design, on a phone',
+        ), // COPY: alt
+        mockup(
+          'forge-your-future',
+          'capture-mobile',
+          'tall',
+          'The Capture world, for Film Arts, on a phone',
+        ), // COPY: alt
+        mockup(
+          'forge-your-future',
+          'worlds',
           'wide',
-          'The GC Solar company page behind its quote request page, in two browser windows',
+          'The Imagine world in front of the Build world, in two browser windows',
         ), // COPY: alt
       ],
     },
@@ -571,6 +592,53 @@ export const media = {
           'brands',
           'wide',
           'The Salon Friend brands page behind a product page, in two browser windows',
+        ), // COPY: alt
+      ],
+    },
+    enzoPortfolio: {
+      // Stitched full-page capture of enzodvportfolio.netlify.app (10 Dec 2026, 1.5×), scrolled
+      // on the case study laptop.
+      screen: siteCapture(
+        'enzo-portfolio',
+        9030,
+        'Enzo De Vittorio’s portfolio, from the homepage down to the footer', // COPY: alt
+      ),
+      card: mockup(
+        'enzo-portfolio',
+        'card',
+        'card',
+        'The portfolio’s work page in a browser, with its homepage on a phone', // COPY: alt
+      ),
+      showcase: mockup(
+        'enzo-portfolio',
+        'showcase',
+        'showcase',
+        'The portfolio on a tablet, a laptop and a phone: the about page, the homepage and the work page', // COPY: alt
+      ),
+      preview: video(
+        'enzo-portfolio-preview.mp4',
+        'Scrolling through Enzo De Vittorio’s portfolio', // COPY:
+        mockup('enzo-portfolio', 'card', 'card', ''),
+        1600,
+        1200,
+      ),
+      heroVideo: video(
+        'enzo-portfolio-hero.mp4',
+        'Enzo De Vittorio’s portfolio walkthrough', // COPY:
+        mockup('enzo-portfolio', 'showcase', 'showcase', ''),
+        2400,
+        1350,
+      ),
+      logo: clientLogos.enzoDeVittorio.onDark,
+      gallery: [
+        mockup('enzo-portfolio', 'work', 'wide', 'The portfolio’s work page in a browser'), // COPY: alt
+        mockup('enzo-portfolio', 'home-mobile', 'tall', 'The portfolio homepage on a phone'), // COPY: alt
+        mockup('enzo-portfolio', 'about-mobile', 'tall', 'The portfolio’s about page on a phone'), // COPY: alt
+        mockup(
+          'enzo-portfolio',
+          'about',
+          'wide',
+          'The portfolio’s about page in front of its homepage, in two browser windows',
         ), // COPY: alt
       ],
     },

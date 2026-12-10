@@ -4,7 +4,7 @@
  *   node scripts/mockups/capture.mjs                   # every viewport shot → .mockups/raw
  *   node scripts/mockups/capture.mjs salon-friend      # one project's shots
  *   node scripts/mockups/capture.mjs --full            # full-page captures for the case
- *   node scripts/mockups/capture.mjs --full gc-solar   # study laptop (public/media/projects)
+ *   node scripts/mockups/capture.mjs --full salon-friend   # study laptop (public/media/projects)
  *
  * Viewport shots (gitignored) are placed in device mockups by render.mjs. Full-page captures
  * are the homepage top to bottom at 1440 wide, saved at 1.5× (2160 px) and 0.75× (1080 px),
@@ -17,7 +17,7 @@
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { launch } from './browser.mjs'
-import { captureFullMpg } from './capture-full-mpg.mjs'
+import { captureStitched } from './capture-stitched.mjs'
 import { devices, shots, sites } from './shots.mjs'
 
 const root = join(import.meta.dirname, '../..')
@@ -77,8 +77,8 @@ const browser = await launch()
 
 if (full) {
   for (const project of Object.keys(sites).filter((id) => !only || id === only)) {
-    if (project === 'mpg-foundation') {
-      await captureFullMpg(browser, fullDir)
+    if (sites[project].stitch) {
+      await captureStitched(browser, fullDir, project, sites[project])
       continue
     }
     const page = await open(browser, project, '/', 'desktop', {

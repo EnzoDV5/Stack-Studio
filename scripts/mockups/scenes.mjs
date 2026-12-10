@@ -10,11 +10,11 @@
  *   (three windows on a tilted plane), browser, browser-stack (first name in front), phone.
  */
 export const themes = {
-  // Deep green studio, after GC Solar's own dark greens.
-  'gc-solar': {
-    bg: '#0d1310',
-    glowA: 'rgba(132, 176, 112, 0.30)',
-    glowB: 'rgba(52, 86, 66, 0.55)',
+  // Deep space indigo, lit by the campaign's yellow and violet.
+  'forge-your-future': {
+    bg: '#110a33',
+    glowA: 'rgba(250, 190, 60, 0.26)',
+    glowB: 'rgba(124, 77, 255, 0.50)',
     spot: 'rgba(255, 255, 255, 0.06)',
     shadow: 0.6,
     grain: 0.08,
@@ -37,6 +37,15 @@ export const themes = {
     shadow: 0.28,
     grain: 0.05,
   },
+  // Cool paper with the portfolio's electric blue and lime as soft light.
+  'enzo-portfolio': {
+    bg: '#e8eaf1',
+    glowA: 'rgba(43, 54, 245, 0.26)',
+    glowB: 'rgba(205, 255, 60, 0.32)',
+    spot: 'rgba(255, 255, 255, 0.6)',
+    shadow: 0.26,
+    grain: 0.05,
+  },
 }
 
 /**
@@ -51,46 +60,50 @@ export const shapes = {
 }
 
 export const scenes = [
-  // GC Solar: the classic laptop and phone on the card; the device family (tablet, laptop,
-  // phone) on Home, each on a different page.
+  // Forge Your Future: the orbit home on a laptop with a world on a phone for the card; three
+  // of the four degree worlds on a tilted plane on Home.
   {
-    project: 'gc-solar',
+    project: 'forge-your-future',
     name: 'card',
     shape: 'card',
     layout: 'laptop-phone',
     desktop: ['home'],
-    mobile: ['home'],
+    mobile: ['shape'],
   },
   {
-    project: 'gc-solar',
+    project: 'forge-your-future',
     name: 'showcase',
     shape: 'showcase',
-    layout: 'devices-trio',
-    desktop: ['solutions'],
-    tablet: 'projects',
-    mobile: ['home'],
+    layout: 'perspective',
+    desktop: ['shape', 'home', 'capture'],
   },
   {
-    project: 'gc-solar',
-    name: 'solutions',
+    project: 'forge-your-future',
+    name: 'quiz',
     shape: 'wide',
     layout: 'browser',
-    desktop: ['solutions'],
+    desktop: ['quiz'],
   },
-  { project: 'gc-solar', name: 'quote-mobile', shape: 'tall', layout: 'phone', mobile: ['quote'] },
   {
-    project: 'gc-solar',
-    name: 'projects-mobile',
+    project: 'forge-your-future',
+    name: 'shape-mobile',
     shape: 'tall',
     layout: 'phone',
-    mobile: ['projects'],
+    mobile: ['shape'],
   },
   {
-    project: 'gc-solar',
-    name: 'company',
+    project: 'forge-your-future',
+    name: 'capture-mobile',
+    shape: 'tall',
+    layout: 'phone',
+    mobile: ['capture'],
+  },
+  {
+    project: 'forge-your-future',
+    name: 'worlds',
     shape: 'wide',
     layout: 'browser-stack',
-    desktop: ['quote', 'about'],
+    desktop: ['imagine', 'build'],
   },
 
   // MPG Foundation: a tablet and phone on the card; a browser and phone on Home.
@@ -183,5 +196,47 @@ export const scenes = [
     shape: 'wide',
     layout: 'browser-stack',
     desktop: ['product', 'brands'],
+  },
+
+  // Enzo's portfolio: the work page in a browser with the homepage on a phone for the card; the
+  // device family (tablet, laptop, phone) on Home.
+  {
+    project: 'enzo-portfolio',
+    name: 'card',
+    shape: 'card',
+    layout: 'browser-phone',
+    desktop: ['work'],
+    mobile: ['home'],
+  },
+  {
+    project: 'enzo-portfolio',
+    name: 'showcase',
+    shape: 'showcase',
+    layout: 'devices-trio',
+    desktop: ['home'],
+    tablet: 'about',
+    mobile: ['work'],
+  },
+  { project: 'enzo-portfolio', name: 'work', shape: 'wide', layout: 'browser', desktop: ['work'] },
+  {
+    project: 'enzo-portfolio',
+    name: 'home-mobile',
+    shape: 'tall',
+    layout: 'phone',
+    mobile: ['home'],
+  },
+  {
+    project: 'enzo-portfolio',
+    name: 'about-mobile',
+    shape: 'tall',
+    layout: 'phone',
+    mobile: ['about'],
+  },
+  {
+    project: 'enzo-portfolio',
+    name: 'about',
+    shape: 'wide',
+    layout: 'browser-stack',
+    desktop: ['about', 'home'],
   },
 ]

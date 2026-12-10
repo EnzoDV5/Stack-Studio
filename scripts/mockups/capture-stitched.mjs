@@ -8,24 +8,23 @@ const stripHeight = 450
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
- * MPG's in-view reveals disappear in Chrome's fullPage screenshot. Capture each part while
- * visible and stitch the page together. The story's sticky image is made static for the still.
+ * Some sites lose content in Chrome's fullPage screenshot: MPG's in-view reveals disappear and
+ * the portfolio's work carousel collapses when the viewport is stretched to the page height.
+ * Capture each part while it's on screen at a normal viewport and stitch the page together.
+ * Sites opt in with `stitch` in shots.mjs  (`stitch.css` adds styles for the still, `stitch.settle` waits after the first scroll, on top
+ * of the site's `hide` and `prepare`).
  */
-export async function captureFullMpg(browser, outputDir) {
+export async function captureStitched(browser, outputDir, project, site) {
   const page = await browser.newPage()
   const compositor = await browser.newPage()
 
   try {
     await page.setViewport({ width, height: viewportHeight, deviceScaleFactor: scale })
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
-    await page.goto('https://mpgf.org.za/', { waitUntil: 'networkidle2', timeout: 60000 })
-    await page.addStyleTag({
-      content:
-        '.announce { display: none !important; } ' +
-        '.story__stack--mark { position: static !important; } ' +
-        '.story__stack--mark .story__figure--photo { display: none !important; }',
-    })
-    await page.evaluate(() => document.body.classList.remove('has-announce'))
+    await page.goto(site.url + '/', { waitUntil: 'networkidle2', timeout: 60000 })
+    const css = [site.hide && `${site.hide} { display: none !important; }`, site.stitch?.css]
+    if (css.some(Boolean)) await page.addStyleTag({ content: css.filter(Boolean).join(' ') })
+    if (site.prepare) await page.evaluate(site.prepare)
     await page.evaluate(() => document.fonts.ready)
 
     const height = await page.evaluate(() => document.documentElement.scrollHeight)
@@ -33,6 +32,8 @@ export async function captureFullMpg(browser, outputDir) {
       await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y)
       await wait(200)
     }
+    // Time for anything that loads once seen (a map, say) before the strips are taken.
+    if (site.stitch?.settle) await wait(site.stitch.settle)
 
     await compositor.evaluate(
       ({ w, h }) => {
@@ -52,6 +53,8 @@ export async function captureFullMpg(browser, outputDir) {
       }, desiredScroll)
       const finalStrip = viewportHeight - (targetY - actualScroll) >= height - targetY
       await wait(500)
+      // Frames only render in the front tab (the compositor opened after it).
+      await page.bringToFront()
       const shot = await page.screenshot({ type: 'png' })
       await compositor.evaluate(
         async ({ data, sourceY, destinationY, cropHeight, w }) => {
@@ -89,12 +92,12 @@ export async function captureFullMpg(browser, outputDir) {
         variant.getContext('2d').drawImage(master, 0, 0, variant.width, variant.height)
         return variant.toDataURL('image/webp', 0.9)
       }, outputWidth)
-      const file = join(outputDir, `mpg-foundation-screen${suffix}.webp`)
+      const file = join(outputDir, `${project}-screen${suffix}.webp`)
       writeFileSync(file, Buffer.from(dataUrl.split(',')[1], 'base64'))
       console.log('captured', file)
     }
     console.log(
-      `  mpg-foundation: ${height} CSS px tall → siteCapture height ${Math.round(height * scale)}`,
+      `  ${project}: ${height} CSS px tall → siteCapture height ${Math.round(height * scale)}`,
     )
   } finally {
     await page.close()

@@ -8,57 +8,71 @@ import { media } from './media'
 
 export const projects: Project[] = [
   {
-    slug: 'gc-solar',
-    name: 'GC Solar', // COPY:
-    client: 'GC Solar — Smart Energy Solutions', // COPY:
+    slug: 'forge-your-future',
+    name: 'Forge Your Future', // COPY:
+    client: 'Open Window', // COPY:
     year: 2026, // COPY: confirm
     summary:
-      'An immersive redesign of a Gauteng solar installer’s website, and the start of ongoing work together.', // COPY:
-    sector: 'Renewable energy', // COPY:
-    services: ['Redesign', 'Immersive web design', 'Development', 'Ongoing projects'], // COPY:
-    stages: ['build', 'grow'],
-    liveUrl: 'https://gcsolar-redesign-demo.netlify.app/',
+      'A Digital Open Day for Open Window: four degree worlds to explore, a quiz and a campaign for school learners.', // COPY:
+    sector: 'Higher education', // COPY:
+    services: ['Campaign website', 'Interactive design', 'Motion', 'Development'], // COPY:
+    stages: ['build'],
+    liveUrl: 'https://virtualwindow.co.za/fyf/forge-your-future/',
     featured: true,
-    thumbnail: media.projects.gcSolar.card,
-    showcase: media.projects.gcSolar.showcase,
-    logo: media.projects.gcSolar.logo,
-    screen: media.projects.gcSolar.screen,
-    preview: media.projects.gcSolar.preview,
-    hero: { image: media.projects.gcSolar.showcase, video: media.projects.gcSolar.heroVideo },
+    thumbnail: media.projects.forgeYourFuture.card,
+    showcase: media.projects.forgeYourFuture.showcase,
+    logo: media.projects.forgeYourFuture.logo,
+    screen: media.projects.forgeYourFuture.screen,
+    preview: media.projects.forgeYourFuture.preview,
+    hero: {
+      image: media.projects.forgeYourFuture.showcase,
+      video: media.projects.forgeYourFuture.heroVideo,
+    },
     narrative: {
       problem: {
-        heading: 'Good work, an ordinary website.', // COPY:
+        heading: 'An open day for people who can’t come in.', // COPY:
         paragraphs: [
-          'GC Solar already had a website, but it didn’t match the quality of their installs. They came to us for a redesign, and asked for something immersive: a site that feels as considered as the systems they put on people’s roofs.', // COPY:
+          'Open Window wanted school learners, and anyone without a degree, to explore its creative fields before they ever set foot on campus. A list of qualifications doesn’t show what studying design, film, animation or technology actually feels like.', // COPY:
         ],
       },
       approach: {
-        heading: 'Keep what works, make it memorable.', // COPY:
+        heading: 'Four schools, four worlds.', // COPY:
         paragraphs: [
-          'We kept GC Solar’s identity and the content their customers rely on, then rebuilt the experience around it: a cinematic first impression, motion that guides the eye, and a clear path from “what do you install?” to asking for a quote.', // COPY:
+          'We built the Digital Open Day around Forge Your Future, the campaign’s own artwork: four planets orbit the character, one for each school. Pick one and its world comes to the front, with its majors, student work and a way in.', // COPY:
         ],
       },
       build: {
-        heading: 'Immersive, but still quick and clear.', // COPY:
+        heading: 'Playful on top, clear underneath.', // COPY:
         paragraphs: [
-          'A fully responsive rebuild with scroll-led motion and real install photography, kept fast on mobile networks, with a guided quote request so enquiries arrive with the details the team needs.', // COPY:
+          'Each degree has its own arrival page with a mini game, the campaign poster rebuilt from its layers so the items burst out of the bag, a quiz that matches learners to a school and degree, and a campus map for the three campuses. It works on phones, and respects reduced motion.', // COPY:
         ],
       },
       result: {
-        heading: 'A redesign, then an ongoing partnership.', // COPY:
+        heading: 'A world to explore, from anywhere.', // COPY:
         paragraphs: [
-          'The redesign gave GC Solar a site they’re proud to send customers to, and it didn’t stop at launch: we keep working with them on new projects as the business grows.', // COPY:
+          'Learners can now wander every school, see what students make and find the degree that fits them, from home. The site runs on Open Window’s own hosting as part of its Forge Your Future campaign.', // COPY:
         ],
       },
     },
     gallery: [
-      { ...media.projects.gcSolar.gallery[0], span: 'full', caption: 'Solutions' }, // COPY:
-      { ...media.projects.gcSolar.gallery[1], span: 'half', caption: 'Guided quote request' }, // COPY:
-      { ...media.projects.gcSolar.gallery[2], span: 'half', caption: 'Completed projects' }, // COPY:
-      { ...media.projects.gcSolar.gallery[3], span: 'full', caption: 'Company and quote pages' }, // COPY:
+      { ...media.projects.forgeYourFuture.gallery[0], span: 'full', caption: 'The quiz' }, // COPY:
+      {
+        ...media.projects.forgeYourFuture.gallery[1],
+        span: 'half',
+        caption: 'Shape: Visual Communication Design',
+      }, // COPY:
+      {
+        ...media.projects.forgeYourFuture.gallery[2],
+        span: 'half',
+        caption: 'Capture: Film Arts',
+      }, // COPY:
+      {
+        ...media.projects.forgeYourFuture.gallery[3],
+        span: 'full',
+        caption: 'Imagine and Build',
+      }, // COPY:
     ],
     metrics: [], // COPY: add real, client-approved results when there are some
-    testimonialId: 'gc-solar',
     briefType: 'immersive-website',
   },
   {
@@ -181,6 +195,69 @@ export const projects: Project[] = [
     metrics: [], // COPY: add real, client-approved results when there are some
     testimonialId: 'salon-friend',
     briefType: 'ecommerce',
+  },
+  {
+    slug: 'enzo-portfolio',
+    name: 'Enzo De Vittorio', // COPY:
+    client: 'Enzo De Vittorio, co-founder of Stack Studio', // COPY:
+    year: 2026, // COPY: confirm
+    summary:
+      'Our co-founder’s own portfolio: eighteen projects, each with its own story, on a site built to be quick.', // COPY:
+    sector: 'Developer portfolio', // COPY:
+    services: ['Personal brand', 'UX design', 'Motion', 'Development'], // COPY:
+    stages: ['build'],
+    liveUrl: 'https://enzodvportfolio.netlify.app/',
+    thumbnail: media.projects.enzoPortfolio.card,
+    showcase: media.projects.enzoPortfolio.showcase,
+    logo: media.projects.enzoPortfolio.logo,
+    screen: media.projects.enzoPortfolio.screen,
+    preview: media.projects.enzoPortfolio.preview,
+    hero: {
+      image: media.projects.enzoPortfolio.showcase,
+      video: media.projects.enzoPortfolio.heroVideo,
+    },
+    narrative: {
+      problem: {
+        heading: 'Show the work, not just the list.', // COPY:
+        paragraphs: [
+          'Enzo designs and builds across the whole stack, from interfaces to the APIs and pipelines behind them. A grid of thumbnails couldn’t show that range, or how each project came together.', // COPY:
+        ],
+      },
+      approach: {
+        heading: 'Code you can count on.', // COPY:
+        paragraphs: [
+          'We framed the site around one promise and let the work back it up: a bold first impression, the projects front and centre, then the process and the rules behind every build.', // COPY:
+        ],
+      },
+      build: {
+        heading: 'Fast, filterable and easy to add to.', // COPY:
+        paragraphs: [
+          'Every route is prerendered, so pages arrive ready. Projects filter by discipline and each has its own case study, motion stays smooth with GSAP and Lenis, and a new project is one content entry plus its images.', // COPY:
+        ],
+      },
+      result: {
+        heading: 'A portfolio that keeps up.', // COPY:
+        paragraphs: [
+          'Eighteen projects across development, UX, interactive work and campaigns sit in one place, with a CV to download and a quick way to get in touch. As new work ships, it goes straight in.', // COPY:
+        ],
+      },
+    },
+    gallery: [
+      {
+        ...media.projects.enzoPortfolio.gallery[0],
+        span: 'full',
+        caption: 'The work, filtered by discipline',
+      }, // COPY:
+      { ...media.projects.enzoPortfolio.gallery[1], span: 'half', caption: 'Homepage on mobile' }, // COPY:
+      { ...media.projects.enzoPortfolio.gallery[2], span: 'half', caption: 'About on mobile' }, // COPY:
+      {
+        ...media.projects.enzoPortfolio.gallery[3],
+        span: 'full',
+        caption: 'About and the homepage',
+      }, // COPY:
+    ],
+    metrics: [], // COPY: add real results when there are some
+    briefType: 'immersive-website',
   },
 ]
 

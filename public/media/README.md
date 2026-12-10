@@ -3,8 +3,8 @@
 Drop real videos here using the file names in src/data/media.ts:
 
 - showreel.mp4 (home hero, 1920x1080, muted loop, ideally < 4 MB, H.264)
-- gc-solar-preview.mp4, mpg-foundation-preview.mp4, sample-preview.mp4 (hover previews, 1600x1200, < 1.5 MB)
-- gc-solar-hero.mp4, mpg-foundation-hero.mp4 (case study heroes, 2400x1350)
+- {project}-preview.mp4 (hover previews, 1600x1200, < 1.5 MB), e.g. forge-your-future-preview.mp4
+- {project}-hero.mp4 (case study heroes, 2400x1350), e.g. forge-your-future-hero.mp4
 
 Until they exist, <Video> shows its poster or an animated brand-gradient placeholder.
 
@@ -15,12 +15,18 @@ Until they exist, <Video> shows its poster or an animated brand-gradient placeho
 viewport, saved at 1.5×, 1×, 0.75× and 0.5×, and
 scrolled inside the laptop on each case study:
 
-- gc-solar: https://gcsolar-redesign-demo.netlify.app/
-- mpg-foundation: https://mpgf.org.za/
+- forge-your-future: https://virtualwindow.co.za/fyf/forge-your-future (stitched)
+- mpg-foundation: https://mpgf.org.za/ (stitched)
 - salon-friend: https://salon-friends.web.app/
+- enzo-portfolio: https://enzodvportfolio.netlify.app (stitched)
+
+Sites with `stitch` in shots.mjs are captured a viewport at a time and stitched
+(`capture-stitched.mjs`), since a single full-page screenshot breaks their scroll-driven
+layouts: `stitch.css` turns sticky elements static and `stitch.settle` waits for content that
+loads late (Forge Your Future's campus map).
 
 ```bash
-npm run mockups:capture -- --full            # all three (or add a project id)
+npm run mockups:capture -- --full            # every site (or add a project id)
 ```
 
 It prints each page's CSS height: update it in `src/data/media.ts` (`siteCapture`) if it
@@ -48,11 +54,12 @@ Each project has its own composition for its Work card (`card`, 4:3) and its Hom
 (`showcase`, 16:9: the Home hero backdrop, the work reel and the case study hero), so no two
 projects and no two pages repeat a mockup:
 
-| Project        | Work card        | Home showcase                          |
-| -------------- | ---------------- | -------------------------------------- |
-| GC Solar       | Laptop and phone | Tablet, laptop and phone (three pages) |
-| MPG Foundation | Tablet and phone | Browser window and phone               |
-| Salon Friend   | Three phones     | Laptop between two phones              |
+| Project           | Work card                | Home showcase                          |
+| ----------------- | ------------------------ | -------------------------------------- |
+| Forge Your Future | Laptop and phone         | Three screens in perspective           |
+| MPG Foundation    | Tablet and phone         | Browser window and phone               |
+| Salon Friend      | Three phones             | Laptop between two phones              |
+| Enzo De Vittorio  | Browser window and phone | Tablet, laptop and phone (three pages) |
 
 Every scene is rendered separately at each output width (never downscaled), so text stays
 sharp at every size: cards 2400/1600/1200/800, showcases and full gallery images
@@ -63,9 +70,7 @@ the size they show. Files are
 
 - `scripts/mockups/shots.mjs`: which pages to capture per site (desktop 1440×900 at 2×,
   tablet 1180×820 at 2×, mobile 390×844 at 3×, reduced motion, lazy images loaded), plus
-  per-site fixes: GC Solar's demo host has no SPA rewrite so inner pages are opened
-  client-side; the Netlify badge, GC Solar's fixed bottom blur and MPG's dated announcement
-  bar are hidden.
+  per-site fixes (e.g. MPG's dated announcement bar is hidden).
 - `scripts/mockups/scenes.mjs`: which captures go in which scene and layout, the output
   shapes and widths (keep in sync with `mockupShapes` in `src/data/media.ts`) and each
   client's background colours.
@@ -80,7 +85,8 @@ ships with the site. Paths and alt text live in `src/data/media.ts` (`mockup()`)
 
 Transparent WebP logos, shown straight on each case study's dark title, beside the name, with
 no plate or background (`ClientLogo`, sized by optical weight so wordmarks and marks balance).
-Every logo used must be drawn for dark backgrounds: GC Solar's already is; MPG Foundation's
+Every logo used must be drawn for dark backgrounds: Open Window's (`open-window.webp`, from
+the Forge Your Future site's logo path) and Enzo De Vittorio's already are; MPG Foundation's
 and Salon Friend's are drawn for light, so they use generated `-on-dark` versions (black and
 grey inverted, brand colours kept):
 
@@ -95,12 +101,12 @@ illustrative app on screen (not a client's: most client work is websites), playe
 `ImageSequence` on the Services page:
 
 - `phone/app`: 80 frames (3:4) at 480 and 800 wide. An orange iPhone 17 Pro spins from its
-  back to face the viewer with a bookings app (`screens/bookings.html`), scrubbed by the
-  scroll in "Apps and software" (`AppShowcase`). About 1.5 MB at 800 wide.
+  back to face the viewer with a bookings app (`screens/bookings.html`), played once, on
+  its own, as it comes into view in "Apps and software" (`AppShowcase`). About 1.5 MB at 800 wide.
 - `laptop/desktop`: 72 frames (4:3) at 800, 1200 and 1800 wide, supersampled (rendered at
   twice the size, then scaled down). A MacBook Pro opens its lid and turns to face the copy,
   its display waking on a stock and orders app (`screens/desktop.html`, rendered at 2x),
-  scrubbed by the scroll in "Desktop software" (`DesktopShowcase`). About 1.2 MB at 800,
+  played once, on its own, as it comes into view in "Desktop software" (`DesktopShowcase`). About 1.2 MB at 800,
   2 MB at 1200 and 3.1 MB at 1800 wide; each visitor loads one set.
 
 They are rendered from the models in `assets/models` with three.js in headless Chrome, so
