@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { memo, useRef } from 'react'
 import { useIntro } from '@/app/providers/IntroProvider'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { cn } from '@/lib/cn'
@@ -11,6 +11,24 @@ const defaultCode = [
   'const ship = () => build({ fast: true });',
   '<div>{work[0]}</div>; return 01;',
 ]
+
+/**
+ * Writes from headings set up in the same commit, run together once every effect has read
+ * what it needs (still before the first paint). A heading's trigger measures the page, so a
+ * heading parking itself before the next one measured would lay the page out once per heading.
+ */
+let queuedWrites: (() => void)[] | undefined
+function afterReads(write: () => void) {
+  if (!queuedWrites) {
+    const batch: (() => void)[] = []
+    queuedWrites = batch
+    queueMicrotask(() => {
+      queuedWrites = undefined
+      for (const run of batch) run()
+    })
+  }
+  queuedWrites.push(write)
+}
 
 export interface MaskedHeadingProps {
   /** Plain text compiled from code characters into the readable title. */
@@ -31,12 +49,15 @@ export interface MaskedHeadingProps {
 }
 
 /**
+ * Memoised: it renders a span per character, so a parent re-rendering (e.g. on scroll) must not
+ * rebuild it when its props are the same.
+ *
  * A heading that waits as running code characters and, once it enters the viewport, compiles
  * itself left to right into its readable title. It plays once, on a timer: scrolling only
  * starts it, never drives it. Every character keeps the final glyph's width, so the heading
  * never shifts or changes length. Without JS or with reduced motion it is plain text.
  */
-export function MaskedHeading({
+export const MaskedHeading = memo(function MaskedHeading({
   text,
   codeLines = defaultCode,
   trigger = 'scroll',
@@ -76,10 +97,41 @@ export function MaskedHeading({
 
       const glyphs = Array.from(codeKey)
       const glyph = () => glyphs[Math.floor(Math.random() * glyphs.length)] ?? '/'
+      // Written directly: no getComputedStyle per character (as gsap.set would do). A hidden code
+      // character is taken out with display (it shares its letter's cell and adds no width, so
+      // nothing moves), and paints nothing at all. The letters use visibility, as they hold the
+      // width. The cleanup hands control back to the CSS (code hidden, title readable), as a
+      // context revert would.
+      // One text node per code character, rewritten in place: setting textContent would swap in
+      // a new node on every tick, and each new node costs its own style and layout pass.
+      const codeTexts: Text[] = []
+      const scramble = (index: number) => {
+        const el = codeEls[index]
+        if (!el) return
+        let node = codeTexts[index]
+        if (!node) {
+          node =
+            el.firstChild instanceof Text
+              ? el.firstChild
+              : el.appendChild(document.createTextNode(''))
+          codeTexts[index] = node
+        }
+        node.data = glyph()
+      }
+      const showCode = (el: HTMLSpanElement, visible: boolean) => {
+        el.style.display = visible ? 'block' : 'none'
+      }
+      const showTitle = (el: HTMLSpanElement, visible: boolean) => {
+        el.style.visibility = visible ? 'visible' : 'hidden'
+      }
+      const restore = () => {
+        for (const el of codeEls) el.style.display = ''
+        for (const el of resolvedEls) el.style.visibility = ''
+      }
 
       if (recode) {
-        gsap.set(codeEls, { opacity: 0 })
-        gsap.set(resolvedEls, { opacity: 1 })
+        for (const el of codeEls) showCode(el, false)
+        for (const el of resolvedEls) showTitle(el, true)
         const total = maskedHeading.recodeSweep + maskedHeading.recodeHold
         const state = { time: 0 }
         let next = characterCount - 1
@@ -94,18 +146,17 @@ export function MaskedHeading({
             const codeEl = codeEls[next]
             const resolvedEl = resolvedEls[next]
             if (codeEl) {
-              codeEl.textContent = glyph()
-              codeEl.style.opacity = '1'
+              scramble(next)
+              showCode(codeEl, true)
             }
-            if (resolvedEl) resolvedEl.style.opacity = '0'
+            if (resolvedEl) showTitle(resolvedEl, false)
             next--
           }
           const tick = Math.floor(state.time / maskedHeading.tick)
           if (tick === lastTick) return
           lastTick = tick
           for (let index = next + 1; index < characterCount; index++) {
-            const codeEl = codeEls[index]
-            if (codeEl) codeEl.textContent = glyph()
+            scramble(index)
           }
         }
         gsap.to(state, {
@@ -120,7 +171,7 @@ export function MaskedHeading({
           },
         })
         draw()
-        return
+        return restore
       }
 
       // When each character locks: a left-to-right sweep whose length scales with the title.
@@ -137,14 +188,24 @@ export function MaskedHeading({
       )
       const total = maskedHeading.lead + sweep
 
-      // Park: code showing, title hidden. Recorded by the context, so a revert restores the title.
-      codeEls.forEach((el) => {
-        el.textContent = glyph()
-      })
-      gsap.set(codeEls, { opacity: 1 })
-      gsap.set(resolvedEls, { opacity: 0 })
+      // Park: code showing, title hidden. A revert (the cleanup) restores the title. Queued
+      // behind the reads (see afterReads), and skipped if the cleanup has already run.
+      let reverted = false
+      const park = () => {
+        if (reverted) return
+        codeEls.forEach((_, index) => scramble(index))
+        for (const el of codeEls) showCode(el, true)
+        for (const el of resolvedEls) showTitle(el, false)
+      }
+      const revert = () => {
+        reverted = true
+        restore()
+      }
       // Behind the preloader or page wipe: stay parked until it lifts, then run again.
-      if (waiting) return
+      if (waiting) {
+        afterReads(park)
+        return revert
+      }
 
       // Only characters still running get touched, and only once per tick, so a frame
       // costs a handful of text writes at most, not the whole heading.
@@ -155,17 +216,14 @@ export function MaskedHeading({
         while (next < characterCount && state.time >= (lockAt[next] ?? total)) {
           const codeEl = codeEls[next]
           const resolvedEl = resolvedEls[next]
-          if (codeEl) codeEl.style.opacity = '0'
-          if (resolvedEl) resolvedEl.style.opacity = '1'
+          if (codeEl) showCode(codeEl, false)
+          if (resolvedEl) showTitle(resolvedEl, true)
           next++
         }
         const tick = Math.floor(state.time / maskedHeading.tick)
         if (tick === lastTick) return
         lastTick = tick
-        for (let index = next; index < characterCount; index++) {
-          const codeEl = codeEls[index]
-          if (codeEl) codeEl.textContent = glyph()
-        }
+        for (let index = next; index < characterCount; index++) scramble(index)
       }
 
       const compile = gsap.to(state, {
@@ -192,6 +250,8 @@ export function MaskedHeading({
       // already on screen would sit as code until the visitor scrolls. Check it now.
       const st = compile.scrollTrigger
       if (st && st.scroll() >= st.start) compile.play()
+      afterReads(park)
+      return revert
     },
     {
       scope: rootRef,
@@ -247,4 +307,4 @@ export function MaskedHeading({
       )}
     </Tag>
   )
-}
+})

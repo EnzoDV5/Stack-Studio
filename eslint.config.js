@@ -56,7 +56,7 @@ export default defineConfig([
     rules: { 'no-restricted-imports': 'off' },
   },
   {
-    files: ['vite.config.ts', 'eslint.config.js', 'scripts/**/*.{js,mjs}'],
+    files: ['vite.config.ts', 'eslint.config.js', 'scripts/**/*.{js,mjs,ts}'],
     languageOptions: { globals: globals.node },
   },
   {

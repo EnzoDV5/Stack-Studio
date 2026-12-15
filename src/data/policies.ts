@@ -81,7 +81,7 @@ export const policies: Policies = {
       'Hosting and routine updates', // COPY:
       'Backups and monitoring', // COPY:
       'Routine fixes to covered systems', // COPY:
-      'Three small changes of up to one hour each in Managed Software', // COPY:
+      'Three small changes a month in Managed Software', // COPY:
     ],
     excluded: [
       'Content or design changes in Website Care', // COPY:

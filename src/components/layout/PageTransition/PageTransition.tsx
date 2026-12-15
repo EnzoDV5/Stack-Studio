@@ -1,5 +1,7 @@
 import {
+  lazy,
   startTransition,
+  Suspense,
   useEffect,
   useEffectEvent,
   useLayoutEffect,
@@ -10,6 +12,7 @@ import {
 import { useLocation, type Location } from 'react-router'
 import { useIntro } from '@/app/providers/IntroProvider'
 import { Logo } from '@/components/ui/Logo'
+import { media } from '@/data/media'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
 import { scrollToHash, scrollToTop } from '@/lib/lenis'
@@ -23,11 +26,18 @@ export interface PageTransitionProps {
   label: string
 }
 
+// WebGL and its library load only once the page is idle (see `warm`), never with the first page.
+const ElectricLogo = lazy(() =>
+  import('@/components/media/ElectricLogo').then((m) => ({ default: m.ElectricLogo })),
+)
+
 // Inline transform (not Tailwind translate-*) so GSAP owns a single transform.
 const offscreen = { transform: 'translateY(100%)' } as const
 
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
 function withTimeout(promise: Promise<unknown>, ms: number) {
-  return Promise.race([promise, new Promise((resolve) => setTimeout(resolve, ms))])
+  return Promise.race([promise, wait(ms)])
 }
 
 function focusMain() {
@@ -43,7 +53,10 @@ function panels(root: HTMLElement) {
 
 /**
  * Orange/black panel wipe between routes. The old page stays on screen until the panels
- * cover it, then the new route swaps in, scroll resets and the panels exit upward.
+ * cover it, then the new route swaps in, scroll resets and the panels exit upward. The black
+ * panel carries the Stack mark traced in lightning (ElectricLogo): built once while the browser
+ * is idle after the first load and parked, so a click only has to wake it, and the panels stay
+ * up long enough (minCoverMs) for it to charge.
  * Changes to the search or hash only (e.g. work filters) swap instantly. With reduced
  * motion there is no wipe: just the swap and the scroll reset.
  */
@@ -60,6 +73,18 @@ export function PageTransition({ children, preload, label }: PageTransitionProps
   const handledKey = useRef<string | null>(null)
   const initialKey = useRef(location.key)
   const rootRef = useRef<HTMLDivElement>(null)
+  // The lightning logo: built when idle (warm), drawing only while the panels are up (active).
+  const [warm, setWarm] = useState(false)
+  const [active, setActive] = useState(false)
+  const [noWebgl, setNoWebgl] = useState(false)
+
+  useEffect(() => {
+    if (reducedMotion) return
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200))
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout
+    const id = idle(() => setWarm(true), { timeout: 2500 })
+    return () => cancel(id)
+  }, [reducedMotion])
 
   const samePage = location.pathname === displayLocation.pathname
   const renderLocation = reducedMotion || samePage ? location : displayLocation
@@ -74,6 +99,8 @@ export function PageTransition({ children, preload, label }: PageTransitionProps
     const { orange, ink } = panels(root)
     busy.current = true
     setTransitioning(true)
+    setWarm(true)
+    setActive(true)
 
     const tl = gsap
       .timeline()
@@ -90,7 +117,7 @@ export function PageTransition({ children, preload, label }: PageTransitionProps
       )
 
     const chunk = preload ? withTimeout(preload(pathname), pageTransition.maxWaitMs) : null
-    void Promise.all([tl.then(), chunk]).then(() => {
+    void Promise.all([tl.then(), chunk, wait(pageTransition.minCoverMs)]).then(() => {
       // Keep the old page until the new chunk renders (no Suspense flash).
       startTransition(() => setDisplayLocation(latest.current))
     })
@@ -106,6 +133,7 @@ export function PageTransition({ children, preload, label }: PageTransitionProps
       .timeline({
         onComplete: () => {
           busy.current = false
+          setActive(false)
           // Another navigation happened mid-transition: go again.
           if (latest.current.pathname !== pathname) cover(latest.current.pathname)
         },
@@ -207,7 +235,30 @@ export function PageTransition({ children, preload, label }: PageTransitionProps
           className="absolute inset-0 flex items-center justify-center bg-ink text-[clamp(1.5rem,4vw,2.5rem)] text-paper"
           style={offscreen}
         >
-          <Logo title="" />
+          {noWebgl ? (
+            <Logo title="" />
+          ) : (
+            warm && (
+              <Suspense fallback={null}>
+                <ElectricLogo
+                  src={media.brandMark}
+                  color="#ffe2d0"
+                  glowColor="#ff5a14"
+                  scale={0.5}
+                  strands={4}
+                  bend={0.6}
+                  crackle={1.5}
+                  arcs={1}
+                  speed={2.5}
+                  charge={0.9}
+                  interactive={false}
+                  paused={!active}
+                  onUnsupported={() => setNoWebgl(true)}
+                  className="size-[min(440px,80vw)]"
+                />
+              </Suspense>
+            )
+          )}
           <span className="visually-hidden">{label}</span>
         </div>
       </div>

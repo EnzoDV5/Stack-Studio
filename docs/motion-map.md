@@ -96,26 +96,18 @@ No adjacent clashes.
 
 ### Studio
 
-| #   | Section             | Tone   | Opener                  | Motion                                                  | Trigger       |
-| --- | ------------------- | ------ | ----------------------- | ------------------------------------------------------- | ------------- |
-| 1   | StudioHero          | dark   | own (PageTitle)         | Team illustration assembles beside the title + facts    | load          |
-| 2   | StudioIntro         | dark   | eyebrow + title         | Editor opens and boots, then types the build out        | enter         |
-| 3   | FounderProfiles     | dark   | SectionHeader (stacked) | Parallax portraits                                      | scrub         |
-| 4   | ValuesGrid (how)    | dark   | SectionHeader (stacked) | MediaReveal on its image                                | enter         |
-| 5   | StackDiagram        | dark   | SectionHeader (split)   | Build filter lights the spine; tools open their details | hover (click) |
-| 6   | ValuesGrid (values) | paper  | SectionHeader (minimal) | Icons assemble in turn; they hop on hover               | enter         |
-| 7   | Testimonial         | paper  | eyebrow                 | SplitReveal lines                                       | enter         |
-| 8   | ClosingCta          | orange | eyebrow                 | SplitReveal words                                       | enter         |
+| #   | Section             | Tone   | Opener                  | Motion                                               | Trigger |
+| --- | ------------------- | ------ | ----------------------- | ---------------------------------------------------- | ------- |
+| 1   | StudioHero          | dark   | own (PageTitle)         | Team illustration assembles beside the title + facts | load    |
+| 2   | StudioIntro         | dark   | eyebrow + title         | Editor opens and boots, then types the build out     | enter   |
+| 3   | FounderProfiles     | dark   | SectionHeader (stacked) | Holographic cards tilt and catch the light           | hover   |
+| 4   | ValuesGrid (how)    | dark   | SectionHeader (stacked) | MediaReveal on its image                             | enter   |
+| 5   | StackDiagram        | dark   | SectionHeader (split)   | Signal runs hub → layer, layer fans out to its tools | click   |
+| 6   | ValuesGrid (values) | paper  | SectionHeader (minimal) | Icons assemble in turn; they hop on hover            | enter   |
+| 7   | Testimonial         | paper  | eyebrow                 | SplitReveal lines                                    | enter   |
+| 8   | ClosingCta          | orange | eyebrow                 | SplitReveal words                                    | enter   |
 
-StackDiagram (the stack as seven layers along a spine) is driven by the visitor: picking a
-build slides the pill highlight (clip-path) and filters the diagram to the layers and tools
-that build uses in one continuous move (GSAP Flip, nested, transforms and opacity only, a
-soft `stackFilter` in-out ease): layers and tools that leave fade and shrink out where they
-were, the ones that stay glide to their new place, and the ones that return fade in after a
-beat; logos hop on hover (squash, jump,
-land) and, from tablets up, show their name above; hovering, focusing or tapping a tool lights
-the layers it touches and fills the side panel (a bottom bar on small screens). CSS only, off
-with reduced motion. The Values icons are `IllustrationScene`s that assemble one after another
+StackDiagram (the stack as a relay, after React Bits' AgentRelay) is driven by the visitor. The pill or layer lights up at once; the tools slide out and blur away as their wires pull back into the layer, while the live wire shrinks back into the hub. Then a new live wire grows out of the hub to the new layer with the signal running down it, the hub turns and the layer's icon bounces; each tool's wire draws out in turn, a dot lands where it arrives, and the tool eases in, sharpening from a blur, just as its wire reaches it. Below 1024px the same relay runs top to bottom: the hub, a row of layer icons, then a spine down the left that branches into each tool. Web Animations API, transforms, opacity, blur and stroke offsets only, off with reduced motion. The Values icons are `IllustrationScene`s that assemble one after another
 as the list crosses the middle of the screen (the arrows ring keeps turning, the pencil
 sketches, the path's stops and the eye pulse) and hop and tilt on hover. Clashes: 6→7→8 are all
 `enter`; 3→4 share the stacked opener.
@@ -278,8 +270,8 @@ exception to "neighbours never share a trigger", asked for by the studio. CareSt
 on how ongoing care runs, then links to the plans on /services. The video plays
 only while visible and stays on its poster with reduced motion.
 
-**Studio:** PageTitle (load: compile) · StudioIntro (enter: the code editor opens, boots and types the build out) · FounderProfiles (enter:
-MediaReveal; scrub: parallax) · ValuesGrid "How we work" (enter: MediaReveal on its image) · StackDiagram (hover and click) · ValuesGrid
+**Studio:** PageTitle (load: compile) · StudioIntro (enter: the code editor opens, boots and types the build out) · FounderProfiles (enter: each card swings in lit and
+settles; hover/drag: the card tilts on a spring, a glare follows the pointer and an orange foil lights the logo pattern) · ValuesGrid "How we work" (enter: MediaReveal on its image) · StackDiagram (click) · ValuesGrid
 "Values" (none) · Testimonial (none) · ClosingCta (enter).
 Openers: split · stacked · inline.
 

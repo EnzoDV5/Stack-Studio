@@ -20,5 +20,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["tests", "src/vite-env.d.ts"]
+  "include": ["tests", "scripts/founder-cards", "src/vite-env.d.ts"]
 }

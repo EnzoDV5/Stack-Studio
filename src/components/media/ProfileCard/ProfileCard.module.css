@@ -1,0 +1,391 @@
+/* Holographic profile card (ProfileCard.tsx). Dark panels only: it sits in dark sections. */
+@layer components {
+  .root {
+    --pc-light-x: 50%;
+    --pc-light-y: 50%;
+    --pc-pointer-x: 50%;
+    --pc-pointer-y: 50%;
+    --pc-band-x: 50%;
+    --pc-band-y: 50%;
+    --pc-reach: 0;
+    --pc-rotate-x: 0deg;
+    --pc-rotate-y: 0deg;
+    --pc-shift-x: 0px;
+    --pc-shift-y: 0px;
+    --pc-tilt: 0;
+    --pc-active: 0;
+
+    --pc-frame: linear-gradient(180deg, rgba(26, 25, 24, 0.92) 0%, rgba(15, 15, 14, 0.92) 100%);
+    --pc-frame-edge: rgba(255, 255, 255, 0.09);
+    --pc-frame-highlight: rgba(255, 255, 255, 0.06);
+    --pc-frame-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9), 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+    --pc-tile-edge: rgba(255, 255, 255, 0.07);
+    --pc-tile-highlight: rgba(255, 255, 255, 0.1);
+    --pc-tile-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.7);
+    --pc-ink: #f4f4f5;
+    --pc-muted: rgba(244, 244, 245, 0.6);
+    --pc-shade: rgba(0, 0, 0, 0.4);
+    --pc-sheen: rgba(255, 255, 255, 0.16);
+
+    position: relative;
+    width: 100%;
+    perspective: 1000px;
+    /* Type and the footer scale with the card's own width. */
+    container-type: inline-size;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border-radius: calc(var(--pc-radius) + 10px);
+    background: var(--pc-frame);
+    box-shadow: var(--pc-frame-shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    transform: rotateX(var(--pc-rotate-x)) rotateY(var(--pc-rotate-y));
+    will-change: transform;
+  }
+
+  .tile {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--pc-radius);
+    background: var(--pc-backdrop);
+    box-shadow: var(--pc-tile-shadow);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .sheen,
+  .holo,
+  .scrim,
+  .tileRim,
+  .glare,
+  .shade,
+  .rim {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .sheen {
+    background: radial-gradient(
+      farthest-corner circle at calc(var(--pc-light-x) - 10px) calc(var(--pc-light-y) - 10px),
+      var(--pc-sheen) 0%,
+      transparent 55%
+    );
+    opacity: calc(var(--pc-holo) * var(--pc-active));
+  }
+
+  /* Faint orange Stack marks behind the photo; they drift against the photo for depth. */
+  .logos {
+    position: absolute;
+    inset: 0;
+    background: var(--color-orange);
+    opacity: 0.13;
+    pointer-events: none;
+    mask-image: var(--pc-pattern);
+    mask-size: var(--pc-pattern-size);
+    mask-position: calc(50% - var(--pc-shift-x) * 1.5) calc(65% - var(--pc-shift-y) * 1.5);
+    mask-repeat: repeat;
+  }
+
+  /* The foil runs in brand oranges and ambers. */
+  .holo {
+    --pc-spectrum: repeating-linear-gradient(
+      0deg,
+      hsl(22, 100%, 62%) 5%,
+      hsl(36, 100%, 66%) 10%,
+      hsl(46, 100%, 74%) 15%,
+      hsl(28, 100%, 82%) 20%,
+      hsl(14, 92%, 58%) 25%,
+      hsl(32, 100%, 70%) 30%,
+      hsl(22, 100%, 62%) 35%
+    );
+    --pc-bars: repeating-linear-gradient(
+      -45deg,
+      #1a0d05 0%,
+      hsl(28, 18%, 60%) 3.8%,
+      hsl(30, 40%, 70%) 4.5%,
+      hsl(28, 18%, 60%) 5.2%,
+      #1a0d05 10%,
+      #1a0d05 12%
+    );
+    --pc-falloff: radial-gradient(
+      farthest-corner circle at var(--pc-pointer-x) var(--pc-pointer-y),
+      hsla(0, 0%, 0%, 0.1) 12%,
+      hsla(0, 0%, 0%, 0.15) 20%,
+      hsla(0, 0%, 0%, 0.25) 120%
+    );
+    background-image: var(--pc-spectrum), var(--pc-bars), var(--pc-falloff);
+    background-position:
+      0 var(--pc-band-y),
+      var(--pc-band-x) var(--pc-band-y),
+      center;
+    background-size:
+      500% 500%,
+      300% 300%,
+      200% 200%;
+    background-blend-mode: color, hard-light;
+    mix-blend-mode: color-dodge;
+    filter: brightness(calc(0.66 + 0.19 * var(--pc-active)))
+      contrast(calc(1.33 + 0.17 * var(--pc-active))) saturate(calc(0.33 + 0.17 * var(--pc-active)));
+    opacity: calc(var(--pc-holo) * var(--pc-holo-gain) * (0.5 + 0.5 * var(--pc-active)));
+    mask-image: var(--pc-pattern);
+    mask-size: var(--pc-pattern-size);
+    mask-position: calc(50% - var(--pc-shift-x) * 1.5) calc(65% - var(--pc-shift-y) * 1.5);
+    mask-repeat: repeat;
+  }
+
+  .holoGlow,
+  .holoShift {
+    position: absolute;
+    inset: 0;
+    opacity: calc(var(--pc-active) * var(--pc-holo-detail));
+  }
+
+  .holoGlow {
+    background-image:
+      linear-gradient(
+        45deg,
+        hsl(46, 100%, 74%),
+        hsl(32, 100%, 66%),
+        hsl(22, 100%, 60%),
+        hsl(14, 92%, 56%),
+        hsl(28, 100%, 80%),
+        hsl(40, 100%, 70%)
+      ),
+      radial-gradient(
+        circle at var(--pc-pointer-x) var(--pc-pointer-y),
+        hsl(0, 0%, 70%) 0%,
+        hsla(0, 0%, 30%, 0.2) 90%
+      ),
+      var(--pc-grain);
+    background-size:
+      250% 250%,
+      100% 100%,
+      220px 220px;
+    background-position:
+      var(--pc-pointer-x) var(--pc-pointer-y),
+      center,
+      0 0;
+    background-blend-mode: color-dodge;
+    filter: brightness(calc(2 - var(--pc-reach))) contrast(calc(var(--pc-reach) + 2))
+      saturate(calc(0.5 + var(--pc-reach)));
+    mix-blend-mode: luminosity;
+  }
+
+  .holoShift {
+    background-image: var(--pc-spectrum), var(--pc-bars), var(--pc-falloff);
+    background-position:
+      0 var(--pc-band-y),
+      calc(var(--pc-band-x) * 0.4) calc(var(--pc-band-y) * 0.5),
+      center;
+    background-size:
+      200% 300%,
+      700% 700%,
+      100% 100%;
+    background-blend-mode: color, hard-light;
+    mix-blend-mode: difference;
+    filter: brightness(0.8) contrast(1.5);
+  }
+
+  .photo {
+    position: absolute;
+    inset: calc(var(--pc-parallax) * -1);
+    width: calc(100% + var(--pc-parallax) * 2);
+    max-width: none;
+    height: calc(100% + var(--pc-parallax) * 2);
+    object-fit: cover;
+    object-position: center bottom;
+    transform: translate3d(var(--pc-shift-x), var(--pc-shift-y), 0);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .scrim {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.57) 6%,
+      rgba(0, 0, 0, 0.5) 12%,
+      rgba(0, 0, 0, 0.4) 19%,
+      rgba(0, 0, 0, 0.28) 26%,
+      rgba(0, 0, 0, 0.16) 33%,
+      rgba(0, 0, 0, 0.07) 40%,
+      rgba(0, 0, 0, 0.02) 46%,
+      rgba(0, 0, 0, 0) 52%
+    );
+  }
+
+  .info {
+    position: absolute;
+    left: clamp(0.9rem, 6cqi, 1.25rem);
+    right: clamp(0.9rem, 6cqi, 1.25rem);
+    bottom: clamp(0.85rem, 5.5cqi, 1.15rem);
+    color: #ffffff;
+  }
+
+  .name {
+    margin: 0;
+    font-size: clamp(1.05rem, 0.4rem + 5cqi, 1.6rem);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: inherit;
+  }
+
+  .title {
+    margin: 0.25rem 0 0;
+    font-size: clamp(0.78rem, 0.45rem + 2.3cqi, 0.95rem);
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .tileRim {
+    box-shadow:
+      inset 0 0 0 1px var(--pc-tile-edge),
+      inset 0 1px 0 var(--pc-tile-highlight);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.35rem 0.5rem 0.45rem clamp(0.75rem, 5cqi, 1.25rem);
+  }
+
+  .meta {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .handle {
+    overflow: hidden;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--pc-ink);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    overflow: hidden;
+    font-size: 0.85rem;
+    line-height: 1.25;
+    color: var(--pc-muted);
+    white-space: nowrap;
+  }
+
+  .status::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-orange);
+  }
+
+  .contact {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: none;
+    height: 2.25rem;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    background: var(--color-orange);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 8px 20px -10px rgb(255 90 20 / 0.7);
+    color: #160b04;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition:
+      filter 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .contact svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* A narrow card keeps the button to its icon (it still has its accessible name). */
+  @container (max-width: 17.5rem) {
+    .contact {
+      width: 2.25rem;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .contactLabel {
+      display: none;
+    }
+
+    .handle {
+      font-size: 0.875rem;
+    }
+
+    .status {
+      font-size: 0.78rem;
+    }
+  }
+
+  .contact:active {
+    filter: brightness(0.8);
+    transform: scale(0.96);
+    transition-duration: 0s;
+  }
+
+  .contact:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .contact:hover {
+      filter: brightness(1.12);
+    }
+  }
+
+  .glare {
+    background: radial-gradient(
+      farthest-corner circle at var(--pc-light-x) var(--pc-light-y),
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(255, 255, 255, 0.36) 20%,
+      rgba(255, 255, 255, 0) 60%
+    );
+    mix-blend-mode: overlay;
+    opacity: calc(var(--pc-glare) * var(--pc-active));
+  }
+
+  .shade {
+    background: radial-gradient(
+      farthest-corner circle at var(--pc-light-x) var(--pc-light-y),
+      transparent 30%,
+      var(--pc-shade) 100%
+    );
+    opacity: calc(var(--pc-glare) * var(--pc-tilt));
+  }
+
+  .rim {
+    box-shadow:
+      inset 0 0 0 1px var(--pc-frame-edge),
+      inset 0 1px 0 var(--pc-frame-highlight);
+  }
+}

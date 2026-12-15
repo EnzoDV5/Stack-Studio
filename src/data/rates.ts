@@ -16,15 +16,15 @@ export const rates: Rate[] = [
       'For an existing website or app. We estimate the working hours and give you a quote before work starts.', // COPY:
     examples: [
       'Website updates', // COPY:
-      'New pages and sections', // COPY:
+      'New pages', // COPY:
       'New features', // COPY:
-      'Booking and payments', // COPY:
+      'Booking & payments', // COPY:
       'Integrations', // COPY:
-      'UX/UI improvements', // COPY:
-      'Partial or full redesigns', // COPY:
-      'Speed and performance fixes', // COPY:
-      'SEO improvements', // COPY:
-      'App and software improvements', // COPY:
+      'UX/UI', // COPY:
+      'Redesigns', // COPY:
+      'Speed fixes', // COPY:
+      'SEO', // COPY:
+      'App & software', // COPY:
     ],
   },
   {

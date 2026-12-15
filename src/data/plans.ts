@@ -50,7 +50,7 @@ export const plans: Plan[] = [
       'Hosting, SSL and DNS for one website', // COPY:
       'One standard domain', // COPY:
       'Backups, uptime checks and security updates', // COPY:
-      'Up to 1 hour of routine care and fixes each month', // COPY:
+      'Routine care and fixes each month', // COPY:
     ],
     excludes: [
       'Content edits, design changes and new features', // COPY:
@@ -77,11 +77,11 @@ export const plans: Plan[] = [
       'Hosting, SSL and DNS for one website and one standard app', // COPY:
       'One standard domain', // COPY:
       'Monitoring, backups, security updates and deployments', // COPY:
-      'Up to 2 hours of routine technical care each month', // COPY:
-      `${MANAGED_CHANGE_REQUESTS} small change tickets each month, up to ${HOURS_PER_CHANGE_REQUEST} hour each`, // COPY:
+      'Routine technical care each month', // COPY:
+      `${MANAGED_CHANGE_REQUESTS} small change tickets each month`, // COPY:
     ],
     excludes: [
-      'New features, redesigns and work over 1 hour per ticket', // COPY:
+      'New features, redesigns and larger changes', // COPY:
       'Extra cloud capacity, usage fees and additional domains', // COPY:
     ],
     minimumTermMonths: MIN_TERM,

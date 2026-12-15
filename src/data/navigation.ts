@@ -8,7 +8,7 @@ export const primaryNav: NavItem[] = [
   { label: 'Work', to: '/work', description: 'Case studies and proof' }, // COPY:
   { label: 'Services', to: '/services', description: 'What we build and look after' }, // COPY:
   { label: 'Process', to: '/process', description: 'How a project runs, start to finish' }, // COPY:
-  { label: 'Studio', to: '/studio', description: 'The founders and how we work' }, // COPY:
+  { label: 'Studio', to: '/studio', description: 'The team and how we work' }, // COPY:
   { label: 'Contact', to: '/contact', description: 'Send us a message' },
 ]
 

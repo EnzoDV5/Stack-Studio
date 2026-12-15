@@ -34,6 +34,8 @@ export interface TechnologyLayer {
 export interface StackBuild {
   id: string
   label: string
+  /** A shorter label for the filter pill (defaults to label). */
+  short?: string
   /** One line on what the stack does for this kind of build. */
   summary: string
   /** Technology ids; empty means every technology. */

@@ -72,6 +72,17 @@ export interface Founder {
   focus: string[]
   portrait: ImageAsset
   linkedin?: string
+  /** The holographic profile card and the contact it saves (public/card/{id}.vcf). */
+  card: FounderCard
+}
+
+export interface FounderCard {
+  /** A cut-out portrait (transparent background), for the card's glow and pattern. */
+  photo: string
+  /** Shown on the card's footer, without the @. */
+  handle: string
+  email: string
+  phone: string
 }
 
 export interface ValueItem {

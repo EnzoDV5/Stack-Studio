@@ -66,6 +66,8 @@ export const pageTransition = {
   reveal: 0.7,
   /** Offset between the orange and black panels. */
   offset: 0.08,
+  /** The panels stay up at least this long (from the click), so the lightning logo can charge. */
+  minCoverMs: 1100,
   /** Give up waiting for a route chunk after this and reveal anyway (Suspense takes over). */
   maxWaitMs: 2500,
 } as const
@@ -83,21 +85,6 @@ export const magnetic = {
 export const cursor = {
   follow: 0.15,
   followEase: 'power3.out',
-} as const
-
-/**
- * The stack diagram's build filter (GSAP Flip): staying layers and tools glide, leaving ones
- * fade and shrink out, returning ones fade in after a beat. A soft in-out ease, so the move
- * starts and lands gently rather than snapping.
- */
-export const stackFilter = {
-  duration: 0.8,
-  ease: 'power3.inOut',
-  /** Leaving items fade quicker than the move, so they're gone before others slide over. */
-  fade: 0.35,
-  enterDelay: 0.25,
-  stagger: 0.025,
-  scale: 0.85,
 } as const
 
 export const marquee = {

@@ -47,7 +47,7 @@ export const technologies: readonly Technology[] = [
   {
     id: 'python',
     name: 'Python',
-    categories: ['Languages', 'Backend', 'AI'],
+    categories: ['Languages', 'Backend'],
     description: 'Backend systems, automation and data processing',
     logo: '/logos/technologies/python.svg',
   },
@@ -283,17 +283,17 @@ export const technologies: readonly Technology[] = [
   },
 ]
 
+/** The tools in the Studio stack diagram: every one but the AI models (the Home strip keeps them). */
+export const stackTechnologies = technologies.filter((t) => t.categories[0] !== 'AI')
+
 // The stack diagram on Studio: the layers in build order, then the kinds of build it filters to.
 export const stackContent = {
   eyebrow: 'Our stack', // COPY:
   title: 'The tools behind every build.', // COPY:
   intro:
-    'Pick what you need built to see the stack we reach for, layer by layer. Hover or tap a tool for what we use it for.', // COPY:
+    'What we build with, layer by layer. Pick what you need built, then a layer to see the tools we use for it.', // COPY:
   filterLabel: 'Show the stack for', // COPY:
-  buildsLabel: 'Used for', // COPY:
-  closeLabel: 'Close', // COPY:
-  countLabel: (shown: number, total: number) =>
-    shown === total ? `${total} tools` : `${shown} of ${total} tools`, // COPY:
+  layersLabel: 'Layers of the stack', // COPY:
 }
 
 export const technologyLayers: readonly TechnologyLayer[] = [
@@ -307,7 +307,6 @@ export const technologyLayers: readonly TechnologyLayer[] = [
     line: 'The logic and the data behind it', // COPY:
     categories: ['Backend', 'Database'],
   },
-  { id: 'ai', label: 'AI', line: 'Models and assistants', categories: ['AI'] }, // COPY:
   {
     id: 'shipping',
     label: 'Shipping', // COPY:
@@ -321,6 +320,7 @@ export const stackBuilds: readonly StackBuild[] = [
   {
     id: 'all',
     label: 'Everything', // COPY:
+    short: 'All', // COPY:
     summary: 'Everything we design, build and run with.', // COPY:
     technologies: [],
   },
@@ -378,6 +378,7 @@ export const stackBuilds: readonly StackBuild[] = [
   {
     id: 'mobile',
     label: 'Mobile apps', // COPY:
+    short: 'Mobile', // COPY:
     summary: 'One codebase for Android and iOS, with a backend behind it.', // COPY:
     technologies: [
       'figma',
@@ -395,6 +396,7 @@ export const stackBuilds: readonly StackBuild[] = [
   {
     id: 'desktop',
     label: 'Desktop apps', // COPY:
+    short: 'Desktop', // COPY:
     summary: 'Desktop tools for your team, built with web technology.', // COPY:
     technologies: [
       'figma',
@@ -407,24 +409,6 @@ export const stackBuilds: readonly StackBuild[] = [
       'git',
       'github',
       'github-actions',
-    ],
-  },
-  {
-    id: 'ai',
-    label: 'AI systems', // COPY:
-    summary: 'AI built into your business: assistants, documents and workflows.', // COPY:
-    technologies: [
-      'python',
-      'typescript',
-      'openai',
-      'claude',
-      'gemini',
-      'nodejs',
-      'postgresql',
-      'supabase',
-      'docker',
-      'github',
-      'zod',
     ],
   },
 ]

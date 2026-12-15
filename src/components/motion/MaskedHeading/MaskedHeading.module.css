@@ -20,9 +20,18 @@
     white-space: pre;
   }
 
+  /*
+   * The glyph and its code share one grid cell rather than the code being positioned over it:
+   * a positioned or transformed character gets a paint layer of its own, and with a few hundred
+   * of them every glyph swap of a compile re-layered the whole page (the cost of scrolling past
+   * a compiling heading on a phone).
+   */
   .character {
-    position: relative;
-    display: inline-block;
+    display: inline-grid;
+  }
+
+  .character > * {
+    grid-area: 1 / 1;
   }
 
   /* The real glyph stays in flow, so every character keeps the final width throughout. */
@@ -33,22 +42,27 @@
   /*
    * The running code sits over its character. It isn't clipped (narrow letters would cut it
    * into slivers) and it's muted, so the compiled title reads as the moment it locks in.
-   * Hidden until the animation parks it, so the title shows without JS.
+   * Hidden until the animation parks it, so the title shows without JS. Shown and hidden with
+   * display (never faded): a hidden one has no box or paint layer, which keeps scrolling cheap.
    */
   .codeCharacter {
-    position: absolute;
-    inset: 0;
-    display: block;
-    opacity: 0;
+    display: none;
+    align-self: start;
+    /* Adds nothing to the cell's width, so a wide code glyph never moves the title. */
+    contain: inline-size;
     color: var(--tone-muted);
     font-family: var(--font-mono);
     font-weight: 400;
     letter-spacing: 0;
     text-align: center;
-    /* Monospace glyphs are wider than most title letters: shrink them about the baseline so
-       neighbours don't pile up. GSAP only ever writes opacity here, never transforms. */
-    transform: scale(0.84);
-    transform-origin: 50% 70%;
+    /* Monospace glyphs are wider than most title letters: set them at 0.84 of the title size,
+       centred where a scale(0.84) about 50% 70% of the cell would put them, so neighbours
+       don't pile up. The cell is 1lh / 0.84 of this text tall, so the 11.2% drop is
+       0.112 / 0.84 lh, and the 8% sides centre the narrower box. The script only ever writes
+       display here. */
+    font-size: 0.84em;
+    margin-inline: 8%;
+    margin-top: calc(0.112lh / 0.84);
     pointer-events: none;
     user-select: none;
   }

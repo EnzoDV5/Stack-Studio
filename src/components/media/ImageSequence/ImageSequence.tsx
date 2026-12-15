@@ -74,24 +74,36 @@ export function ImageSequence({
       const count = rendition.frames.length
       canvas.width = rendition.width
       canvas.height = Math.round((rendition.width * sequence.height) / sequence.width)
-      const loaded: boolean[] = new Array<boolean>(count).fill(false)
-      const images: HTMLImageElement[] = []
+      // Frames are downloaded as files and decoded off the main thread (createImageBitmap),
+      // only around the frame on show: a whole sequence decoded is hundreds of megabytes, more
+      // than the browser keeps, so drawing straight from images re-decoded frames on the main
+      // thread mid-scroll. `reach` frames either side stay decoded, within about 48 MB.
+      const files: (Blob | undefined)[] = new Array<Blob | undefined>(count)
+      const frames = new Map<number, ImageBitmap>()
+      const decoding = new Set<number>()
+      const reach = Math.min(
+        12,
+        Math.max(4, Math.floor(48e6 / (canvas.width * canvas.height * 4) / 2)),
+      )
+      const downloads = new AbortController()
       const state = { frame: 0 }
       let shown = -1
       let revealed = false
       let alive = true
+      let centre = -1
+      let redraw = 0
 
       let loadedCount = 0
 
-      /** The nearest loaded frame at or before `index` (direction -1), or at or after it (1). */
+      /** The nearest decoded frame at or before `index` (direction -1), or at or after it (1). */
       const nearest = (index: number, direction: 1 | -1) => {
-        for (let i = index; i >= 0 && i < count; i += direction) if (loaded[i]) return i
+        for (let i = index; i >= 0 && i < count; i += direction) if (frames.has(i)) return i
         return -1
       }
 
-      // Draws the position between two frames: a cross-fade of the loaded frame before and the
-      // loaded frame after, so the turn glides instead of stepping (while frames are still
-      // loading the gap is just wider). Additive ('lighter') drawing of the two weighted frames
+      // Draws the position between two frames: a cross-fade of the decoded frame before and the
+      // decoded frame after, so the turn glides instead of stepping (while frames are still
+      // loading or decoding the gap is just wider). Additive ('lighter') drawing of the two weighted frames
       // is an exact blend, transparent edges included.
       const draw = () => {
         const position = Math.min(Math.max(state.frame, 0), count - 1)
@@ -104,8 +116,8 @@ export function ImageSequence({
         if (after < 0) after = before
         if (before < 0) return
         const mix = after > before ? (position - before) / (after - before) : 0
-        const a = images[before]
-        const b = images[after]
+        const a = frames.get(before)
+        const b = frames.get(after)
         context.clearRect(0, 0, canvas.width, canvas.height)
         if (a && b && mix > 0.01 && mix < 0.99) {
           context.globalCompositeOperation = 'lighter'
@@ -128,6 +140,50 @@ export function ImageSequence({
         }
       }
 
+      // Frames that finish decoding redraw once per animation frame, however many land.
+      const requestDraw = () => {
+        if (redraw) return
+        redraw = requestAnimationFrame(() => {
+          redraw = 0
+          shown = -1
+          draw()
+        })
+      }
+
+      // Keeps the frames within reach of the one on show decoded, nearest first. Until a frame
+      // is ready the nearest decoded ones stand in for it.
+      const decodeAround = () => {
+        const next = Math.round(Math.min(Math.max(state.frame, 0), count - 1))
+        if (next === centre) return
+        centre = next
+        for (let distance = 0; distance <= reach; distance++) {
+          for (const index of distance ? [centre + distance, centre - distance] : [centre]) {
+            const file = files[index]
+            if (!file || frames.has(index) || decoding.has(index)) continue
+            decoding.add(index)
+            createImageBitmap(file)
+              .then((frame) => {
+                decoding.delete(index)
+                if (!alive || Math.abs(index - centre) > reach + 1) return frame.close()
+                frames.set(index, frame)
+                // Frames out of reach go only now, so they stand in until this one is ready.
+                for (const [other, stale] of frames) {
+                  if (Math.abs(other - centre) <= reach + 1) continue
+                  stale.close()
+                  frames.delete(other)
+                }
+                requestDraw()
+              })
+              .catch(() => decoding.delete(index))
+          }
+        }
+      }
+
+      const update = () => {
+        decodeAround()
+        draw()
+      }
+
       // Coarse to fine: every 8th frame first (a rough turn is ready almost at once), then
       // every 4th, every 2nd and the rest.
       const order: number[] = []
@@ -137,22 +193,22 @@ export function ImageSequence({
       if (!order.includes(count - 1)) order.splice(1, 0, count - 1)
       let onAllLoaded: (() => void) | undefined
       for (const index of order) {
-        const image = new window.Image()
-        image.decoding = 'async'
-        image.src = rendition.frames[index] ?? ''
-        images[index] = image
-        image
-          .decode()
-          .then(() => {
-            if (!alive) return
-            loaded[index] = true
+        fetch(rendition.frames[index] ?? '', { signal: downloads.signal })
+          .then((response) => (response.ok ? response.blob() : undefined))
+          .then((file) => {
+            if (!alive || !file) return
+            files[index] = file
             loadedCount += 1
-            shown = -1
-            draw()
+            // Within reach of the frame on show: decode it now.
+            if (Math.abs(index - centre) <= reach) {
+              centre = -1
+              decodeAround()
+            }
             if (loadedCount === count) onAllLoaded?.()
           })
           .catch(() => undefined)
       }
+      decodeAround()
 
       if (play) {
         // Timed: once it's in, play the frames through on their own. The frames are evenly
@@ -163,7 +219,7 @@ export function ImageSequence({
           duration: play.duration,
           ease: play.ease,
           paused: true,
-          onUpdate: draw,
+          onUpdate: update,
         })
         let fallback: gsap.core.Tween | undefined
         const start = () => {
@@ -192,7 +248,7 @@ export function ImageSequence({
           frame: count - 1,
           // The frames are evenly spaced; the easing gives the motion its slow start and settle.
           ease: scroll.ease,
-          onUpdate: draw,
+          onUpdate: update,
           scrollTrigger: {
             trigger: root,
             start: scroll.start,
@@ -205,8 +261,11 @@ export function ImageSequence({
       return () => {
         alive = false
         onAllLoaded = undefined
-        // Stops frames still downloading (an empty src would request the page itself).
-        for (const image of images) image.removeAttribute('src')
+        cancelAnimationFrame(redraw)
+        // Stops frames still downloading and frees the decoded ones.
+        downloads.abort()
+        for (const frame of frames.values()) frame.close()
+        frames.clear()
       }
     },
     { scope: rootRef, dependencies: [playing, sequence, scroll, play], revertOnUpdate: true },

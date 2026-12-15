@@ -513,7 +513,7 @@ export const pricingContent = {
       cta: { label: 'Ask about partnering', to: '/start?path=develop' }, // COPY:
     },
     boundary:
-      'Managed tickets are for small changes of up to one hour each. Larger work is quoted separately or scoped through Partner.', // COPY:
+      'Managed tickets are for small changes. Larger work is quoted separately or scoped through Partner.', // COPY:
     minTerm: (n: number) => `${n}-month minimum, billed monthly in advance`, // COPY:
   },
   scope: {
@@ -548,9 +548,18 @@ export const studioContent = {
   },
   founders: {
     eyebrow: 'Founders', // COPY:
-    title: 'The people behind Stack.', // COPY:
+    title: 'The founders behind Stack.', // COPY:
   } satisfies SectionIntro,
   linkedinLabel: 'LinkedIn', // COPY:
+  /** The founder cards and their QR codes. {name} is the founder's first name. */
+  founderCard: {
+    status: 'Available for projects', // COPY:
+    contact: 'Email', // COPY:
+    qrTitle: 'Digital business card', // COPY:
+    scanHint: 'Scan to save {name}’s details straight to your phone.', // COPY:
+    tapHint: 'Save {name}’s details straight to your phone.', // COPY:
+    save: 'Save contact', // COPY:
+  },
   howWeWork: {
     eyebrow: 'How we work', // COPY:
     title: 'Built to grow.', // COPY:

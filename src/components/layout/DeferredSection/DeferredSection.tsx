@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, type ReactNode } from 'react'
+import { Suspense, useDeferredValue, useEffect, useRef, type ReactNode } from 'react'
 import { useInView } from '@/hooks/useInView'
 import { requestRefresh } from '@/lib/scroll-refresh'
 
@@ -19,7 +19,7 @@ function RefreshOnMount() {
 
 /**
  * Mounts heavy below-the-fold sections (usually React.lazy chunks) only as they approach
- * the viewport, then queues a (debounced) ScrollTrigger refresh so later pins and scrubs measure correctly.
+ * the viewport, rendering them in the background, then queues a (debounced) ScrollTrigger refresh so later pins and scrubs measure correctly.
  */
 export function DeferredSection({
   children,
@@ -27,7 +27,10 @@ export function DeferredSection({
   rootMargin = '800px 0px',
 }: DeferredSectionProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { rootMargin, once: true })
+  const near = useInView(ref, { rootMargin, once: true })
+  // Rendered as a background update: React builds the section in short slices between frames
+  // (the placeholder stays meanwhile), instead of one long block that stalls the scroll.
+  const inView = useDeferredValue(near)
   const placeholder = <div style={{ minHeight }} aria-hidden="true" />
 
   return (

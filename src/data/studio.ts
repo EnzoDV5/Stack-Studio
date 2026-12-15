@@ -12,6 +12,13 @@ export const founders: Founder[] = [
     portrait: media.founders.enzo,
     // COPY: add the personal LinkedIn URL (the button stays hidden until then)
     linkedin: undefined,
+    // After changing these, run `npm run founders:cards` to rebuild the saved contact.
+    card: {
+      photo: media.founderCutouts.enzo,
+      handle: 'enzo',
+      email: 'enzo.devittorio03@gmail.com', // COPY: confirm
+      phone: '073 662 4471', // COPY: confirm
+    },
   },
   {
     id: 'armand',
@@ -23,6 +30,12 @@ export const founders: Founder[] = [
     portrait: media.founders.armand,
     // COPY: add the personal LinkedIn URL (the button stays hidden until then)
     linkedin: undefined,
+    card: {
+      photo: media.founderCutouts.armand,
+      handle: 'armand',
+      email: 'armandn03@gmail.com', // COPY: confirm
+      phone: '063 046 2397', // COPY: confirm
+    },
   },
 ]
 
@@ -56,13 +69,13 @@ export const values: ValueItem[] = [
 export const principles: ValueItem[] = [
   {
     id: 'direct',
-    title: 'Founders on every project', // COPY:
-    body: 'We stay involved from the first call to launch, so the thinking behind your project carries all the way through.', // COPY:
+    title: 'Founder-led, team-built', // COPY:
+    body: 'Our founders lead every project and the team stays with it from the first call to launch, so the thinking behind your project carries all the way through.', // COPY:
   },
   {
     id: 'growing',
     title: 'Growing with our clients', // COPY:
-    body: 'We’re building a studio that grows with the businesses we work for: more people and more capability, with the same attention on every project.', // COPY:
+    body: 'A studio that grows with the businesses we work for, adding capability as they need it, with the same attention on every project.', // COPY:
   },
   {
     id: 'real',

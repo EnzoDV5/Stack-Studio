@@ -1,4 +1,4 @@
-import { useCallback, useId, useRef, useState } from 'react'
+import { memo, useCallback, useId, useRef, useState } from 'react'
 import { Section, type Tone } from '@/components/layout/Section'
 import { ImageSequence } from '@/components/media/ImageSequence'
 import { Video } from '@/components/media/Video'
@@ -8,6 +8,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { pad2 } from '@/lib/format'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
+import { requestRefresh } from '@/lib/scroll-refresh'
 import type { CtaLink, ImageAsset, ImageSequenceAsset, VideoAsset } from '@/types'
 import styles from './ChapterFlow.module.css'
 
@@ -151,7 +152,9 @@ function WebsiteMockup({
                     alt={screen.alt}
                     loading="lazy"
                     decoding="async"
-                    onLoad={() => ScrollTrigger.refresh()}
+                    // Re-measures the screen scroll, batched with the other refreshes (a full
+                    // refresh straight away stalls the page mid-scroll).
+                    onLoad={() => requestRefresh({ force: true })}
                   />
                 </div>
               </div>
@@ -232,7 +235,14 @@ function SoftwareMockup({
   )
 }
 
-function ChapterVisual({ item, visible }: { item: ChapterFlowItem; visible: boolean }) {
+// Memoised: the chapter state changes as the page scrolls; the mockups and videos don't depend on it.
+const ChapterVisual = memo(function ChapterVisual({
+  item,
+  visible,
+}: {
+  item: ChapterFlowItem
+  visible: boolean
+}) {
   return (
     <div className={styles.visual}>
       {item.media.kind === 'website' && (
@@ -258,9 +268,9 @@ function ChapterVisual({ item, visible }: { item: ChapterFlowItem; visible: bool
       )}
     </div>
   )
-}
+})
 
-function ChapterCopy({
+const ChapterCopy = memo(function ChapterCopy({
   item,
   trigger,
   recode = false,
@@ -316,7 +326,7 @@ function ChapterCopy({
       )}
     </div>
   )
-}
+})
 
 /** Alternating media passes a fixed center chapter; mobile keeps every chapter in reading order. */
 export function ChapterFlow({ index, eyebrow, title, items, more, tone }: ChapterFlowProps) {
@@ -344,10 +354,14 @@ export function ChapterFlow({ index, eyebrow, title, items, more, tone }: Chapte
       const stage = stageRef.current
       if (!stage || !desktop || items.length === 0) return
       const rows = Array.from(stage.querySelectorAll<HTMLElement>('[data-chapter-row]'))
+      // Runs on every scroll frame: only touch React state when the chapter actually changes.
+      let last = -1
       const update = () => {
         const middle = window.innerHeight * 0.5
         const next = rows.findIndex((row) => row.getBoundingClientRect().bottom > middle)
         const index = next < 0 ? items.length - 1 : next
+        if (index === last) return
+        last = index
         targetRef.current = index
         setChapter((state) =>
           reducedMotion

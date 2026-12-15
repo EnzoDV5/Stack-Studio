@@ -603,6 +603,15 @@ export const media = {
     ), // COPY: alt
   },
 
+  // Cut-outs (transparent background) for the holographic profile cards, and the small
+  // Stack mark that repeats behind them.
+  founderCutouts: {
+    enzo: '/media/founders/enzo-cutout.webp',
+    armand: '/media/founders/armand-cutout.webp',
+  },
+  brandPattern: '/media/brand/stack-studio-pattern.svg',
+  brandMark: '/media/brand/stack-studio-mark.svg',
+
   // Process, under the page title: the six steps along one path, from the client's brief to
   // care after launch (ProcessJourney). Each piece plays in its step (0 Discover … 5 Care);
   // coordinates are % of the cropped strip (scripts/illustrations crops the 16:9 source).

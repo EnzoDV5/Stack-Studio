@@ -15,7 +15,7 @@ import type { ServiceMediaItem } from '@/types/service-media'
  * - `feature`: the intro beside a wide image, then the offerings as dropdowns.
  * - `cards`: intro and a banner image, then the offerings side by side as cards.
  * - `split`: the image in its own column beside a compact list (plans).
- * - `figures`: one spread, the intro with the details as pills beside a large illustration.
+ * - `figures`: the intro beside a large illustration, then the details as pills across the full width.
  * Give every group a different layout.
  */
 export type StageLayout = 'feature' | 'cards' | 'split' | 'figures'
@@ -112,10 +112,10 @@ export function StageBlock({
       </ul>
     ),
 
-    // Beside the illustration: each offering as a mono label over its examples as pills. The
+    // Under the intro and illustration: each offering as a mono label over its examples as pills. The
     // line above already says how it's quoted, so the summary isn't repeated.
     figures: () => (
-      <div className="space-y-6 border-t border-tone pt-6">
+      <div className="space-y-6">
         {rows.map((row) => (
           <div key={row.id}>
             <h3 className="flex flex-wrap items-baseline gap-x-3 eyebrow text-muted">
@@ -209,12 +209,9 @@ export function StageBlock({
 
       {layout === 'figures' && (
         <>
+          {/* The intro sits beside the illustration; the pills then run the full width under both. */}
           <div className="grid gap-x-12 gap-y-10 md:grid-cols-12 md:items-center">
-            <div className="md:col-span-5">
-              {intro}
-              <div className="mt-8">{offerings.figures()}</div>
-              {footer(true)}
-            </div>
+            <div className="md:col-span-5">{intro}</div>
             {illustration && (
               <IllustrationScene
                 scene={illustration}
@@ -223,6 +220,8 @@ export function StageBlock({
               />
             )}
           </div>
+          <div className="mt-6">{offerings.figures()}</div>
+          {footer(true)}
         </>
       )}
 

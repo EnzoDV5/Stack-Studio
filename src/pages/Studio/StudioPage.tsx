@@ -2,7 +2,7 @@ import { PageMeta } from '@/components/seo/PageMeta'
 import { media } from '@/data/media'
 import { pageMeta, studioContent } from '@/data/pages'
 import { founders, principles, studioFacts, teamEditor, values } from '@/data/studio'
-import { stackBuilds, stackContent, technologies, technologyLayers } from '@/data/technologies'
+import { stackBuilds, stackContent, stackTechnologies, technologyLayers } from '@/data/technologies'
 import { testimonialLabels, testimonials } from '@/data/testimonials'
 import { Testimonial } from '@/sections/shared/Testimonial'
 import { FounderProfiles } from '@/sections/studio/FounderProfiles'
@@ -30,6 +30,7 @@ export function StudioPage() {
         intro={studioContent.founders}
         founders={founders}
         linkedinLabel={studioContent.linkedinLabel}
+        cardLabels={studioContent.founderCard}
       />
       <ValuesGrid
         intro={{ ...studioContent.howWeWork, eyebrow: undefined }}
@@ -40,9 +41,10 @@ export function StudioPage() {
       <StackDiagram
         intro={stackContent}
         labels={stackContent}
-        technologies={technologies}
+        technologies={stackTechnologies}
         layers={technologyLayers}
         builds={stackBuilds}
+        defaultLayer="frontend"
         tone="dark"
       />
       <ValuesGrid

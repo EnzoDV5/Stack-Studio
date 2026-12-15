@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { stackBuilds, technologies, technologyLayers } from '@/data/technologies'
+import {
+  stackBuilds,
+  stackTechnologies as technologies,
+  technologyLayers,
+} from '@/data/technologies'
 import { buildsUsing, layersTouching, stackRows, usesTechnology } from '@/lib/stack'
 
 describe('stackRows', () => {

@@ -1,20 +1,23 @@
 /* Layered so Tailwind utilities passed via className can override these rules. */
 @layer components {
-  /* Build pills, with one highlight that slides between them (clip-path only). */
+  /* Build pills, with one highlight that slides between them (clip-path only). One pill-shaped
+     bar; where it doesn't fit it wraps onto a second row (the corners stay as round). */
   .filters {
     position: relative;
     display: flex;
     width: max-content;
+    max-width: 100%;
+    flex-wrap: wrap;
     gap: 0.25rem;
     padding: 0.3rem;
     border: 1px solid var(--tone-border);
-    border-radius: var(--radius-pill);
+    border-radius: 1.55rem;
   }
 
+  /* No radius of its own: the clip rounds it (the bar's corners would bite into it once it wraps). */
   .indicator {
     position: absolute;
     inset: 0;
-    border-radius: var(--radius-pill);
     background: var(--color-orange);
     clip-path: inset(0 100% 0 0 round 999px);
     pointer-events: none;
@@ -27,7 +30,7 @@
   .filter {
     position: relative;
     height: 2.5rem;
-    padding-inline: 1.1rem;
+    padding-inline: 1rem;
     border-radius: var(--radius-pill);
     color: var(--tone-muted);
     font-size: var(--text-small);
@@ -46,129 +49,220 @@
   }
 
   .filter:focus-visible,
-  .tile:focus-visible,
-  .chipButton:focus-visible,
-  .close:focus-visible {
+  .layer:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 
-  /* The spine: an orange line through the layers the build uses (the others are hidden). */
-  .rows {
-    border-bottom: 1px solid var(--tone-border);
-  }
-
-  .row {
+  /* The relay. Small screens run it top to bottom: the hub, wires down to a row of layer
+     icons, then a spine down the left that branches into each tool. Large screens run it left
+     to right: hub, wires, layers, wires, tools. */
+  .stage {
     position: relative;
     display: grid;
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-    gap: 1rem 1.25rem;
-    padding-block: 1.1rem;
-    border-top: 1px solid var(--tone-border);
+    row-gap: 3.5rem;
   }
 
-  .row::before {
+  .wires {
     position: absolute;
     top: 0;
-    bottom: 0;
-    left: 0.75rem;
-    width: 2px;
-    background: var(--color-orange);
-    content: '';
-    translate: -50% 0;
+    left: 0;
+    overflow: visible;
+    pointer-events: none;
   }
 
-  .node {
+  .wire {
+    stroke: var(--tone-border);
+    stroke-width: 1.4;
+    transition: opacity var(--duration-fast) ease;
+  }
+
+  .wire[data-off] {
+    opacity: 0.4;
+  }
+
+  /* The live wire glows softly. */
+  .live {
+    stroke: var(--color-orange);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-orange) 55%, transparent));
+  }
+
+  .fan {
+    stroke: color-mix(in srgb, var(--color-orange) 45%, transparent);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+  }
+
+  /* Where each tool's wire lands. */
+  .dots circle {
+    fill: var(--color-orange);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .hub {
     position: relative;
-    z-index: 1;
-    width: 0.8rem;
-    height: 0.8rem;
-    margin-top: 0.15rem;
+    display: grid;
+    width: 3.75rem;
+    height: 3.75rem;
     justify-self: center;
-    border: 1.5px solid var(--color-orange);
-    border-radius: var(--radius-pill);
-    background: var(--color-orange);
-    transition:
-      transform var(--duration-fast) var(--ease-out-expo),
-      background-color var(--duration-micro) ease,
-      border-color var(--duration-micro) ease,
-      box-shadow var(--duration-micro) ease;
-  }
-
-  /* The layers the tool in focus touches. */
-  .row[data-related] .node {
-    transform: scale(1.5);
-    box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--color-orange) 25%, transparent);
-  }
-
-  .row[data-related] .layerName {
-    color: var(--tone-accent-text);
-  }
-
-  .layerName {
-    transition: color var(--duration-micro) ease;
-  }
-
-  .tiles {
-    display: flex;
-    grid-column: 2;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  @media (min-width: 768px) {
-    .row {
-      grid-template-columns: 1.5rem 10rem minmax(0, 1fr);
-      column-gap: 1.5rem;
-    }
-
-    .tiles {
-      grid-column: 3;
-    }
-  }
-
-  /* Small screens: a pill with the logo and name. */
-  .tile {
-    position: relative;
-    display: flex;
-    height: 2.5rem;
-    align-items: center;
-    gap: 0.5rem;
-    padding-inline: 0.75rem 0.9rem;
+    place-items: center;
     border: 1px solid var(--tone-border);
-    border-radius: var(--radius-pill);
-    color: var(--tone-fg);
+    border-radius: var(--radius-lg);
+    background: var(--tone-surface);
+    color: var(--color-orange);
+  }
+
+  /* Beside the hub on small screens (the wires leave from below it), under it on large ones. */
+  .hubLabel {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.75rem);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--text-micro--letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--tone-muted);
+    translate: 0 -50%;
+  }
+
+  /* Small screens: one row of icon tiles (the names are for screen readers; the chosen one
+     heads the tools). */
+  .layers {
+    position: relative;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 0.5rem;
+  }
+
+  .layer {
+    display: flex;
+    height: 3.25rem;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 0.3rem;
+    border: 1px solid var(--tone-border);
+    border-radius: var(--radius-md);
+    background: var(--tone-bg);
+    color: var(--tone-muted);
+    font-weight: 500;
+    text-align: start;
     transition:
-      transform var(--duration-fast) var(--ease-out-expo),
       border-color var(--duration-micro) ease,
+      background-color var(--duration-micro) ease,
+      color var(--duration-micro) ease,
+      opacity var(--duration-micro) ease,
+      scale var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .layer:enabled:hover {
+    border-color: color-mix(in srgb, var(--tone-fg) 25%, transparent);
+    color: var(--tone-fg);
+  }
+
+  .layer:enabled:active {
+    scale: 0.975;
+  }
+
+  .layer[aria-checked='true'] {
+    border-color: var(--color-orange);
+    background: color-mix(in srgb, var(--color-orange) 9%, var(--tone-bg));
+    color: var(--tone-fg);
+  }
+
+  .layer:disabled {
+    cursor: default;
+    opacity: 0.35;
+  }
+
+  .index {
+    display: grid;
+    height: 100%;
+    flex: none;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: var(--radius-sm);
+    background: var(--tone-surface);
+    color: var(--tone-muted);
+    transition:
       background-color var(--duration-micro) ease,
       color var(--duration-micro) ease;
   }
 
-  .tile[data-active] {
-    border-color: var(--color-orange);
-    background: var(--tone-surface);
-    color: var(--tone-accent-text);
+  /* Text on orange is ink. */
+  .layer[aria-checked='true'] .index {
+    background: var(--color-orange);
+    color: var(--color-ink);
   }
 
-  .tile[aria-pressed='true'] {
-    box-shadow: inset 0 0 0 1px var(--color-orange);
+  .icon {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .layer:enabled:hover .index {
+    color: var(--tone-fg);
+  }
+
+  /* Small screens: indented, so the spine runs down the left of the tools. */
+  .tools {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .tool {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.5rem 1rem 0.5rem 0.5rem;
+    border: 1px solid var(--tone-border);
+    border-radius: var(--radius-md);
+    background: var(--tone-bg);
+    line-height: 1.35;
   }
 
   .mark {
     display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
     flex: none;
     place-items: center;
+    border-radius: var(--radius-sm);
+    background: var(--tone-surface);
+    color: var(--tone-fg);
   }
 
-  /* Hover: the tile lifts and the logo hops (squash, jump, land). */
+  .logo {
+    display: block;
+    width: 1.35rem;
+    height: 1.35rem;
+    background: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  .monogram {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  /* Hover: the logo hops (squash, jump, land) and takes the accent. */
   @media (hover: hover) and (pointer: fine) {
-    .tile:hover {
-      transform: translateY(-3px) rotate(-2deg);
+    .tool:hover .mark {
+      color: var(--tone-accent-text);
     }
 
-    .tile:hover .logo,
-    .tile:hover .monogram {
+    .tool:hover .logo,
+    .tool:hover .monogram {
       animation: hop 0.6s var(--ease-out-expo);
     }
   }
@@ -181,7 +275,7 @@
       transform: scale(1.18, 0.82);
     }
     45% {
-      transform: translateY(-0.45rem) scale(0.9, 1.12) rotate(-10deg);
+      transform: translateY(-0.4rem) scale(0.9, 1.12) rotate(-10deg);
     }
     72% {
       transform: translateY(0) scale(1.08, 0.94) rotate(4deg);
@@ -191,174 +285,65 @@
     }
   }
 
-  .logo {
-    display: block;
-    flex: none;
-    width: 1.1rem;
-    height: 1.1rem;
-    background: currentColor;
-    mask-repeat: no-repeat;
-    mask-position: center;
-    mask-size: contain;
-  }
-
-  /* Small screens show the name beside the logo, so a logo-less tool needs no monogram. */
-  .monogram {
-    display: none;
-    height: 1.6rem;
-    place-items: center;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-
-  .name {
-    font-size: 0.8rem;
-    white-space: nowrap;
-  }
-
-  /* From tablets up: a logo-only square; the name pops up above it on hover or focus. */
-  @media (min-width: 768px) {
-    .tile {
-      width: 3.75rem;
-      height: 3.75rem;
-      justify-content: center;
-      padding: 0;
-      border-radius: var(--radius-md);
-    }
-
-    .logo {
-      width: 1.6rem;
-      height: 1.6rem;
-    }
-
-    .monogram {
-      display: grid;
-    }
-
-    .name {
-      position: absolute;
-      z-index: 3;
-      bottom: calc(100% + 0.5rem);
-      left: 50%;
-      padding: 0.3rem 0.6rem;
-      border-radius: var(--radius-sm);
-      background: var(--tone-fg);
-      color: var(--tone-bg);
-      font-size: 0.75rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transform: translate(-50%, 0.35rem) scale(0.9);
-      transition:
-        opacity var(--duration-micro) ease,
-        transform var(--duration-micro) var(--ease-out-expo);
-    }
-
-    .tile:hover .name,
-    .tile:focus-visible .name,
-    .tile[data-active] .name {
-      opacity: 1;
-      transform: translate(-50%, 0) scale(1);
-    }
-  }
-
-  /* The panel: sticky beside the diagram, or a bar along the bottom of small screens. */
-  .panel {
-    position: sticky;
-    z-index: 2;
-    bottom: 1rem;
-    align-self: end;
-    padding: 1.5rem;
-    border: 1px solid var(--tone-border);
-    border-radius: var(--radius-lg);
-    background: var(--tone-surface);
-    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.3);
-  }
-
   @media (min-width: 1024px) {
-    .panel {
-      top: calc(var(--spacing-header) + 1.5rem);
-      bottom: auto;
-      align-self: start;
-      padding: 2rem;
-      box-shadow: none;
+    .stage {
+      grid-template-columns:
+        4.75rem minmax(3rem, 1fr) minmax(14rem, 18rem) minmax(3rem, 1fr)
+        minmax(20rem, 27rem);
+      /* Top-aligned, with room for the longest tool list: switching never moves the hub or
+         the layers, and never moves the page below. */
+      min-height: calc(7rem + var(--most-tools) * 4.4rem);
+      align-items: start;
+      gap: 0;
     }
-  }
 
-  .panelIn {
-    animation: panelIn var(--duration-fast) var(--ease-out-expo) both;
-  }
-
-  @keyframes panelIn {
-    from {
-      opacity: 0;
-      transform: translateY(0.5rem);
+    .hub {
+      width: 4.75rem;
+      height: 4.75rem;
+      grid-column: 1;
+      justify-self: start;
+      /* Level with the middle of the layers (each 3.5rem, 0.5rem apart). */
+      margin-top: calc((var(--layers) * 4rem - 0.5rem - 4.75rem) / 2);
     }
-  }
 
-  .panelMark {
-    display: grid;
-    width: 4rem;
-    height: 4rem;
-    place-items: center;
-    border: 1px solid var(--tone-border);
-    border-radius: var(--radius-md);
-    color: var(--tone-accent-text);
-  }
+    .hubLabel {
+      top: calc(100% + 0.75rem);
+      left: 50%;
+      translate: -50% 0;
+    }
 
-  .panelMark .logo {
-    width: 2rem;
-    height: 2rem;
-  }
+    .layers {
+      grid-column: 3;
+      grid-auto-flow: row;
+      grid-template-columns: minmax(0, 1fr);
+    }
 
-  .panelMark .monogram {
-    display: grid;
-  }
+    .layer {
+      height: 3.5rem;
+      justify-content: flex-start;
+      padding: 0.4rem 1rem 0.4rem 0.4rem;
+    }
 
-  .close {
-    display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin: -0.5rem -0.5rem 0 0;
-    place-items: center;
-    color: var(--tone-muted);
-  }
+    .index {
+      width: 2.6rem;
+      aspect-ratio: auto;
+    }
 
-  .chip {
-    display: inline-flex;
-    height: 2rem;
-    align-items: center;
-    padding-inline: 0.8rem;
-    border: 1px solid var(--tone-border);
-    border-radius: var(--radius-pill);
-    font-size: var(--text-small);
-  }
-
-  .chipButton {
-    transition:
-      border-color var(--duration-micro) ease,
-      color var(--duration-micro) ease;
-  }
-
-  .chipButton:hover,
-  .chipButton[aria-pressed='true'] {
-    border-color: var(--color-orange);
-    color: var(--tone-accent-text);
+    .tools {
+      grid-column: 5;
+      padding-left: 0;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .indicator[data-placed],
-    .node,
-    .tile,
-    .name {
+    .layer,
+    .index {
       transition: none;
     }
 
-    .panelIn,
-    .tile:hover .logo,
-    .tile:hover .monogram {
+    .tool:hover .logo,
+    .tool:hover .monogram {
       animation: none;
     }
   }

@@ -126,15 +126,25 @@ export function CodeEditor({ content, className }: CodeEditorProps) {
       const command = root.querySelector<HTMLElement>('[data-command]')
       const output = gsap.utils.toArray<HTMLElement>('[data-output]', root)
       const position = root.querySelector<HTMLElement>('[data-position]')
+      // The caret and the current-line bar are the only things --row and --col move, so the
+      // typing writes them there, not on the editor: a change on the editor would restyle
+      // everything in it on every character. The column is read back from the inline value
+      // (no getComputedStyle mid-frame), and the status bar is only written when it changes.
+      const cursor = gsap.utils.toArray<HTMLElement>('[data-cursor]', root)
+      const mark = cursor[0]
+      let shownPosition = ''
       const showPosition = (row: number) => {
-        const column = Number.parseFloat(String(gsap.getProperty(root, '--col'))) || 0
-        if (position) position.textContent = status.position(row + 1, Math.round(column) + 1)
+        const column = Number.parseFloat(mark?.style.getPropertyValue('--col') ?? '') || 0
+        const text = status.position(row + 1, Math.round(column) + 1)
+        if (!position || text === shownPosition) return
+        shownPosition = text
+        position.textContent = text
       }
       const setAuthor = (author: number) => {
         root.dataset.author = String(author)
       }
 
-      gsap.set(root, { '--row': 0, '--col': lines[0]?.indent ?? 0 })
+      gsap.set(cursor, { '--row': 0, '--col': lines[0]?.indent ?? 0 })
       setAuthor(lines[0]?.author ?? 0)
       showPosition(0)
 
@@ -211,7 +221,7 @@ export function CodeEditor({ content, className }: CodeEditorProps) {
           author = line.author
           tl.call(setAuthor, [author], `+=${motion.handoff}`)
         }
-        tl.set(root, { '--row': row, '--col': line.indent }, `+=${motion.linePause}`)
+        tl.set(cursor, { '--row': row, '--col': line.indent }, `+=${motion.linePause}`)
         tl.call(showPosition, [row])
         const count = line.text.length - line.indent
         if (count === 0) return
@@ -221,7 +231,7 @@ export function CodeEditor({ content, className }: CodeEditorProps) {
         }
         tl.fromTo(el, { '--typed': line.indent }, { '--typed': line.text.length, ...typing })
         tl.fromTo(
-          root,
+          cursor,
           { '--col': line.indent },
           {
             '--col': line.text.length,
@@ -380,7 +390,7 @@ export function CodeEditor({ content, className }: CodeEditorProps) {
               'text-[0.625rem] @sm:text-[0.6875rem] @md:text-[0.75rem]',
             )}
           >
-            <span className={styles.currentLine} />
+            <span data-cursor className={styles.currentLine} />
             <ol className="shrink-0 pr-3 pl-3 text-right text-grey-600 @md:pr-4 @md:pl-4">
               {lines.map((_, row) => (
                 <li key={row} data-boot="gutter" className={styles.row}>
@@ -398,7 +408,7 @@ export function CodeEditor({ content, className }: CodeEditorProps) {
                   ))}
                 </div>
               ))}
-              <span data-boot="caret" className={styles.caret}>
+              <span data-cursor data-boot="caret" className={styles.caret}>
                 <span className={styles.tag}>
                   {authors.map((name, i) => (
                     <span key={name} data-name={i}>
