@@ -37,6 +37,7 @@ export function ContactPage() {
   const [consent, setConsent] = useState(false)
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [status, setStatus] = useState<Status>('idle')
+  const [emailed, setEmailed] = useState(false)
   const [failureMessage, setFailureMessage] = useState<string>(contactContent.failed)
   const honeypotRef = useRef<HTMLInputElement>(null)
 
@@ -64,8 +65,9 @@ export function ContactPage() {
     setStatus('sending')
     clearError()
     try {
-      const { sendContactEmail } = await import('@/lib/emailjs-contact')
-      await sendContactEmail(enquiry)
+      const { submitContact } = await import('@/lib/submit-contact')
+      const result = await submitContact(enquiry)
+      setEmailed(result.emailed)
       setStatus('sent')
       setEnquiry(emptyEnquiry)
       setConsent(false)
@@ -114,7 +116,9 @@ export function ContactPage() {
               <div className="rounded-md border border-orange/50 bg-ink-800 p-8" role="status">
                 <h2 className="font-display text-heading-md">{contactContent.successTitle}</h2>
                 <p className="mt-3 text-body text-muted">{contactContent.successBody}</p>
-                <p className="mt-3 text-small text-muted">{contactContent.successEmailNote}</p>
+                {emailed && (
+                  <p className="mt-3 text-small text-muted">{contactContent.successEmailNote}</p>
+                )}
                 <button
                   type="button"
                   className="mt-7 text-small text-orange underline underline-offset-4"

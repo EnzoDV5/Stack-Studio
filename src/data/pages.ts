@@ -613,7 +613,7 @@ export const privacyContent = {
     {
       heading: 'Who we share it with', // COPY:
       body: [
-        'Your brief or message is emailed to us through EmailJS, our email operator, and kept in our Google (Gmail) inbox. We don’t share it with anyone else unless the law requires us to.', // COPY:
+        'Your brief or message is emailed to us through EmailJS, our email operator, and kept in our Google (Gmail) inbox. A copy is stored in our secure database, run by Supabase on servers in London, United Kingdom, where only our team can read it. We don’t share it with anyone else unless the law requires us to.', // COPY:
       ],
     },
     {

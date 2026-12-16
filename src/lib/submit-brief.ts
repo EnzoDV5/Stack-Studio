@@ -1,13 +1,15 @@
 /**
- * Sends the brief to every channel that is configured (src/lib/config.ts):
+ * Sends the brief to every channel that is configured (src/lib/config.ts), at the same time:
  *   - EmailJS: the team notification, plus a client reply when linked in the dashboard.
+ *   - Supabase: a row in public.enquiries, so the brief is kept even if email fails.
  *   - VITE_FORM_ENDPOINT: a JSON POST (Formspree or similar), kept as a fallback.
- * With EmailJS configured, the brief needs a successful email request.
+ * The brief counts as sent when at least one channel accepts it.
  */
 import type { BriefPathId } from '@/types'
 import { createBriefRecord, type BriefRecord } from './brief-record'
 import type { ValidBrief } from './brief-schema'
 import { config } from './config'
+import { briefEnquiryRow, saveEnquiry } from './enquiry-store'
 import type { EstimateKind } from './estimate'
 
 export interface BriefPayload {
@@ -34,47 +36,43 @@ export interface BriefSubmission {
   record: BriefRecord
   /** Whether EmailJS accepted the team email request. */
   emailed: boolean
+  /** Whether the brief was saved to Supabase. */
+  saved: boolean
 }
 
 export async function submitBrief(payload: BriefPayload): Promise<BriefSubmission> {
   const record = createBriefRecord(payload)
-  const errors: unknown[] = []
-  let delivered = false
-  let emailed = false
+  const { emailjs, supabase, formEndpoint } = config
 
-  if (config.emailjs) {
-    try {
-      const { sendBriefEmails } = await import('./emailjs-brief')
-      await sendBriefEmails(record)
-      emailed = true
-      delivered = true
-    } catch (error) {
-      errors.push(error)
-      console.error('[brief] EmailJS send failed', error)
-    }
-  }
+  const [email, save, form] = await Promise.allSettled([
+    emailjs
+      ? import('./emailjs-brief').then(({ sendBriefEmails }) => sendBriefEmails(record))
+      : Promise.resolve(),
+    supabase ? saveEnquiry(briefEnquiryRow(record), supabase) : Promise.resolve(),
+    formEndpoint ? postToFormEndpoint(formEndpoint, payload) : Promise.resolve(),
+  ])
 
-  if (config.formEndpoint) {
-    try {
-      await postToFormEndpoint(config.formEndpoint, payload)
-      delivered = true
-    } catch (error) {
-      errors.push(error)
-      console.error('[brief] Form endpoint failed', error)
-    }
-  }
+  const emailed = emailjs !== null && email.status === 'fulfilled'
+  const saved = supabase !== null && save.status === 'fulfilled'
+  const posted = formEndpoint !== null && form.status === 'fulfilled'
+  const errors = [email, save, form].flatMap((result) =>
+    result.status === 'rejected' ? [result.reason] : [],
+  )
+  if (email.status === 'rejected') console.error('[brief] EmailJS send failed', email.reason)
+  if (save.status === 'rejected') console.error('[brief] Supabase save failed', save.reason)
+  if (form.status === 'rejected') console.error('[brief] Form endpoint failed', form.reason)
 
-  if ((config.emailjs && !emailed) || (errors.length && !delivered)) {
-    throw new Error('Brief delivery failed', { cause: errors })
-  }
+  if (emailed || saved || posted) return { record, emailed, saved }
 
-  if (!delivered) {
-    if (!config.isDev) throw new Error('No brief delivery channel is configured.')
-    console.info('[brief] No EmailJS or VITE_FORM_ENDPOINT set: stub submit', payload)
-    await new Promise((resolve) => setTimeout(resolve, 900))
-  }
+  // Nothing got through. Rethrow the email error when there is one: email-delivery.ts turns
+  // it into a precise message for the visitor.
+  if (email.status === 'rejected') throw email.reason
+  if (errors.length) throw new Error('Brief delivery failed', { cause: errors })
 
-  return { record, emailed }
+  if (!config.isDev) throw new Error('No brief delivery channel is configured.')
+  console.info('[brief] No delivery channel set: stub submit', payload)
+  await new Promise((resolve) => setTimeout(resolve, 900))
+  return { record, emailed: false, saved: false }
 }
 
 async function postToFormEndpoint(endpoint: string, payload: BriefPayload): Promise<void> {

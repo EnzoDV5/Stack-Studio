@@ -43,3 +43,6 @@ assets/models/*/textures/
 
 # GoDaddy upload bundle
 *.zip
+
+# Firebase CLI deploy cache
+.firebase

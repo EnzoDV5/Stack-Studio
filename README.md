@@ -55,7 +55,7 @@ The visitor journey stays simple: **find → understand → trust → contact**.
 | 📱 **Responsive layouts**      | Desktop showcases and mobile layouts built around the same content and actions.                                              |
 | 🧭 **Guided project briefs**   | Five enquiry paths, step-by-step validation, a running summary of the answers to edit, and drafts saved for the current tab. |
 | 📄 **A useful project record** | A submission reference, a shareable brief record and a downloadable PDF of the answers.                                      |
-| 📬 **Connected delivery**      | EmailJS notifications and linked client replies, plus an optional JSON endpoint.                                             |
+| 📬 **Connected delivery**      | EmailJS notifications and client replies, every enquiry saved to Supabase, plus an optional JSON endpoint.                   |
 | ♿ **Accessible interactions** | Reduced-motion support, keyboard focus states, a skip link and semantic page structure.                                      |
 | ⚡ **Considered loading**      | Lazy-loaded secondary routes, deferred sections and responsive local media.                                                  |
 
@@ -130,7 +130,7 @@ open it at full size.
 | 🎨 Styling               | **Tailwind CSS v4**, CSS Modules                                | Shared design tokens, responsive layouts and custom visual effects. |
 | 🎞️ Navigation and motion | **React Router**, **GSAP**, ScrollTrigger, SplitText, **Lenis** | Route transitions, reveal effects and scroll interactions.          |
 | 📝 Forms and documents   | **jsPDF**                                                       | Validated answers and downloadable project briefs.                  |
-| 📬 Delivery              | **EmailJS**, optional JSON endpoint                             | Team notifications and client replies.                              |
+| 📬 Delivery              | **EmailJS**, **Supabase**, optional JSON endpoint               | Emails to the team and client; enquiries stored in Postgres.        |
 | ✅ Development tools     | **Node.js**, ESLint, Prettier, `node:test`                      | Scripts, linting, formatting and unit tests.                        |
 | ☁️ Hosting               | **Firebase Hosting** (static files only)                        | Global CDN and SSL, with a fallback for application routes.         |
 
@@ -169,14 +169,19 @@ are read through [`src/lib/config.ts`](src/lib/config.ts). Restart the dev serve
 | Variables            | What they enable                                                             | Setup                                                |
 | -------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- |
 | `VITE_EMAILJS_*`     | Team notifications, a linked client auto-reply and optional PDF attachments. | [EmailJS guide](docs/emailjs-setup.md)               |
+| `VITE_SUPABASE_*`    | Saves every brief and contact message to the insert-only `enquiries` table.  | [Supabase migration](supabase/migrations)            |
 | `VITE_FORM_ENDPOINT` | An additional JSON POST destination for project briefs.                      | [Example configuration](.env.example)                |
 | `VITE_ANALYTICS_ID`  | Optional Plausible-compatible analytics. Leave empty to disable it.          | [Contributing guide](docs/contributing.md#analytics) |
 
 All `VITE_*` values are exposed to the browser. Use public client configuration only; keep
 private keys and server secrets out of these variables.
 
-**How brief delivery works:** when EmailJS is configured, its email request must succeed before
-the brief is treated as successfully submitted. Production requires a configured delivery channel.
+**How delivery works:** a brief or contact message is emailed (EmailJS) and saved (Supabase) at
+the same time. It counts as sent when at least one succeeds, so a hiccup in one service never loses
+it; the "we emailed you a copy" note shows only when the email went. Production requires a
+configured delivery channel. The `enquiries` table is created by
+[`supabase/migrations`](supabase/migrations) (run it in the Supabase SQL Editor): visitors can
+insert only, never read.
 
 ### 💻 Everyday commands
 

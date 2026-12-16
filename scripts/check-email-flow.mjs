@@ -58,6 +58,7 @@ try {
     const { config } = await import('/src/lib/config.ts')
     // Use dummy public identifiers.
     config.formEndpoint = null
+    config.supabase = null
     config.emailjs = {
       publicKey: 'test-public-key',
       serviceId: 'service_test',

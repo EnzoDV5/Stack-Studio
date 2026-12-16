@@ -25,11 +25,16 @@ const emailjs =
       }
     : null
 
+const supabaseUrl = read(env.VITE_SUPABASE_URL)
+const supabaseKey = read(env.VITE_SUPABASE_PUBLISHABLE_KEY)
+
 export const config = {
   /** Optional JSON POST target for the brief. null uses a stub only in development. */
   formEndpoint: read(env.VITE_FORM_ENDPOINT),
   /** EmailJS: the Contact Us template (with its client auto-reply linked). null skips email. */
   emailjs,
+  /** Supabase: saves every enquiry to public.enquiries (insert-only). null skips saving. */
+  supabase: supabaseUrl && supabaseKey ? { url: supabaseUrl, key: supabaseKey } : null,
   /** Plausible-style site id (domain). null disables analytics entirely. */
   analyticsId: read(env.VITE_ANALYTICS_ID),
   /** Plausible-compatible script. Swap for a self-hosted Plausible or Umami-compatible proxy. */

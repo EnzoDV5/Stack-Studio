@@ -64,9 +64,10 @@ DirectoryIndex index.html
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
   # Browsers remember to use HTTPS only for a year (they ignore this header over plain http).
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
-  # Content Security Policy: the site runs only its own scripts and talks only to EmailJS.
+  # Content Security Policy: the site runs only its own scripts and talks only to EmailJS and Supabase.
   # Turning on analytics (VITE_ANALYTICS_ID) needs plausible.io added to script-src and connect-src.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://api.emailjs.com data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  # The Supabase project URL is in connect-src because forms save enquiries there.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://api.emailjs.com https://hzbaltzabiftihxxozjm.supabase.co data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 </IfModule>
 
 <IfModule mod_mime.c>
