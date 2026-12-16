@@ -2,7 +2,7 @@
 
 <div align="center">
 
-  <a href="https://stack-studio.web.app/">
+  <a href="https://stackstudio.co.za/">
     <img src="docs/readme/hero.webp" alt="Stack Studio website on desktop and mobile: Build it. Run it. Grow it." width="100%" />
   </a>
 
@@ -11,15 +11,15 @@
   <p>Websites, apps, software and AI systems for businesses ready to move forward.<br />Designed and built in Centurion, South Africa. 🇿🇦</p>
 
   <p>
-    <a href="https://stack-studio.web.app/"><strong>🌐 Live website</strong></a>
+    <a href="https://stackstudio.co.za/"><strong>🌐 Live website</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://stack-studio.web.app/work"><strong>↗ Explore our work</strong></a>
+    <a href="https://stackstudio.co.za/work"><strong>↗ Explore our work</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://stack-studio.web.app/start"><strong>🚀 Start a project</strong></a>
+    <a href="https://stackstudio.co.za/start"><strong>🚀 Start a project</strong></a>
   </p>
 
   <a href="#tech-stack">
-    <img src="docs/readme/tech-stack.svg" alt="Built with React, TypeScript, Vite, Tailwind CSS, GSAP, Firebase and Node.js tooling" width="100%" />
+    <img src="docs/readme/tech-stack.svg" alt="Built with React, TypeScript, Vite, Tailwind CSS, GSAP, Zod and Node.js tooling" width="100%" />
   </a>
 
   <p><strong>Design with intent. Motion with purpose. A clear next step.</strong></p>
@@ -55,21 +55,21 @@ The visitor journey stays simple: **find → understand → trust → contact**.
 | 📱 **Responsive layouts**      | Desktop showcases and mobile layouts built around the same content and actions.                                              |
 | 🧭 **Guided project briefs**   | Five enquiry paths, step-by-step validation, a running summary of the answers to edit, and drafts saved for the current tab. |
 | 📄 **A useful project record** | A submission reference, a shareable brief record and a downloadable PDF of the answers.                                      |
-| 📬 **Connected delivery**      | Firestore storage, EmailJS notifications and linked client replies, plus an optional JSON endpoint.                          |
+| 📬 **Connected delivery**      | EmailJS notifications and linked client replies, plus an optional JSON endpoint.                                             |
 | ♿ **Accessible interactions** | Reduced-motion support, keyboard focus states, a skip link and semantic page structure.                                      |
 | ⚡ **Considered loading**      | Lazy-loaded secondary routes, deferred sections and responsive local media.                                                  |
 
 ### 🗺️ Explore the site
 
-| Page                                                     | What you will find                                                                |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [🏠 Home](https://stack-studio.web.app/)                 | The studio at a glance: services, featured work and an invitation to get started. |
-| [💼 Work](https://stack-studio.web.app/work)             | Client projects and individual case studies.                                      |
-| [🛠️ Services](https://stack-studio.web.app/services)     | Websites, apps, software, AI systems, hosting and ongoing care.                   |
-| [🧩 Process](https://stack-studio.web.app/process)       | How projects move from the first conversation to launch and support.              |
-| [👋 Studio](https://stack-studio.web.app/studio)         | The founders, their principles and the tools behind the work.                     |
-| [🚀 Start a project](https://stack-studio.web.app/start) | A guided brief that turns an idea into a clear scope, ready for a quote.          |
-| [✉️ Contact](https://stack-studio.web.app/contact)       | A direct route for general enquiries.                                             |
+| Page                                                  | What you will find                                                                |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [🏠 Home](https://stackstudio.co.za/)                 | The studio at a glance: services, featured work and an invitation to get started. |
+| [💼 Work](https://stackstudio.co.za/work)             | Client projects and individual case studies.                                      |
+| [🛠️ Services](https://stackstudio.co.za/services)     | Websites, apps, software, AI systems, hosting and ongoing care.                   |
+| [🧩 Process](https://stackstudio.co.za/process)       | How projects move from the first conversation to launch and support.              |
+| [👋 Studio](https://stackstudio.co.za/studio)         | The founders, their principles and the tools behind the work.                     |
+| [🚀 Start a project](https://stackstudio.co.za/start) | A guided brief that turns an idea into a clear scope, ready for a quote.          |
+| [✉️ Contact](https://stackstudio.co.za/contact)       | A direct route for general enquiries.                                             |
 
 <a id="showcase"></a>
 
@@ -114,11 +114,11 @@ open it at full size.
 
 ## 💼 Selected work
 
-| Project                  | What we built                                                      | Explore                                                                  |
-| ------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| 🪐 **Forge Your Future** | A Digital Open Day for Open Window: four degree worlds and a quiz. | [View case study ↗](https://stack-studio.web.app/work/forge-your-future) |
-| 🤝 **MPG Foundation**    | The foundation's first website, with ongoing updates and care.     | [View case study ↗](https://stack-studio.web.app/work/mpg-foundation)    |
-| ✂️ **Salon Friend**      | A digital product for salon businesses.                            | [View case study ↗](https://stack-studio.web.app/work/salon-friend)      |
+| Project                  | What we built                                                      | Explore                                                               |
+| ------------------------ | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| 🪐 **Forge Your Future** | A Digital Open Day for Open Window: four degree worlds and a quiz. | [View case study ↗](https://stackstudio.co.za/work/forge-your-future) |
+| 🤝 **MPG Foundation**    | The foundation's first website, with ongoing updates and care.     | [View case study ↗](https://stackstudio.co.za/work/mpg-foundation)    |
+| ✂️ **Salon Friend**      | A digital product for salon businesses.                            | [View case study ↗](https://stackstudio.co.za/work/salon-friend)      |
 
 <a id="tech-stack"></a>
 
@@ -130,9 +130,9 @@ open it at full size.
 | 🎨 Styling               | **Tailwind CSS v4**, CSS Modules                                | Shared design tokens, responsive layouts and custom visual effects. |
 | 🎞️ Navigation and motion | **React Router**, **GSAP**, ScrollTrigger, SplitText, **Lenis** | Route transitions, reveal effects and scroll interactions.          |
 | 📝 Forms and documents   | **jsPDF**                                                       | Validated answers and downloadable project briefs.                  |
-| 🔥 Storage and delivery  | **Firebase**, **EmailJS**, optional JSON endpoint               | Enquiry persistence, team notifications and client replies.         |
+| 📬 Delivery              | **EmailJS**, optional JSON endpoint                             | Team notifications and client replies.                              |
 | ✅ Development tools     | **Node.js**, ESLint, Prettier, `node:test`                      | Scripts, linting, formatting and unit tests.                        |
-| ☁️ Hosting               | **Firebase Hosting**                                            | Static deployment with a fallback for application routes.           |
+| ☁️ Hosting               | **Firebase Hosting** (static files only)                        | Global CDN and SSL, with a fallback for application routes.         |
 
 Technology marks in the header reuse the repository's local SVG assets. Their sources and licences
 are recorded in the [technology logo guide](public/logos/technologies/README.md).
@@ -166,34 +166,31 @@ below to exercise real storage and email delivery.
 Use [`.env.example`](.env.example) as the reference for exact variable names. Environment values
 are read through [`src/lib/config.ts`](src/lib/config.ts). Restart the dev server after changing them.
 
-| Variables            | What they enable                                                                                    | Setup                                                |
-| -------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `VITE_FIREBASE_*`    | Firebase web app configuration, anonymous authentication, Firestore storage and optional App Check. | [Firebase guide](docs/firebase-setup.md)             |
-| `VITE_EMAILJS_*`     | Team notifications, a linked client auto-reply and optional PDF attachments.                        | [EmailJS guide](docs/emailjs-setup.md)               |
-| `VITE_FORM_ENDPOINT` | An additional JSON POST destination for project briefs.                                             | [Example configuration](.env.example)                |
-| `VITE_ANALYTICS_ID`  | Optional Plausible-compatible analytics. Leave empty to disable it.                                 | [Contributing guide](docs/contributing.md#analytics) |
+| Variables            | What they enable                                                             | Setup                                                |
+| -------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `VITE_EMAILJS_*`     | Team notifications, a linked client auto-reply and optional PDF attachments. | [EmailJS guide](docs/emailjs-setup.md)               |
+| `VITE_FORM_ENDPOINT` | An additional JSON POST destination for project briefs.                      | [Example configuration](.env.example)                |
+| `VITE_ANALYTICS_ID`  | Optional Plausible-compatible analytics. Leave empty to disable it.          | [Contributing guide](docs/contributing.md#analytics) |
 
 All `VITE_*` values are exposed to the browser. Use public client configuration only; keep
 private keys and server secrets out of these variables.
 
-**How brief delivery works:** when Firebase is configured, the brief must be saved before the
-delivery channels run. When EmailJS is configured, its email request must also succeed before
+**How brief delivery works:** when EmailJS is configured, its email request must succeed before
 the brief is treated as successfully submitted. Production requires a configured delivery channel.
 
 ### 💻 Everyday commands
 
-| Command                 | What it does                                                                           |
-| ----------------------- | -------------------------------------------------------------------------------------- |
-| `npm run dev`           | Start the Vite development server.                                                     |
-| `npm run build`         | Type-check and create the production build in `dist/`.                                 |
-| `npm run preview`       | Serve the production build locally after building.                                     |
-| `npm run lint`          | Run ESLint.                                                                            |
-| `npm run typecheck`     | Check the TypeScript projects.                                                         |
-| `npm test`              | Run the unit tests with Node's built-in test runner.                                   |
-| `npm run format:check`  | Check repository formatting with Prettier.                                             |
-| `npm run test:email`    | Check the email flow in local Chrome with external requests intercepted.               |
-| `npm run test:firebase` | Verify Firebase initialization in a production bundle with live service calls blocked. |
-| `npm run readme:render` | Capture the local site and regenerate the README screenshot mockups.                   |
+| Command                 | What it does                                                             |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `npm run dev`           | Start the Vite development server.                                       |
+| `npm run build`         | Type-check and create the production build in `dist/`.                   |
+| `npm run preview`       | Serve the production build locally after building.                       |
+| `npm run lint`          | Run ESLint.                                                              |
+| `npm run typecheck`     | Check the TypeScript projects.                                           |
+| `npm test`              | Run the unit tests with Node's built-in test runner.                     |
+| `npm run format:check`  | Check repository formatting with Prettier.                               |
+| `npm run test:email`    | Check the email flow in local Chrome with external requests intercepted. |
+| `npm run readme:render` | Capture the local site and regenerate the README screenshot mockups.     |
 
 The browser checks require local Chrome or a compatible executable supplied through `CHROME_PATH`.
 
@@ -246,36 +243,37 @@ and route definitions live in **`src/app/router/routes.ts`**.
 
 ## 📚 Go deeper
 
-| Guide                                       | Read it when you need to…                                            |
-| ------------------------------------------- | -------------------------------------------------------------------- |
-| [🎨 Design system](docs/design-system.md)   | Work with colours, typography, spacing and reusable visual patterns. |
-| [🗺️ Sitemap](docs/sitemap.md)               | Understand pages and navigation.                                     |
-| [🧭 User flow](docs/user-flow.md)           | Understand how visitors move toward an enquiry.                      |
-| [🎞️ Motion map](docs/motion-map.md)         | Change animations, scroll behaviour or reduced-motion handling.      |
-| [💰 Pricing model](docs/pricing-model.md)   | Work with project estimates, plans and add-ons.                      |
-| [🔥 Firebase setup](docs/firebase-setup.md) | Configure authentication, Firestore, rules and deployment.           |
-| [📬 EmailJS setup](docs/emailjs-setup.md)   | Connect team notifications and the client auto-reply.                |
-| [🛠️ Contributing](docs/contributing.md)     | Follow component conventions, content rules and validation steps.    |
+| Guide                                     | Read it when you need to…                                            |
+| ----------------------------------------- | -------------------------------------------------------------------- |
+| [🎨 Design system](docs/design-system.md) | Work with colours, typography, spacing and reusable visual patterns. |
+| [🗺️ Sitemap](docs/sitemap.md)             | Understand pages and navigation.                                     |
+| [🧭 User flow](docs/user-flow.md)         | Understand how visitors move toward an enquiry.                      |
+| [🎞️ Motion map](docs/motion-map.md)       | Change animations, scroll behaviour or reduced-motion handling.      |
+| [💰 Pricing model](docs/pricing-model.md) | Work with project estimates, plans and add-ons.                      |
+| [📬 EmailJS setup](docs/emailjs-setup.md) | Connect team notifications and the client auto-reply.                |
+| [🛠️ Contributing](docs/contributing.md)   | Follow component conventions, content rules and validation steps.    |
 
 <a id="deployment"></a>
 
 ## ☁️ Build and deploy
 
-The live site is **[stack-studio.web.app](https://stack-studio.web.app/)**.
-The repository selects Firebase project **`stack-studio-2f8a1`** and Hosting site **`stack-studio`**.
+The live site is **[stackstudio.co.za](https://stackstudio.co.za/)**, served by Firebase Hosting
+(project `stack-studio-795a9`, on the Stack Studio Google account). Firebase only serves the
+built files: the site has no Firebase code.
 
-Build the site, then deploy with a Firebase CLI account that has access to the project:
+Configure production environment values in `.env.local` **before building**: Vite includes them
+in the generated bundle. Then build and deploy:
 
 ```bash
-npm run build
-firebase deploy --only hosting
+npm run deploy   # npm run build, then firebase deploy --only hosting
 ```
 
-[`firebase.json`](firebase.json) publishes `dist/` and rewrites application routes to `index.html`,
-so direct links such as `/work/forge-your-future` load the app. Configure production environment values
-**before building**: Vite includes them in the generated bundle.
-
-For Firestore rules or index changes, follow the [Firebase setup guide](docs/firebase-setup.md).
+[`firebase.json`](firebase.json) sets the security headers and Content Security Policy, the
+caching rules and the `/pricing` redirect, and rewrites application routes to `index.html`, so
+direct links such as `/work/gc-solar` load the app. A new external service (analytics, an API)
+must be added to the Content Security Policy there, or browsers will block it.
+[`public/.htaccess`](public/.htaccess) holds the same rules for Apache hosting; it is not deployed
+to Firebase. Keep the two in step.
 
 ## 🤝 Contributing and licence
 
@@ -289,7 +287,7 @@ retain their own [licences and attribution](public/logos/technologies/README.md)
 
 <div align="center">
   <p><strong>Have something in mind? Let's build it.</strong></p>
-  <p><a href="https://stack-studio.web.app/start"><strong>🚀 Start a project</strong></a> &nbsp;·&nbsp; <a href="https://stack-studio.web.app/contact">✉️ Get in touch</a></p>
+  <p><a href="https://stackstudio.co.za/start"><strong>🚀 Start a project</strong></a> &nbsp;·&nbsp; <a href="https://stackstudio.co.za/contact">✉️ Get in touch</a></p>
   <p>Made in Centurion, South Africa 🇿🇦</p>
   <p><a href="#top">↑ Back to top</a></p>
 </div>

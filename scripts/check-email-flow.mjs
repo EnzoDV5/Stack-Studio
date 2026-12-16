@@ -56,8 +56,7 @@ try {
   await page.goto(origin, { waitUntil: 'domcontentloaded' })
   await page.evaluate(async () => {
     const { config } = await import('/src/lib/config.ts')
-    // Isolate email behavior from Firestore; use dummy public identifiers.
-    config.firebase = null
+    // Use dummy public identifiers.
     config.formEndpoint = null
     config.emailjs = {
       publicKey: 'test-public-key',

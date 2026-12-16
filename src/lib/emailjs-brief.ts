@@ -9,12 +9,8 @@ import { briefEmailParams } from './brief-email'
 import { briefRecordUrl, type BriefRecord } from './brief-record'
 import { config } from './config'
 import { sendEmailTemplate } from './emailjs-send'
-import type { SubmissionWriteResult } from './firebase-submissions'
 
-export async function sendBriefEmails(
-  record: BriefRecord,
-  submission?: SubmissionWriteResult | null,
-): Promise<void> {
+export async function sendBriefEmails(record: BriefRecord): Promise<void> {
   if (!config.emailjs) throw new Error('EmailJS is not configured.')
 
   const params = briefEmailParams(record, {
@@ -27,7 +23,6 @@ export async function sendBriefEmails(
       whatsappHref: whatsappHref(),
     },
     pdfUrl: await briefRecordUrl(site.url, record, { download: true }),
-    ids: submission,
   })
 
   if (config.emailjs.attachPdf) {

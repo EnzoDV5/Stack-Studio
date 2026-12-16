@@ -36,12 +36,7 @@ function Rows({ rows }: { rows: [string, string][] }) {
  * A received brief, laid out like its PDF: reference, estimate and download on the left,
  * the numbered contact, project and message sections on the right.
  */
-export function BriefRecordView({
-  record,
-  copy,
-  onDownload,
-  tone = 'dark',
-}: BriefRecordViewProps) {
+export function BriefRecordView({ record, copy, onDownload, tone = 'dark' }: BriefRecordViewProps) {
   const [downloading, setDownloading] = useState(false)
   const { contact } = record
   const none = copy.none

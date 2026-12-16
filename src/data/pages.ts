@@ -81,6 +81,8 @@ export const contactContent = {
   successTitle: 'Message received.',
   successBody:
     'Thanks for getting in touch. We’ll read your message and reply within one business day.',
+  successEmailNote:
+    'We’ve emailed you a copy. If it isn’t in your inbox within a few minutes, check your spam or promotions folder.',
   again: 'Send another message',
   failedTitle: 'Your message didn’t send.',
   dismissError: 'Dismiss error',
@@ -611,7 +613,7 @@ export const privacyContent = {
     {
       heading: 'Who we share it with', // COPY:
       body: [
-        'Your brief is stored in Firebase and emailed to us through EmailJS, our form-processing and email operators. We don’t share it with anyone else unless the law requires us to.', // COPY:
+        'Your brief or message is emailed to us through EmailJS, our email operator, and kept in our Google (Gmail) inbox. We don’t share it with anyone else unless the law requires us to.', // COPY:
       ],
     },
     {

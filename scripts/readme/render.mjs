@@ -141,7 +141,7 @@ for (const [name, label, screenshot] of [
       <div style="position:absolute;left:70px;top:116px;width:1460px;height:864px;border:2px solid #666064;border-radius:21px;background:#1d1d20;box-shadow:0 36px 75px #000c;overflow:hidden">
         <div style="height:42px;background:#202024;border-bottom:1px solid #424044;display:flex;align-items:center;gap:10px;padding:0 20px">
           <i style="width:12px;height:12px;border-radius:50%;background:#ff5a16"></i><i style="width:12px;height:12px;border-radius:50%;background:#565054"></i><i style="width:12px;height:12px;border-radius:50%;background:#565054"></i>
-          <span style="margin:auto;font:500 14px JetBrains;color:#aaa">stack-studio.web.app</span>
+          <span style="margin:auto;font:500 14px JetBrains;color:#aaa">stackstudio.co.za</span>
         </div>
         <img src="${screenshot}" style="display:block;width:100%;height:820px;object-fit:cover;object-position:top" alt="" />
       </div>

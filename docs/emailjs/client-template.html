@@ -22,38 +22,27 @@
     "
   >
     <tr>
-      <td style="padding: 22px 30px; background: #111111; border-bottom: 4px solid #ff5a14">
-        <img
-          src="{{logo_url}}"
-          width="40"
-          height="40"
-          alt=""
-          style="
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            vertical-align: middle;
-            border: 0;
-          "
-        />
+      <td style="padding: 24px 30px; background: #111111; border-bottom: 4px solid #ff5a14">
+        <span style="color: #ff5a14; font-size: 18px; font-weight: 800; letter-spacing: 3px"
+          >STACK</span
+        >
         <span
           style="
-            padding-left: 12px;
+            padding-left: 9px;
             color: #f3f0eb;
-            font-size: 15px;
-            font-weight: 800;
+            font-size: 10px;
+            font-weight: 700;
             letter-spacing: 2px;
-            vertical-align: middle;
           "
-          >STACK STUDIO</span
+          >STUDIO</span
         >
       </td>
     </tr>
     <tr>
-      <td style="padding: 32px 30px 20px">
+      <td style="padding: 35px 30px 22px">
         <p
           style="
-            margin: 0 0 9px;
+            margin: 0 0 10px;
             color: #aa3e0c;
             font-size: 11px;
             font-weight: 700;
@@ -73,14 +62,14 @@
           {{client_copy_intro}}
         </p>
         {{#reference}}
-        <p style="margin: 14px 0 0; color: #525252; font-size: 13px">
+        <p style="margin: 10px 0 0; color: #666666; font-size: 13px">
           Your reference: <strong>{{reference}}</strong>
         </p>
         {{/reference}}
       </td>
     </tr>
     <tr>
-      <td style="padding: 0 30px 28px">{{{content_html}}}</td>
+      <td style="padding: 0 30px 30px">{{{content_html}}}</td>
     </tr>
     <tr>
       <td
@@ -93,11 +82,10 @@
           line-height: 1.6;
         "
       >
-        Need to correct or add anything? Reply to this email.<br />
+        Need to add anything? Reply to this email or write to
+        <a href="mailto:{{studio_email}}" style="color: #aa3e0c">{{studio_email}}</a>.<br />
         Stack Studio &nbsp;&middot;&nbsp;
-        <a href="https://stack-studio.web.app" style="color: #aa3e0c; text-decoration: underline"
-          >stack-studio.web.app</a
-        >
+        <a href="{{studio_url}}" style="color: #aa3e0c">{{studio_host}}</a>
       </td>
     </tr>
   </table>

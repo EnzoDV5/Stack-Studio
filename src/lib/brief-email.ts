@@ -21,8 +21,6 @@ export interface BriefEmailContext {
   studio: StudioEmailDetails
   /** "Download PDF" link (/brief?download#…). */
   pdfUrl: string
-  /** Firestore ids, when the brief was also stored there. */
-  ids?: { contactId: string; enquiryId: string } | null
 }
 
 export type BriefEmailParams = Record<string, string>
@@ -185,8 +183,5 @@ export function briefEmailParams(record: BriefRecord, ctx: BriefEmailContext): B
     studio_host: studio.url.replace(/^https?:\/\//, ''),
     response_promise: studio.responsePromise,
     whatsapp_url: studio.whatsappHref ?? '',
-
-    contact_id: ctx.ids?.contactId ?? '',
-    enquiry_id: ctx.ids?.enquiryId ?? '',
   }
 }

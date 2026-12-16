@@ -35,7 +35,6 @@ import { scrollToElement, scrollToTop } from '@/lib/lenis'
 import { distance, duration, ease } from '@/lib/motion-tokens'
 import { submitBrief } from '@/lib/submit-brief'
 import type { BriefPayload } from '@/lib/submit-brief'
-import type { SubmissionWriteResult } from '@/lib/firebase-submissions'
 import { BriefAside } from '@/sections/start/BriefAside'
 import { BriefProgress } from '@/sections/start/BriefProgress'
 import { BriefSuccess } from '@/sections/start/BriefSuccess'
@@ -107,7 +106,6 @@ export function BriefFlow({
   const pendingSubmission = useRef<{
     fingerprint: string
     payload: BriefPayload
-    saved: SubmissionWriteResult | null
   } | null>(null)
 
   const ctx = useMemo(() => ({ offerings: data.offerings }), [data.offerings])
@@ -315,7 +313,6 @@ export function BriefFlow({
         const now = new Date()
         pendingSubmission.current = {
           fingerprint,
-          saved: null,
           payload: {
             ...answersForDelivery,
             meta: {
@@ -327,13 +324,7 @@ export function BriefFlow({
           },
         }
       }
-      const pending = pendingSubmission.current
-      const { record, emailed } = await submitBrief(pending.payload, {
-        savedSubmission: pending.saved,
-        onSaved: (saved) => {
-          pending.saved = saved
-        },
-      })
+      const { record, emailed } = await submitBrief(pendingSubmission.current.payload)
       pendingSubmission.current = null
       trackEvent('Brief submitted', { path: valid.data.path, result: result.kind })
       clearDraft()

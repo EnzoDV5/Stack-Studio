@@ -452,8 +452,8 @@ export const briefCopy = {
     ],
     urgent: 'Something urgent? Message us on WhatsApp.', // COPY:
     reference: 'Your reference', // COPY:
-    emailNote: (_email: string) =>
-      'Your brief has been sent to Stack Studio. Download your copy below.', // COPY:
+    emailNote: (email: string) =>
+      `We’ve emailed a copy to ${email}. If it isn’t in your inbox within a few minutes, check your spam or promotions folder. You can also download it below.`, // COPY:
     download: 'Download your brief (PDF)', // COPY:
     home: { label: 'Back to home', to: '/' }, // COPY:
     work: { label: 'Browse our work', to: '/work' }, // COPY:

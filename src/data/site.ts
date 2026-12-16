@@ -7,7 +7,7 @@ export const site: SiteConfig = {
   tagline: 'Websites that stand out. Software that moves you forward.', // COPY:
   description:
     'Stack Studio builds custom websites, apps, software and AI systems, with hosting and ongoing care. Based in Centurion, South Africa.', // COPY:
-  url: 'https://stack-studio.web.app', // Use the live Hosting URL until the custom domain serves the site.
+  url: 'https://stackstudio.co.za',
   locale: 'en-ZA',
   email: 'stackstudio26@gmail.com',
   whatsapp: {

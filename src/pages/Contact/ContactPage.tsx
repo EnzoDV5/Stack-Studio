@@ -38,10 +38,9 @@ export function ContactPage() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [status, setStatus] = useState<Status>('idle')
   const [failureMessage, setFailureMessage] = useState<string>(contactContent.failed)
-  const savedEnquiryId = useRef<string | null>(null)
+  const honeypotRef = useRef<HTMLInputElement>(null)
 
   const change = (field: keyof ContactEnquiry, value: string) => {
-    savedEnquiryId.current = null
     setEnquiry((current) => ({ ...current, [field]: value }))
     setErrors((current) => ({ ...current, [field]: undefined }))
     if (status === 'error') {
@@ -53,6 +52,11 @@ export function ContactPage() {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (status === 'sending') return
+    // Bots fill hidden fields; people don't. Show success and send nothing.
+    if (honeypotRef.current?.value) {
+      setStatus('sent')
+      return
+    }
     const nextErrors = validate(enquiry, consent)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) return
@@ -60,30 +64,12 @@ export function ContactPage() {
     setStatus('sending')
     clearError()
     try {
-      if (config.firebase && !savedEnquiryId.current) {
-        const { saveContactToFirebase } = await import('@/lib/firebase-submissions')
-        savedEnquiryId.current = await saveContactToFirebase(enquiry)
-      }
       const { sendContactEmail } = await import('@/lib/emailjs-contact')
       await sendContactEmail(enquiry)
-      if (savedEnquiryId.current) {
-        const { updateContactEmailAutomation } = await import('@/lib/firebase-submissions')
-        await updateContactEmailAutomation(savedEnquiryId.current, 'sent').catch((error: unknown) =>
-          console.error('[contact] Firebase status update failed', error),
-        )
-      }
-      savedEnquiryId.current = null
       setStatus('sent')
       setEnquiry(emptyEnquiry)
       setConsent(false)
     } catch (error) {
-      if (savedEnquiryId.current) {
-        const { updateContactEmailAutomation } = await import('@/lib/firebase-submissions')
-        await updateContactEmailAutomation(savedEnquiryId.current, 'failed', error).catch(
-          (statusError: unknown) =>
-            console.error('[contact] Firebase status update failed', statusError),
-        )
-      }
       console.error('[contact] Submission failed', error)
       const message = emailFailureMessage(error, contactContent.failed)
       setFailureMessage(message)
@@ -128,6 +114,7 @@ export function ContactPage() {
               <div className="rounded-md border border-orange/50 bg-ink-800 p-8" role="status">
                 <h2 className="font-display text-heading-md">{contactContent.successTitle}</h2>
                 <p className="mt-3 text-body text-muted">{contactContent.successBody}</p>
+                <p className="mt-3 text-small text-muted">{contactContent.successEmailNote}</p>
                 <button
                   type="button"
                   className="mt-7 text-small text-orange underline underline-offset-4"
@@ -138,6 +125,17 @@ export function ContactPage() {
               </div>
             ) : (
               <form onSubmit={submit} noValidate className="space-y-6">
+                {/* Honeypot: hidden from people and assistive tech. */}
+                <div aria-hidden="true" className="visually-hidden">
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    ref={honeypotRef}
+                    id="contact-website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <BriefField
                     id="contact-name"

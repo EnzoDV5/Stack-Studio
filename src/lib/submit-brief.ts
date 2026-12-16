@@ -1,17 +1,14 @@
 /**
  * Sends the brief to every channel that is configured (src/lib/config.ts):
  *   - EmailJS: the team notification, plus a client reply when linked in the dashboard.
- *   - Firebase: stores the brief in Firestore (docs/firebase-setup.md).
  *   - VITE_FORM_ENDPOINT: a JSON POST (Formspree or similar), kept as a fallback.
- * When Firebase is configured, the brief must be saved before any delivery channel runs.
- * With EmailJS configured, the brief also needs a successful email request.
+ * With EmailJS configured, the brief needs a successful email request.
  */
 import type { BriefPathId } from '@/types'
 import { createBriefRecord, type BriefRecord } from './brief-record'
 import type { ValidBrief } from './brief-schema'
 import { config } from './config'
 import type { EstimateKind } from './estimate'
-import type { SubmissionWriteResult } from './firebase-submissions'
 
 export interface BriefPayload {
   path: BriefPathId
@@ -39,56 +36,21 @@ export interface BriefSubmission {
   emailed: boolean
 }
 
-export interface BriefSubmissionOptions {
-  /** Reuse an enquiry already stored during a previous email attempt. */
-  savedSubmission?: SubmissionWriteResult | null
-  onSaved?: (submission: SubmissionWriteResult) => void
-}
-
-export async function submitBrief(
-  payload: BriefPayload,
-  options: BriefSubmissionOptions = {},
-): Promise<BriefSubmission> {
+export async function submitBrief(payload: BriefPayload): Promise<BriefSubmission> {
   const record = createBriefRecord(payload)
   const errors: unknown[] = []
   let delivered = false
   let emailed = false
-  let submission: SubmissionWriteResult | null = options.savedSubmission ?? null
-
-  if (config.firebase && !submission) {
-    try {
-      const { saveBriefToFirebase } = await import('./firebase-submissions')
-      submission = await saveBriefToFirebase(payload)
-      options.onSaved?.(submission)
-      delivered = true
-    } catch (error) {
-      console.error('[brief] Firebase save failed', error)
-      throw new Error('Brief could not be saved to Firebase.', { cause: error })
-    }
-  }
-
-  if (submission) delivered = true
 
   if (config.emailjs) {
-    let emailError: unknown = null
     try {
       const { sendBriefEmails } = await import('./emailjs-brief')
-      await sendBriefEmails(record, submission)
+      await sendBriefEmails(record)
       emailed = true
       delivered = true
     } catch (error) {
-      emailError = error
       errors.push(error)
       console.error('[brief] EmailJS send failed', error)
-    }
-    if (submission) {
-      // Best effort: the brief is already stored either way.
-      const { updateBriefEmailAutomation } = await import('./firebase-submissions')
-      await updateBriefEmailAutomation(
-        submission.enquiryId,
-        emailError ? 'failed' : 'sent',
-        emailError,
-      ).catch((error: unknown) => console.error('[brief] Firebase status update failed', error))
     }
   }
 
@@ -108,7 +70,7 @@ export async function submitBrief(
 
   if (!delivered) {
     if (!config.isDev) throw new Error('No brief delivery channel is configured.')
-    console.info('[brief] No EmailJS, Firebase or VITE_FORM_ENDPOINT set: stub submit', payload)
+    console.info('[brief] No EmailJS or VITE_FORM_ENDPOINT set: stub submit', payload)
     await new Promise((resolve) => setTimeout(resolve, 900))
   }
 

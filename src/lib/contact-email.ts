@@ -50,6 +50,10 @@ export function contactEmailParams(enquiry: ContactEnquiry, submittedAt = new Da
     client_name: name,
     client_first_name: firstName,
     client_email: email,
+    studio_name: site.name,
+    studio_email: site.email,
+    studio_url: site.url,
+    studio_host: site.url.replace(/^https?:\/\//, ''),
     content_html: [
       `<p style="${labelStyle}">From</p><p style="${textStyle}">${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>`,
       `<p style="${labelStyle}">Subject</p><p style="${textStyle}">${escapeHtml(topic)}</p>`,

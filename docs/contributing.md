@@ -275,8 +275,9 @@ Pageviews are tracked on route change.
 
 ## Deployment
 
-A static build is hosted on Firebase Hosting (`stack-studio-2f8a1`, site `stack-studio`).
-`firebase.json` provides the SPA fallback. See the README for the build and deploy commands.
+The static build is served by Firebase Hosting (`npm run deploy`). `firebase.json` sets the security
+headers, Content Security Policy and SPA fallback; `public/.htaccess` mirrors them for Apache
+hosting. Change both together. See the README for details.
 
 ## Git
 

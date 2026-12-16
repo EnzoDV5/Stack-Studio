@@ -2,13 +2,22 @@
 
 The site uses one team template for every brief path (new build, existing-project help, care plan, Partner, and not sure) and the general Contact form. Its linked auto-reply sends each visitor a copy of their own submission. The shared template fields change the subject and introduction for each path, including care-plan-only enquiries. The team recipient and reply address are `stackstudio26@gmail.com`.
 
-## Correct the settings shown in the screenshots
+## Set up the Stack Studio EmailJS account
 
-The screenshots show older dashboard settings. Update **Contact Us → To Email** from `enzo.devittorio03@gmail.com` to `stackstudio26@gmail.com` if the studio inbox is the intended destination. The Gmail service may stay connected to `enzo.devittorio5@gmail.com`: the sending account and receiving inbox do not have to match. Keep **Use Default Email Address** checked on both templates.
+Everything runs on the EmailJS account owned by `stackstudio26@gmail.com`. Visitors' messages go to that inbox, and each visitor gets an automatic confirmation sent from it.
 
-Use the exact fields and HTML below. In particular, the team subject should be `{{subject}}`, and the confirmation subject should be `{{client_subject}}`. The site still supplies `email`, `title`, `name`, `time`, `client_first_name`, and `content_html` for the older templates shown, so those older variable names alone do not explain a failed request.
+1. **Email Services → Add New Service → Gmail.** Connect `stackstudio26@gmail.com` and allow **Send email on your behalf**. Name it `Stack Studio`, run the test, and copy its **Service ID**.
+2. **Email Templates → Create New Template.** Build the **Contact Us** template in section 1 below and copy its **Template ID**.
+3. **Email Templates → Create New Template.** Build the **Auto-Reply** template in section 2 below, then link it from Contact Us.
+4. **Account → General → API Keys.** Copy the **Public Key**.
+5. **Account → Security.** Allow only `https://stackstudio.co.za` and `https://www.stackstudio.co.za` (add `http://localhost:5173` while testing locally), and turn on rate limiting.
+6. Put the Public Key, Service ID and Contact Us Template ID in `.env.local` (section 4), then rebuild and deploy.
 
-Keep **Contact Us → Auto-Reply → Auto-Reply** linked. Clear **Auto-Reply → Auto-Reply → Contact Us** and save both templates. EmailJS ignores chained links; linking both ways is unnecessary and does not prove that a loop caused the error. [EmailJS linked-template rules](https://www.emailjs.com/docs/user-guide/auto-reply/).
+Keep **Use Default Email Address** checked on both templates, so EmailJS sends from the connected `stackstudio26@gmail.com` Gmail account.
+
+Use the exact fields and HTML below. The team subject must be `{{subject}}`, and the confirmation subject must be `{{client_subject}}`.
+
+Link only **Contact Us → Auto-Reply → Auto-Reply**. Leave the Auto-Reply template without a linked template. EmailJS ignores chained links. [EmailJS linked-template rules](https://www.emailjs.com/docs/user-guide/auto-reply/).
 
 ## Diagnose an actual send error
 
@@ -27,11 +36,11 @@ Check the failed entry in **Email History**, including the linked confirmation e
 
 The site cannot update your EmailJS dashboard or prove inbox delivery from local tests. A successful API response confirms acceptance of the main request; verify both messages and their Reply-To addresses in real inboxes.
 
-The current EmailJS Free account has two templates and does not support attachments. Brief emails therefore include a **Download your PDF brief** link; the same branded PDF is available on the success page. A real PDF attachment requires a paid plan and the extra setup below. [EmailJS pricing](https://www.emailjs.com/pricing/).
+The EmailJS Free plan allows two templates and does not support attachments. Brief emails therefore include a **Download your PDF brief** link; the same branded PDF is available on the success page. A real PDF attachment requires a paid plan and the extra setup below. [EmailJS pricing](https://www.emailjs.com/pricing/).
 
 ## 1. Team notification: Contact Us
 
-Open **Email Templates → Contact Us** (`template_4ru3xiv`) and set these fields on **Content**:
+Create a template named **Contact Us** and set these fields on **Content**:
 
 | Field      | Value                                      |
 | ---------- | ------------------------------------------ |
@@ -45,7 +54,7 @@ Select **Edit Content**, open the HTML/source editor, and paste [team-template.h
 
 ## 2. Visitor confirmation: Auto-Reply
 
-Open **Email Templates → Auto-Reply** (`template_s8hnkvq`) and set:
+Create a template named **Auto-Reply** and set:
 
 | Field      | Value                                      |
 | ---------- | ------------------------------------------ |
@@ -59,21 +68,19 @@ Paste [client-template.html](emailjs/client-template.html) into its HTML/source 
 
 The triple braces around `content_html` are intentional: the site escapes every visitor value before building this HTML. Keep `{{{content_html}}}` in both templates. [EmailJS template variables](https://www.emailjs.com/docs/user-guide/dynamic-variables-templates/).
 
-## 3. Logo and PDF link
+## 3. PDF link
 
-Both templates use `{{logo_url}}`, which the site sets to `https://stack-studio.web.app/StackLogo2.png`. The artwork is in `public/StackLogo2.png` and is included in the Hosting build. The text **STACK STUDIO** also remains visible in the email header. Check the image URL directly in a private browser window after deployment.
-
-The brief PDF link opens `https://stack-studio.web.app/brief` and downloads the PDF, even when the form is submitted locally. The updated site must be deployed to that Hosting site for the link to work. The link includes the submitted answers in the URL fragment; it works without making the Firestore records public. Change the site URL to `https://stackstudio.co.za` only when that domain serves the site.
+The brief PDF link opens `https://stackstudio.co.za/brief` and downloads the PDF, even when the form is submitted locally. The live site must include the `/brief` page for the link to work. The link carries the submitted answers in the URL fragment, which browsers never send to the server.
 
 ## 4. Site configuration
 
-The local `.env.local` already has the EmailJS public identifiers. For hosting, set the same values:
+Replace the EmailJS lines in `.env.local` with the new account's values. The build reads them, so rebuild before each deploy:
 
 ```dotenv
 VITE_EMAILJS_PUBLIC_KEY=your_public_key
-VITE_EMAILJS_SERVICE_ID=service_ih66e1h
-VITE_EMAILJS_CONTACT_TEMPLATE_ID=template_4ru3xiv
-VITE_EMAILJS_BRIEF_TEMPLATE_ID=template_4ru3xiv
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_CONTACT_TEMPLATE_ID=your_contact_us_template_id
+VITE_EMAILJS_BRIEF_TEMPLATE_ID=your_contact_us_template_id
 VITE_EMAILJS_ATTACH_PDF=false
 ```
 
@@ -88,7 +95,7 @@ Restart the development server after changing `.env.local`. Do not put an EmailJ
 5. Check the existing-project-help and not-sure paths too. Each uses the same main template, with the answers and client reply address supplied by the site.
 6. In EmailJS **Email History**, look for the main and linked message for each test. A successful browser request confirms EmailJS accepted the send, but the inbox still needs checking.
 
-The dashboard's **Test It** button may omit the site's `content_html` variable. Use the site forms for the final test. Keep test submissions clearly marked so their Firestore records can be removed afterward.
+The dashboard's **Test It** button may omit the site's `content_html` variable. Use the site forms for the final test. Keep test submissions clearly marked so they are easy to delete from the inbox.
 
 The browser sends only the main template; EmailJS sends the linked auto-reply. Do not add a
 second client-side request for the auto-reply. Both forms share a minimum 1.1-second send
@@ -100,7 +107,7 @@ service availability, account quota, and final inbox delivery still need checkin
 
 ### Local regression checks
 
-Run `npm test` for template data, HTML escaping, PDF records, provider errors, request size, and send-queue checks. Run `npm run test:email` for a browser check of the Contact form's failed send and manual retry, plus the email request for all five brief paths. This browser check uses dummy EmailJS identifiers, disables Firebase only inside the test page, intercepts every external request, and sends no real emails. It verifies the request and UI behavior; it does not verify Gmail delivery or dashboard templates.
+Run `npm test` for template data, HTML escaping, PDF records, provider errors, request size, and send-queue checks. Run `npm run test:email` for a browser check of the Contact form's failed send and manual retry, plus the email request for all five brief paths. This browser check uses dummy EmailJS identifiers, intercepts every external request, and sends no real emails. It verifies the request and UI behavior; it does not verify Gmail delivery or dashboard templates.
 
 The browser check needs Chrome or Chromium. Set `CHROME_PATH=/path/to/chrome npm run test:email` to use a different executable if the installed browser fails to launch.
 

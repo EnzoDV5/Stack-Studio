@@ -5,7 +5,6 @@ node_modules
 dist
 dist-ssr
 *.local
-.firebase
 
 # env — commit .env.example only
 .env
@@ -41,3 +40,6 @@ CLAUDE.local.md
 
 # loose copies of textures already embedded in the .glb (scripts/phone)
 assets/models/*/textures/
+
+# GoDaddy upload bundle
+*.zip
