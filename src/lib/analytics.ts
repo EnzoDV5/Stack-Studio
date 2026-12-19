@@ -1,4 +1,5 @@
 import { config } from './config'
+import { recordSiteEvent } from './site-events'
 
 /**
  * Lightweight, privacy-friendly analytics (Plausible-compatible: cookieless, no personal
@@ -56,6 +57,8 @@ export function initAnalytics(): void {
 }
 
 export function trackEvent(event: AnalyticsEvent, props?: AnalyticsProps): void {
+  // First-party copy for the Stack Studio admin app (Supabase site_events).
+  recordSiteEvent('event', event, props)
   if (!analyticsEnabled) {
     if (config.isDev) console.info('[analytics:disabled]', event, props ?? '')
     return
@@ -64,6 +67,7 @@ export function trackEvent(event: AnalyticsEvent, props?: AnalyticsProps): void 
 }
 
 export function trackPageview(url: string): void {
+  recordSiteEvent('pageview', 'pageview')
   if (!analyticsEnabled) return
   window.plausible?.('pageview', { u: url })
 }
